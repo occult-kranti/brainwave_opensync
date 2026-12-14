@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pages
+  group: schumann-context-data
   cancel-in-progress: false
 
 jobs:
@@ -32,18 +32,17 @@ jobs:
           node-version: 22
       - name: Refresh validated NOAA snapshot
         run: node energy-observatory/scripts/refresh-schumann-context.mjs "$RUNNER_TEMP/schumann-context.json"
-      - name: Publish only the separate context snapshot
+      - name: Publish the separate context data branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git clone --quiet --depth 1 --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" site
+          git clone --quiet --depth 1 --branch schumann-context-data "https://github.com/${GITHUB_REPOSITORY}.git" site
           cd site
-          mkdir -p devices/schumann-live
-          cp "$RUNNER_TEMP/schumann-context.json" devices/schumann-live/snapshot.json
+          cp "$RUNNER_TEMP/schumann-context.json" snapshot.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- devices/schumann-live/snapshot.json
+          git add -- snapshot.json
           if git diff --cached --quiet; then exit 0; fi
           git commit --quiet -m 'Refresh NOAA context for Schumann dashboard'
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push --quiet origin gh-pages
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push --quiet origin schumann-context-data

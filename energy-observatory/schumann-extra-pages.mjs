@@ -40,7 +40,7 @@ export const listenPage={title:'Schumann audio lab',kicker:'14 / AUDIBLE SONIFIC
 <label>Plate shape <select id="sr-plate-shape"><option value="disc">Round disc</option><option value="square">Square</option><option value="rectangle">Rectangle</option><option value="hexagon">Hexagon</option></select></label>
 <label>View <select id="sr-plate-view"><option value="nodal">Nodal lines</option><option value="sand">Sand grains</option><option value="signed">Signed displacement</option><option value="contour">Contour map</option></select></label>
 <label>Manual drive (Hz) <input id="sr-plate-hz" type="number" value="440" min="20" max="1200" step="any" required></label>
-<label>Rectangle ratio <input id="sr-plate-ratio" type="number" value="1.5" min="1" max="2" step="0.05" required></label>
+<label>Rectangle ratio <input id="sr-plate-ratio" type="number" value="1.5" min="1" max="2" step="any" required></label>
 <label>Detail <input id="sr-plate-detail" type="number" min="2" max="10" value="6" required></label>
 <button class="button">Preview manual drive</button>
 </form>

@@ -127,7 +127,7 @@ void Promise.allSettled([
   $('sr-hist-day').value=days.find(d=>d.values.includes(null))?.date??days[0].date;setHistorical();showDate($('sr-target-day').value);
  }).catch(()=>{$('sr-station-summary').textContent='The station archive could not be loaded. No measured values displayed.';}),
  get(new URL('data/schumann-context.json',root)).then(x=>{mergeSnapshot(x,'Publication snapshot');recent();}),
- get(new URL('../schumann-live/snapshot.json',root)).then(x=>{mergeSnapshot(x,'Scheduled snapshot');recent();}),
+ get('https://raw.githubusercontent.com/occult-kranti/brainwave_opensync/refs/heads/schumann-context-data/snapshot.json').then(x=>{mergeSnapshot(x,'Scheduled snapshot');recent();}),
  refresh()
 ]);
 setInterval(()=>{if(document.visibilityState==='visible')void refresh();},900_000);

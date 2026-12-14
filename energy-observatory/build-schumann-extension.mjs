@@ -14,7 +14,7 @@ for(const [name,page,script] of [['schumann-live.html',livePage,'schumann-live-u
  .replace(/<main class="wrap" id="main">[\s\S]*?<\/main>/,()=>main)
  .replaceAll(' aria-current="page"','')
  .replace('<script type="module" src="src/schumann-ui.mjs"></script>', '')
- .replace('</head>',`<link rel="stylesheet" href="src/schumann-extra.css"><script type="module" src="src/${script}.mjs"></script></head>`);
+ .replace('</head>',`<link rel="stylesheet" href="src/schumann-extra.css"><script type="module" src="src/${script}.mjs"></script>${name==='schumann-listen.html'?'<script type="module" src="src/schumann-plates-ui.mjs"></script>':''}</head>`);
  await writeFile(join(out,name),html);
 }
 for(const e of await readdir(out,{withFileTypes:true})){

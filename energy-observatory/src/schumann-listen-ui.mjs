@@ -17,19 +17,20 @@ function create(){
 form.addEventListener('submit',e=>{
  e.preventDefault();
  try{
-  const {blob,kind,date,factor}=create();stop();nino.pause();
+  const {blob,kind,date,factor}=create();window.dispatchEvent(new Event('sr-stop-plate'));stop();nino.pause();
   const url=URL.createObjectURL(blob);active=url;player.src=url;player.volume=.7;
   void player.play().then(()=>{if(active===url)status(`${kind==='measured'?'Measured trace (gaps silent)':kind==='learned'?'Measured trace plus estimated gaps':'Synthetic model'}${date?' · '+date:''} · ×${factor} pitch mapping.`);}).catch(()=>{if(active===url){stop();status('Playback could not start. Try Download edited WAV.');}});
  }catch(e){status(e.message);}
 });
 player.addEventListener('ended',()=>{stop();status('Sound finished.');});
 player.addEventListener('error',()=>{if(active){stop();status('Audio could not be decoded.');}});
-nino.addEventListener('play',()=>{stop();status('Playing the supplied Niño WAV, not a station recording.');});
+nino.addEventListener('play',()=>{window.dispatchEvent(new Event('sr-stop-plate'));stop();status('Playing the supplied Niño WAV, not a station recording.');});
 $('sr-audio-stop').addEventListener('click',()=>{stop();nino.pause();status('Sound stopped.');});
 $('sr-audio-save').addEventListener('click',()=>{
  try{const {blob,kind,date}=create();const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`schumann-${kind}${date?'-'+date:''}.wav`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status('Exported the current edited sound.');}
  catch(e){status(e.message);}
 });
+window.addEventListener('sr-start-plate',()=>{stop();nino.pause();});
 window.addEventListener('pagehide',()=>{stop();nino.pause();});
 void fetch(new URL(nckPath,root)).then(r=>{if(!r.ok)throw Error();return r.text();}).then(raw=>{
  days=parseNck(raw);learned=learnNck(days);

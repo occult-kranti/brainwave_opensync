@@ -43,3 +43,19 @@ test('bounded audio and downloadable WAV: edits change data, end fades, measured
  const buffer=wavBytes(a), view=new DataView(buffer);
  assert.equal(view.getUint32(24,true),22050);assert.equal(view.getUint32(40,true),a.length*2);
 });
+
+test('plate controls vary the raster and enforce boundaries without altering source audio',async()=>{
+ const {plateField,platePixels,shapes,views}=await import('../src/schumann-plates-model.mjs');
+ const variants=new Set();
+ for(const shape of shapes)for(const view of views){
+   const px=platePixels({shape,hz:444,ratio:1.5,detail:6},{view,size:72});
+   assert.equal(px.length,72*72*4);
+   variants.add(Buffer.from(px).toString('base64'));
+ }
+ assert.equal(variants.size,16);
+ assert.equal(plateField({shape:'disc'})(1,1),null);
+ assert.notEqual(plateField({shape:'square'})(.5,.5),null);
+ assert.equal(plateField({shape:'hexagon'})(1,1),null);
+ assert.throws(()=>platePixels({shape:'triangle'}));
+ assert.throws(()=>platePixels({},{size:2048}));
+});

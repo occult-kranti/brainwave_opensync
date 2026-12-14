@@ -7,3 +7,6 @@
 .sr-watch-list li{display:flex;gap:.35rem;align-items:center;padding:.3rem .5rem;border:1px solid #98a19a;border-radius:4px}
 .sr-watch-list button{background:transparent;color:inherit;min-height:40px;min-width:36px;border:0;cursor:pointer}
 #sr-nino{max-width:100%}
+.sr-plate-figure{margin:1rem 0;max-width:500px}
+.sr-plate-figure canvas{display:block;width:100%;max-width:500px;height:auto;aspect-ratio:1;background:#110c1b;border:1px solid #75638b;border-radius:5px}
+.sr-plate-figure figcaption{margin-top:.55rem;font-size:.85rem}

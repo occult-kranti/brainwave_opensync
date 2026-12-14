@@ -175,3 +175,9 @@
 .ci-recording-sample button { border:1px solid #b9a58c; padding:10px 13px; min-height:44px; border-radius:3px; }
 .ci-recording-sample p { font-size:.78rem; margin:6px 0; }
 .ci-recording-sample small { display:block; color:#d8c9b9; max-width:85ch; }
+
+/* Featured recordings use the same signal path as a local file. */
+.ci-exhibit { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px; border:1px solid var(--ci-line); border-radius:5px; margin-block:9px; }
+.ci-exhibit .ci-source-note { margin-top:4px; }
+.ci-exhibit-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.ci-exhibit-actions a { color:inherit; text-decoration:none; }

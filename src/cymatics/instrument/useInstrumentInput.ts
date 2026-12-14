@@ -27,6 +27,8 @@ function inputError(error: unknown): string {
   return error instanceof Error ? error.message : 'Unable to start this input.';
 }
 
+export type PublishedSample = { url: string; name: string };
+
 export function useInstrumentInput(panicked: boolean) {
   const connection = useRef<Connection | null>(null);
   const cleanup = useRef<(() => void) | null>(null);
@@ -71,7 +73,7 @@ export function useInstrumentInput(panicked: boolean) {
     }
   }, [panicked, clear]);
 
-  const start = useCallback(async (input: Input, file?: File) => {
+  const start = useCallback(async (input: Input, file?: File | PublishedSample) => {
     stop();
     if (panicked) return;
     setSourceVersion((version) => version + 1);
@@ -104,13 +106,21 @@ export function useInstrumentInput(panicked: boolean) {
       const resume = context.resume();
       void resume.catch(() => {});
       if (input === 'file' && file) {
-        url = URL.createObjectURL(file);
-        element = new Audio(url);
+        const local = file instanceof File;
+        url = local ? URL.createObjectURL(file) : undefined;
+        element = new Audio(local ? url : file.url);
         owned = connectInput(context, element, url);
         connection.current = owned;
         const ended = () => { if (ticket === attempt.current) { stop(); setStatus('Audio file finished.'); } };
         element.addEventListener('ended', ended);
-        listeners.push(() => element?.removeEventListener('ended', ended));
+        const unavailable = () => {
+          if (ticket === attempt.current) { stop(); setStatus('This audio could not be loaded or decoded.'); }
+        };
+        element.addEventListener('error', unavailable);
+        listeners.push(() => {
+          element?.removeEventListener('ended', ended);
+          element?.removeEventListener('error', unavailable);
+        });
         await Promise.all([resume, element.play()]);
         if (ticket === attempt.current) { setFilename(file.name); setSourceLabel(file.name); }
       } else {

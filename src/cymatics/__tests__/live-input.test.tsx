@@ -110,6 +110,39 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
+describe('published recording input', () => {
+  it('starts from a trusted static source, analyzes silently, and closes on end', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    try {
+      await mount();
+      const sample = { url: '/brainwave_opensync/cymatics-audio/example.wav', name: 'Example WAV' };
+      await act(async () => input.start('file', sample));
+      expect(play).toHaveBeenCalledOnce();
+      expect(input.active).toBe(true);
+      expect(input.filename).toBe(sample.name);
+      expect(input.connection.current?.element?.getAttribute('src')).toBe(sample.url);
+      const context = contexts[0];
+      expect(context.nodes.filter((node) => node.connections.includes(context.destination)).map((node) => node.gain.value)).toEqual([0]);
+      await act(async () => input.connection.current?.element?.dispatchEvent(new Event('ended')));
+      expect(context.close).toHaveBeenCalledOnce();
+      expect(input.active).toBe(false);
+      expect(input.status).toBe('Audio file finished.');
+    } finally { play.mockRestore(); }
+  });
+
+  it('closes and discards the recording when the global panic state changes', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    try {
+      await mount();
+      await act(async () => input.start('file', { url: '/sample.wav', name: 'Sample' }));
+      await mount(true);
+      expect(contexts[0].close).toHaveBeenCalledOnce();
+      expect(input.connection.current).toBeNull();
+      expect(input.active).toBe(false);
+    } finally { play.mockRestore(); }
+  });
+});
+
 describe('live laptop audio input lifecycle', () => {
   it('requests the picker during the click, keeps original playback, and asks for audio', async () => {
     const pending = deferred<Stream>();

@@ -33,6 +33,12 @@ Version 3 starts with **Listen, Create, and Inspect**. [Presets](https://occult-
 - The app calculates and measures audio. It does not measure brain activity or a human consciousness frequency.
 - Gain limits, a session timer, a seven-day dose estimate, and Stop all sound controls apply to playback. Device volume determines actual listening level; short previews are excluded from the Studio dose log.
 
+## Featured Cymatics recording
+
+Open [Niño 2024 A1 in Cymatic Studio](https://occult-kranti.github.io/brainwave_opensync/cymatics/?sample=nino-2024-a1&scene=violet)
+and select **Visualize the WAV**. The view reacts to the supplied recording and runs silently; the exact
+WAV can be downloaded separately. These are simulations, not filmed plate patterns.
+
 ## Bashar sounds
 
 Open [Bashar sounds](https://occult-kranti.github.io/brainwave_opensync/presets?collection=bashar) for the scale sequence, alpha/gamma comparison, golden-ratio pitch ladder, and a simultaneous bowl chord over a 110 Hz root. Each sound can be previewed, loaded into Studio, edited, saved, and exported. **Details & steps** plays any segment for eight seconds. Starting pitches and timings are app choices; the source claims remain unverified.

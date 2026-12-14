@@ -7,6 +7,11 @@ import { makeTone } from '@/cymatics/instrument/signal';
 const PrecisionCymatics = lazy(() => import('./PrecisionCymatics'));
 const SampleLab = lazy(() => import('./SampleLab'));
 const TONE_ID = 'cymatics:instrument';
+const base = import.meta.env.BASE_URL;
+const nino = base === '/' || base === '/brainwave_opensync/' ? {
+  name: 'Niño 2024 A1 sonification',
+  url: `${base}cymatics-audio/nino2024_a1_sonified.wav`,
+} : undefined;
 
 export default function Cymatics() {
   const { engineRef, governor, panicked, paused, previewId, running, stopPreview, togglePreview } = useSession();
@@ -22,6 +27,7 @@ export default function Cymatics() {
   };
 
   return <Instrument
+    sample={nino}
     getStudioSignal={getStudioSignal}
     playTone={playTone}
     stopTone={() => { if (previewId === TONE_ID) stopPreview(); }}

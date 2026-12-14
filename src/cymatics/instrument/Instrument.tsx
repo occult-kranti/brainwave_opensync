@@ -6,7 +6,7 @@ import { makeDemoSignal, signalReader, type Analysers, type Signal } from './sig
 import AudioAnalysis from './AudioAnalysis';
 import { useAnalysisSample } from './useAnalysisSample';
 import { createRenderer } from './render';
-import { useInstrumentInput } from './useInstrumentInput';
+import { useInstrumentInput, type PublishedSample } from './useInstrumentInput';
 import { downloadBlob, startCapture } from './Capture';
 import './instrument.css';
 
@@ -19,6 +19,7 @@ interface Props {
   sessionPaused: boolean;
   panicked: boolean;
   advanced: ReactNode;
+  sample?: PublishedSample;
   fileAnalysis?: (file: File | null) => ReactNode;
 }
 
@@ -90,7 +91,9 @@ function Dial({ name, value, change, max = 100 }: { name: string; value: number;
 
 export default function Instrument(props: Props) {
   const [look, setLook] = useState(startingLook);
-  const [input, setInput] = useState<Input>('tone');
+  const [input, setInput] = useState<Input>(() =>
+    props.sample && typeof location !== 'undefined' && new URLSearchParams(location.search).get('sample') === 'nino-2024-a1' ? 'file' : 'tone');
+  const [usingSample, setUsingSample] = useState(false);
   const [frozen, setFrozen] = useState(() => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
   const [settings, setSettings] = useState(false);
   const [advanced, setAdvanced] = useState(false);
@@ -176,6 +179,7 @@ export default function Instrument(props: Props) {
     analysisSignal.current = null;
     setQuietInput(false);
     if (props.tonePlaying) props.stopTone();
+    setUsingSample(false);
     setInput(next);
   };
   const pickLook = (next: Look) => {
@@ -256,6 +260,7 @@ export default function Instrument(props: Props) {
   };
   const share = async () => {
     const url = new URL(location.href);
+    if (usingSample) url.searchParams.set('sample', 'nino-2024-a1');
     url.searchParams.delete('scene');
     url.searchParams.set('look', JSON.stringify(look));
     try {
@@ -306,6 +311,24 @@ export default function Instrument(props: Props) {
           <div className="ci-view-picker" aria-label="Visualization">
             {VIEW_CHOICES.map(({ id, label, icon: Icon }) => <button type="button" key={id} aria-pressed={look.view === id} onClick={() => set('view', id)}><Icon size={16} />{label}</button>)}
           </div>
+          {props.sample && <div className="ci-exhibit">
+            <div><strong>{props.sample.name}</strong><p className="ci-source-note">53-second supplied WAV · simulated patterns, no automatic sound</p></div>
+            <div className="ci-exhibit-actions">
+              <button className="ci-source-action ci-play" type="button" disabled={props.panicked} onClick={() => {
+                if (usingSample && (active || waiting)) { stop(); return; }
+                if (!props.sample) return;
+                if (props.tonePlaying) props.stopTone();
+                setSelectedFile(null);
+                setUsingSample(true);
+                setInput('file');
+                void start('file', props.sample);
+              }}>
+                {usingSample && (active || waiting) ? <><Square size={15} /> {waiting ? 'Cancel loading' : 'Stop visualization'}</> : <><Play size={15} /> Visualize the WAV</>}
+              </button>
+              <a className="ci-source-action" href={props.sample.url} download="nino2024_a1_sonified.wav"><ArrowDownToLine size={15} /> Download WAV</a>
+            </div>
+            {usingSample && status && <p className="ci-source-note" role="status">{status}</p>}
+          </div>}
           <div ref={surface} className={`ci-surface${stage ? ' ci-is-stage' : ''}`}>
             <div className="ci-reticle" aria-hidden="true"><i /><i /><i /><i /></div>
             <div className="ci-figure-label"><span>FIG. {scene.number}</span><strong>{MODELS[look.view][0]}</strong></div>
@@ -386,14 +409,14 @@ export default function Instrument(props: Props) {
             {input === 'file' && <>
               <input ref={file} hidden type="file" accept="audio/*,.m4a,.wav,.mp3,.flac,.ogg" onChange={(event) => {
                 const selected = event.target.files?.[0];
-                if (selected) { setSelectedFile(selected); void start('file', selected); }
+                if (selected) { setUsingSample(false); setSelectedFile(selected); void start('file', selected); }
                 event.target.value = '';
               }} />
               <button className="ci-source-action" type="button" onClick={() => file.current?.click()}><ArrowDownToLine size={16} /> Choose audio file</button>
               {active && <button type="button" className="ci-text-button" onClick={stop}>Stop file</button>}
               {filename && <p className="ci-source-note" title={filename}>{filename}</p>}
             </>}
-            {status && <p className="ci-source-note" role="status">{status}</p>}
+            {status && !usingSample && <p className="ci-source-note" role="status">{status}</p>}
           </section>
 
           <section>

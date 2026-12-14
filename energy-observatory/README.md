@@ -21,10 +21,3 @@ The `versions/` directory preserves original source bytes for the earlier copper
 ## E1 proof execution
 
 `dephasing.html` completes the roadmap's smallest mathematical target with six roles, two dedicated workers and three adaptive rounds. The qubit dephasing work-loss bound has an all-parameter analytic proof, complete equality cases, independent matrix/high-precision checks and a calculator with explicit numerical limits. This is an established-theory application, not a new physical energy source. Read `research/dephasing-work-bound/advisor.md`; reproduce with `python3 -B research/dephasing-work-bound/check_release.py --output /tmp/e1-replay.json`. Earlier planning records are preserved.
-
-## Schumann data and audio lab
-
-- `schumann-live.html` refreshes NOAA's observed Kp, status-labelled forecast, and 27-day outlook independently. It separates forecast target dates, missing station data, and measurements. Dates saved in the browser are not account-level reminders.
-- The licensed Nagycenk February 2023 table is reshaped into 48 UTC half-hour slots per date. A per-slot training median provides a deliberately simple machine-learning baseline: train on the first eight dates, test on the later three, and compare with the constant training median. Never store an estimate in an observed field or extrapolate those values to 2026. The model can perform worse than the baseline and does not know the missing truth.
-- `schumann-listen.html` plays audible renditions of editable modes or the historical measured/estimated trace. The multiplier changes pitch; playback also compresses station time. The original supplied Niño recording is separate from the station archive.
-- `node scripts/refresh-schumann-context.mjs PATH` uses only the three pinned NOAA products and refuses to overwrite the last-good snapshot on an incomplete or stale response. Public deployment refresh and in-browser refresh are independent.

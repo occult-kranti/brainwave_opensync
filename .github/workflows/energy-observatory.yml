@@ -43,6 +43,7 @@ jobs:
           npm --prefix versions/location-v1.1 test
           npm --prefix versions/position-v1.0 test
           python3 -B research/schumann-contact-2026-10-29/check_release.py --output /tmp/contact-check.json
+          node build-schumann-extension.mjs
           node build-contact.mjs
       - name: Publish only devices/energy
         env:

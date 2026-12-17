@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "retrievedAt": "2026-12-17T00:17:49.346Z",
+  "retrievedAt": "2026-12-17T13:23:28.443Z",
   "observed": {
     "rows": [
       {
@@ -282,9 +282,29 @@
         "t": 1797454800000,
         "kp": 1.67,
         "kind": "observed"
+      },
+      {
+        "t": 1797465600000,
+        "kp": 1.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1797476400000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1797487200000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1797498000000,
+        "kp": 1.33,
+        "kind": "observed"
       }
     ],
-    "retrievedAt": "2026-12-17T00:17:49.342Z",
+    "retrievedAt": "2026-12-17T13:23:28.427Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
   },
   "forecast": {
@@ -571,23 +591,23 @@
       },
       {
         "t": 1797465600000,
-        "kp": 2.33,
-        "kind": "estimated"
+        "kp": 1.67,
+        "kind": "observed"
       },
       {
         "t": 1797476400000,
-        "kp": 2.33,
-        "kind": "estimated"
+        "kp": 1.33,
+        "kind": "observed"
       },
       {
         "t": 1797487200000,
-        "kp": 2.67,
-        "kind": "estimated"
+        "kp": 1.33,
+        "kind": "observed"
       },
       {
         "t": 1797498000000,
-        "kp": 3.67,
-        "kind": "estimated"
+        "kp": 1.33,
+        "kind": "observed"
       },
       {
         "t": 1797508800000,
@@ -686,16 +706,16 @@
       },
       {
         "t": 1797714000000,
-        "kp": 2,
+        "kp": 3.33,
         "kind": "predicted"
       },
       {
         "t": 1797724800000,
-        "kp": 1.67,
+        "kp": 3.33,
         "kind": "predicted"
       }
     ],
-    "retrievedAt": "2026-12-17T00:17:49.342Z",
+    "retrievedAt": "2026-12-17T13:23:28.423Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
   },
   "outlook": {
@@ -866,7 +886,7 @@
         }
       ]
     },
-    "retrievedAt": "2026-12-17T00:17:49.340Z",
+    "retrievedAt": "2026-12-17T13:23:28.442Z",
     "url": "https://services.swpc.noaa.gov/text/27-day-outlook.txt"
   }
 }

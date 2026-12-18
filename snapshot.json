@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "retrievedAt": "2026-12-18T12:57:30.844Z",
+  "retrievedAt": "2026-12-18T22:08:59.657Z",
   "observed": {
     "rows": [
       {
@@ -302,9 +302,24 @@
         "t": 1797584400000,
         "kp": 0.67,
         "kind": "observed"
+      },
+      {
+        "t": 1797595200000,
+        "kp": 0.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1797606000000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1797616800000,
+        "kp": 1,
+        "kind": "observed"
       }
     ],
-    "retrievedAt": "2026-12-18T12:57:30.792Z",
+    "retrievedAt": "2026-12-18T22:08:59.650Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
   },
   "forecast": {
@@ -611,18 +626,18 @@
       },
       {
         "t": 1797595200000,
-        "kp": 2,
-        "kind": "estimated"
+        "kp": 0.33,
+        "kind": "observed"
       },
       {
         "t": 1797606000000,
-        "kp": 2.33,
-        "kind": "estimated"
+        "kp": 1,
+        "kind": "observed"
       },
       {
         "t": 1797616800000,
-        "kp": 2.67,
-        "kind": "estimated"
+        "kp": 1,
+        "kind": "observed"
       },
       {
         "t": 1797627600000,
@@ -676,17 +691,17 @@
       },
       {
         "t": 1797735600000,
-        "kp": 5,
+        "kp": 2.33,
         "kind": "predicted"
       },
       {
         "t": 1797746400000,
-        "kp": 4.67,
+        "kp": 2.67,
         "kind": "predicted"
       },
       {
         "t": 1797757200000,
-        "kp": 4.33,
+        "kp": 3.33,
         "kind": "predicted"
       },
       {
@@ -696,26 +711,26 @@
       },
       {
         "t": 1797778800000,
-        "kp": 3.33,
+        "kp": 4.33,
         "kind": "predicted"
       },
       {
         "t": 1797789600000,
-        "kp": 2.33,
+        "kp": 4.67,
         "kind": "predicted"
       },
       {
         "t": 1797800400000,
-        "kp": 2.67,
+        "kp": 5,
         "kind": "predicted"
       },
       {
         "t": 1797811200000,
-        "kp": 3.33,
+        "kp": 4.67,
         "kind": "predicted"
       }
     ],
-    "retrievedAt": "2026-12-18T12:57:30.843Z",
+    "retrievedAt": "2026-12-18T22:08:59.652Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
   },
   "outlook": {
@@ -886,7 +901,7 @@
         }
       ]
     },
-    "retrievedAt": "2026-12-18T12:57:30.807Z",
+    "retrievedAt": "2026-12-18T22:08:59.653Z",
     "url": "https://services.swpc.noaa.gov/text/27-day-outlook.txt"
   }
 }

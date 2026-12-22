@@ -1,0 +1,45 @@
+name: Deploy Schumann sound table
+
+# Manual only: run it from Actions on branch research/schumann-sound to put the page live.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  schumann-site:
+    if: github.ref == 'refs/heads/research/schumann-sound'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check and build (refuses restricted station data)
+        working-directory: schumann-sound
+        run: npm run check
+      - name: Publish only the Schumann sound table
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch gh-pages "$REMOTE" site
+          mkdir -p site/devices/schumann
+          rsync -a --delete schumann-sound/dist/ site/devices/schumann/
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- devices/schumann
+          if git diff --cached --quiet; then
+            echo "Schumann sound table already current"
+            exit 0
+          fi
+          git commit --quiet -m "Deploy Schumann sound table ${GITHUB_SHA::7}"
+          git push --quiet origin gh-pages

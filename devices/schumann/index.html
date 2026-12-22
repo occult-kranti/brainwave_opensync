@@ -30,6 +30,7 @@
       <a href="#compare" data-nav="compare">Real vs generated</a>
       <a href="#ancient" data-nav="ancient">Ancient sites</a>
       <a href="#binaural" data-nav="binaural">Binaural</a>
+      <a href="#spiral" data-nav="spiral">Spiral</a>
     </nav>
   </div>
   <p id="load-status" class="load-status wrap" role="status" aria-live="polite">Loading sound data…</p>
@@ -480,6 +481,64 @@
       <p>How it works: the left ear hears the base tone and the right ear hears the base tone plus the beat. The brain hears a beat at the difference (Oster, Scientific American, 1973). A 2023 systematic review found the reported effects on attention, mood and brain waves inconsistent (Ingendoh, Posny and Heine, PLOS ONE 18: e0286023).</p>
       <p>The plates: each ear's pattern blends the free square plate's modes near that tone, using the same kind of plate model as the main table. Nothing flashes at the beat rate.</p>
     </details>
+  </div>
+</section>
+<section class="view" id="view-spiral" data-view="spiral" aria-labelledby="sp-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="sp-h">Fibonacci spiral sound</h2>
+      <label class="sp-optional"><input type="checkbox" id="sp-show" checked> Show Spiral in the menu</label>
+      <p class="view-intro">A sunflower places each new seed 137.5&deg; (the golden angle) round from the last, and Fibonacci-numbered spirals appear. Here each seed becomes a note: its angle picks the place in the octave and its distance from the centre the octave. Each note then shakes a metal plate, and the sand shows the plate's pattern for that note. The reverse panel reads a picture of a sand pattern and estimates the frequency that made it.</p>
+    </div>
+    <div class="sp-grid">
+      <div class="panel">
+        <h3 class="panel-h">Your spiral</h3>
+        <div class="controls">
+          <div class="control grow">
+            <label class="field-label" for="sp-kind">Pattern</label>
+            <select id="sp-kind" class="select"><option value="phyllotaxis">Sunflower seeds (golden angle)</option><option value="golden">Golden spiral (grows by phi each quarter turn)</option></select>
+          </div>
+        </div>
+        <div class="slider"><label for="sp-seeds">Seeds <output id="sp-seeds-out">233</output></label><input type="range" id="sp-seeds" min="21" max="987" step="1" value="233"></div>
+        <div class="slider"><label for="sp-angle">Turn between seeds <output id="sp-angle-out">137.51&deg;</output></label><input type="range" id="sp-angle" min="120" max="160" step="0.01" value="137.51"></div>
+        <div class="row-gap"><button type="button" id="sp-golden" class="btn quiet">Golden angle</button><button type="button" id="sp-fib" class="btn quiet">Nearest Fibonacci number of seeds</button></div>
+        <div class="slider"><label for="sp-base">Lowest note <output id="sp-base-out">220 Hz</output></label><input type="range" id="sp-base" min="60" max="600" step="1" value="220"></div>
+        <div class="slider"><label for="sp-secs">Length <output id="sp-secs-out">21 s</output></label><input type="range" id="sp-secs" min="8" max="60" step="1" value="21"></div>
+        <div class="slider"><label for="sp-vol">Volume <output id="sp-vol-out">40%</output></label><input type="range" id="sp-vol" min="0" max="1" step="0.01" value="0.4"></div>
+        <div class="row-gap">
+          <button type="button" id="sp-play" class="btn primary">Play spiral</button>
+          <button type="button" id="sp-wav" class="btn quiet">Download WAV</button>
+        </div>
+        <p id="sp-info" class="small muted" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <div class="sp-pair">
+          <figure><canvas id="sp-art" width="480" height="480" aria-label="The spiral, each seed coloured by its note"></canvas><figcaption>The spiral</figcaption></figure>
+          <figure><canvas id="sp-plate" width="360" height="360" aria-label="Sand on a square plate for the note now playing"></canvas><figcaption id="sp-plate-cap">The plate</figcaption></figure>
+        </div>
+        <h3 class="panel-h">Plate</h3>
+        <div class="controls">
+          <div class="control"><label class="field-label" for="sp-mat">Material</label><select id="sp-mat" class="select"><option value="steel">Steel</option><option value="brass">Brass</option><option value="aluminium">Aluminium</option><option value="glass">Glass</option></select></div>
+          <div class="control"><label class="field-label" for="sp-size">Side (cm)</label><input id="sp-size" class="select" type="number" min="5" max="100" step="1" value="24"></div>
+          <div class="control"><label class="field-label" for="sp-thick">Thickness (mm)</label><input id="sp-thick" class="select" type="number" min="0.2" max="10" step="0.1" value="1"></div>
+        </div>
+        <p class="small muted">Plate frequencies come from a thin-plate model of a square plate, so they are estimates; a real plate's edges and clamping shift them.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="panel-h">Picture to frequency</h3>
+      <p class="small">Choose a photo or drawing of a sand pattern on a square plate, or use the spiral page's own pictures. The page finds the plate patterns that match best and estimates their frequencies for the plate set above. A picture alone can't fix one frequency: the same pattern sounds lower on a bigger or thinner plate. Your picture stays in this browser and is never uploaded.</p>
+      <div class="row-gap">
+        <label class="btn" for="sp-file">Choose a picture</label><input id="sp-file" type="file" accept="image/*" hidden>
+        <button type="button" id="sp-use-plate" class="btn quiet">Use the plate's sand</button>
+        <button type="button" id="sp-use-art" class="btn quiet">Use the spiral</button>
+        <button type="button" id="sp-check" class="btn quiet">Check the method</button>
+      </div>
+      <div class="sp-rev">
+        <figure><canvas id="sp-in" width="128" height="128" aria-label="The picture as the page reads it"></canvas><figcaption>As read</figcaption></figure>
+        <div id="sp-results" class="sp-results" role="status" aria-live="polite"><p class="small muted">No picture yet.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 

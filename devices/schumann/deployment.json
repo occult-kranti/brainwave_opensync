@@ -1,7 +1,7 @@
 {
   "site": "Schumann sound table",
   "branch": "research/schumann-sound",
-  "commit": "74f6404e61093cbc607f7be2d4d133373f02e36f",
+  "commit": "6b1b8dc1e9296cf515693c307907c9a9b446f979",
   "path": "/brainwave_opensync/devices/schumann/",
   "files": 104,
   "sounds": 73,

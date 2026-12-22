@@ -435,6 +435,7 @@
       if (name !== 'builder') Builder.stop();
       if (name !== 'tone') Tone.off();
       if (name !== 'binaural') Binaural.stop();
+      if (name !== 'spiral' && typeof Spiral !== 'undefined' && Spiral.on) Spiral.stop();
     },
     active() {
       if (Player.playing) return 'clip';
@@ -3190,6 +3191,420 @@
   };
 
   /* ------------------------------------------------------------------ */
+  /* Fibonacci spiral sound, and picture to frequency                     */
+  /* ------------------------------------------------------------------ */
+  const SP = (function () {
+    // Spiral core: Fibonacci / golden-angle spirals -> notes -> plate modes, and a picture -> plate-mode -> frequency estimate.
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const GOLDEN_ANGLE = 360 * (2 - PHI);           // 137.5077...
+    const MATERIALS = {                              // Young's modulus (Pa), density (kg/m3), Poisson's ratio
+      steel: { E: 200e9, rho: 7850, nu: 0.29, name: 'Steel' },
+      brass: { E: 100e9, rho: 8500, nu: 0.34, name: 'Brass' },
+      aluminium: { E: 69e9, rho: 2700, nu: 0.33, name: 'Aluminium' },
+      glass: { E: 70e9, rho: 2500, nu: 0.22, name: 'Glass' },
+    };
+    function fib(n) { const a = [1, 1]; while (a.length < n) a.push(a[a.length - 1] + a[a.length - 2]); return a.slice(0, n); }
+
+    /** Seeds of a sunflower-style spiral (Vogel's model): seed k at angle k x divergence, radius proportional to sqrt(k). */
+    function spiralPoints({ seeds = 233, angle = GOLDEN_ANGLE, kind = 'phyllotaxis', turns = 4 } = {}) {
+      const pts = [];
+      for (let k = 0; k < seeds; k++) {
+        let r, th;
+        if (kind === 'golden') {          // golden (logarithmic) spiral: radius grows by phi every quarter turn
+          th = (k / Math.max(1, seeds - 1)) * turns * 2 * Math.PI;
+          r = Math.pow(PHI, (2 * th) / Math.PI) / Math.pow(PHI, (2 * turns * 2 * Math.PI) / Math.PI);
+        } else {
+          th = (k * angle * Math.PI) / 180;
+          r = Math.sqrt((k + 0.5) / seeds);
+        }
+        pts.push({ k, r, th, x: 0.5 + 0.5 * r * Math.cos(th), y: 0.5 + 0.5 * r * Math.sin(th) });
+      }
+      return pts;
+    }
+
+    /** Each seed becomes a note: its angle picks the place inside the octave, its distance from the centre the octave.
+     * With the golden angle, each note sits 137.5/360 of an octave (4.58 semitones) above the last, so the melody never repeats. */
+    function spiralNotes(pts, { base = 220, octaves = 2, seconds = 21 } = {}) {
+      const n = pts.length;
+      return pts.map((p) => {
+        const cls = (((p.th / (2 * Math.PI)) % 1) + 1) % 1;
+        const oct = Math.min(octaves - 1, Math.floor(p.r * octaves));
+        return { t: (p.k / n) * seconds, hz: base * Math.pow(2, oct + cls), r: p.r };
+      });
+    }
+
+    /** Count the visible spiral arms (parastichies): the Fibonacci number m whose neighbour seeds k and k+m sit closest. */
+    function parastichies(pts) {
+      const out = [];
+      for (const m of fib(14).slice(2)) {
+        if (m >= pts.length) break;
+        let d = 0, c = 0;
+        for (let k = Math.floor(pts.length / 2); k + m < pts.length; k++) { d += Math.hypot(pts[k].x - pts[k + m].x, pts[k].y - pts[k + m].y); c++; }
+        if (c) out.push({ m, d: d / c });
+      }
+      out.sort((a, b) => a.d - b.d);
+      return out.slice(0, 2).map((o) => o.m).sort((a, b) => a - b);
+    }
+
+    /** Render the melody to a stereo buffer (soft bell-like notes and a quiet drone of base and base x phi). */
+    function renderSpiral(notes, { base = 220, seconds = 21, sr = 22050, gain = 0.18 } = {}) {
+      const n = Math.round(seconds * sr) + sr;
+      const L = new Float32Array(n), R = new Float32Array(n);
+      for (const nt of notes) {
+        const i0 = Math.round(nt.t * sr), len = Math.round(sr * 1.2), pan = 0.5 + 0.35 * Math.cos(nt.r * 6.283);
+        for (let i = 0; i < len && i0 + i < n; i++) {
+          const t = i / sr, env = Math.min(1, t / 0.006) * Math.exp(-t * 3.2);
+          const v = gain * env * (Math.sin(2 * Math.PI * nt.hz * t) + 0.25 * Math.sin(2 * Math.PI * nt.hz * 2 * t));
+          L[i0 + i] += v * (1 - pan); R[i0 + i] += v * pan;
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        const t = i / sr, env = Math.min(1, t / 2) * Math.min(1, (n / sr - t) / 2);
+        const d = 0.05 * env * (Math.sin(2 * Math.PI * base / 2 * t) + 0.6 * Math.sin(2 * Math.PI * base / 2 * PHI * t));
+        L[i] += d; R[i] += d;
+      }
+      let pk = 1e-9; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+      if (pk > 0.9) { const s = 0.9 / pk; for (let i = 0; i < n; i++) { L[i] *= s; R[i] *= s; } }
+      return { L, R, sr };
+    }
+
+    /* ---------------- plates ---------------- */
+    /** Mode shape of a square plate, (n,m) with n > m: cos(n pi x)cos(m pi y) - cos(m pi x)cos(n pi y) (a standard Chladni figure). */
+    function squareMode(n, m, x, y) { const P = Math.PI; return Math.cos(n * P * x) * Math.cos(m * P * y) - Math.cos(m * P * x) * Math.cos(n * P * y); }
+
+    /** Estimated frequency of square-plate mode (n,m) from a thin-plate (Kirchhoff) model:
+     * f = (pi/2) sqrt(D / (rho h)) (n^2 + m^2) / L^2, with D = E h^3 / (12 (1 - nu^2)). Real plates differ (edges, clamping), so it is an estimate. */
+    function squareModeHz(n, m, { L = 0.24, h = 0.001, material = 'steel' } = {}) {
+      const M = MATERIALS[material] || MATERIALS.steel;
+      const D = (M.E * h * h * h) / (12 * (1 - M.nu * M.nu));
+      return (Math.PI / 2) * Math.sqrt(D / (M.rho * h)) * (n * n + m * m) / (L * L);
+    }
+
+    /** The modes a plate sounds near f (inverse of squareModeHz). */
+    function modesNear(f, plate, count = 3) {
+      const out = [];
+      for (let n = 1; n <= 12; n++) for (let m = 0; m < n; m++) out.push({ n, m, hz: squareModeHz(n, m, plate) });
+      out.sort((a, b) => Math.abs(Math.log(a.hz / f)) - Math.abs(Math.log(b.hz / f)));
+      return out.slice(0, count);
+    }
+
+    /** Sand mask (1 = sand) of mode (n,m) on a G x G grid: sand gathers where the plate barely moves. */
+    function modeMask(n, m, G = 64, width = 0.12) {
+      const out = new Float32Array(G * G); let mx = 1e-9;
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const v = Math.abs(squareMode(n, m, (x + 0.5) / G, (y + 0.5) / G)); out[y * G + x] = v; mx = Math.max(mx, v); }
+      for (let i = 0; i < out.length; i++) out[i] = out[i] / mx < width ? 1 : 0;
+      return out;
+    }
+
+    /** From a grey picture (values 0..1 on a G x G grid, sand bright), find the square-plate modes whose still lines best
+     * match the sand. Score = correlation between sand and closeness to a still line. The picture is mirrored and turned
+     * in all 8 ways, since a photo can be taken from any side. */
+    function estimateModes(gray, G = 64, top = 3) {
+      // Otsu threshold
+      const hist = new Array(64).fill(0);
+      for (const v of gray) hist[Math.min(63, Math.max(0, Math.floor(v * 64)))]++;
+      let sum = 0; for (let i = 0; i < 64; i++) sum += i * hist[i];
+      let wB = 0, sB = 0, best = 0, thr = 32; const tot = gray.length;
+      for (let i = 0; i < 64; i++) { wB += hist[i]; if (!wB) continue; const wF = tot - wB; if (!wF) break; sB += i * hist[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) ** 2; if (v > best) { best = v; thr = i; } }
+      const sand = new Float32Array(G * G);
+      for (let i = 0; i < G * G; i++) sand[i] = gray[i] * 64 > thr + 0.5 ? 1 : 0;
+      const mean = sand.reduce((a, b) => a + b, 0) / sand.length;
+      const res = [];
+      for (let n = 1; n <= 12; n++) for (let m = 0; m < n; m++) {
+        const A = new Float32Array(G * G); let mx = 1e-9;
+        for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const v = Math.abs(squareMode(n, m, (x + 0.5) / G, (y + 0.5) / G)); A[y * G + x] = v; mx = Math.max(mx, v); }
+        const S = A.map((v) => Math.exp(-(v / mx) / 0.12));  // 1 on a still line, falling off away from it
+        const sm = S.reduce((a, b) => a + b, 0) / S.length;
+        let bestR = -2;
+        for (let o = 0; o < 8; o++) {
+          let sxy = 0, sxx = 0, syy = 0;
+          for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+            let u = x, v = y;
+            if (o & 1) u = G - 1 - u; if (o & 2) v = G - 1 - v; if (o & 4) { const t = u; u = v; v = t; }
+            const a = sand[v * G + u] - mean, b = S[y * G + x] - sm;
+            sxy += a * b; sxx += a * a; syy += b * b;
+          }
+          bestR = Math.max(bestR, sxy / Math.sqrt(sxx * syy + 1e-12));
+        }
+        res.push({ n, m, score: bestR });
+      }
+      res.sort((a, b) => b.score - a.score);
+      return res.slice(0, top);
+    }
+    return { PHI, GOLDEN_ANGLE, MATERIALS, fib, spiralPoints, spiralNotes, parastichies, renderSpiral, squareMode, squareModeHz, modesNear, modeMask, estimateModes };
+  })();
+
+  // A small sand plate: grains shaken where the plate moves, drifting to its still lines (as on the binaural page).
+  function makeSand(cv, rim) {
+    if (!cv || !cv.getContext) return null;
+    const cx = cv.getContext('2d');
+    if (!cx || !cx.createImageData) return null;
+    const low = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+    const n = low ? 8000 : 14000, G = 96, W = cv.width, H = cv.height;
+    const S = { n: n, px: new Float32Array(n), py: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n), tone: new Uint8Array(n),
+      A: new Float32Array(G * G), GX: new Float32Array(G * G), GY: new Float32Array(G * G), heap: new Uint16Array(G * G), img: cx.createImageData(W, H), form: 0, key: '' };
+    for (let i = 0; i < n; i++) { S.px[i] = Math.random(); S.py[i] = Math.random(); S.tone[i] = (Math.random() * SAND_RGB.length) | 0; }
+    const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H;
+    const bg = bgc.getContext('2d');
+    const gr = bg.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#3a4243'); gr.addColorStop(1, '#252c2d');
+    bg.fillStyle = gr; bg.fillRect(0, 0, W, H);
+    bg.strokeStyle = 'rgb(' + rim.join(',') + ')'; bg.lineWidth = 2; bg.strokeRect(1, 1, W - 2, H - 2);
+    const bgd = bg.getImageData(0, 0, W, H).data;
+    S.setModes = (modes) => {  // modes: [{n, m, a}]
+      const key = modes.map((md) => md.n + ',' + md.m + ',' + md.a.toFixed(2)).join(';');
+      if (key === S.key) return;
+      S.key = key; S.form = 2.2;
+      let mx = 1e-9;
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+        let v = 0;
+        for (const md of modes) v += md.a * SP.squareMode(md.n, md.m, (x + 0.5) / G, (y + 0.5) / G);
+        S.A[y * G + x] = Math.abs(v); if (Math.abs(v) > mx) mx = Math.abs(v);
+      }
+      for (let k = 0; k < G * G; k++) S.A[k] /= mx;
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+        const k = y * G + x;
+        S.GX[k] = (S.A[y * G + Math.min(G - 1, x + 1)] - S.A[y * G + Math.max(0, x - 1)]) * G / 2;
+        S.GY[k] = (S.A[Math.min(G - 1, y + 1) * G + x] - S.A[Math.max(0, y - 1) * G + x]) * G / 2;
+      }
+    };
+    S.step = (shake) => {
+      for (let i = 0; i < n; i++) {
+        let x = S.px[i], y = S.py[i];
+        const k = Math.min(G - 1, (y * G) | 0) * G + Math.min(G - 1, (x * G) | 0), a = S.A[k] * shake;
+        let ux = S.vx[i] * 0.55, uy = S.vy[i] * 0.55;
+        if (a > 0.035 && Math.random() < a * 1.6) {
+          ux += (Math.random() - 0.5) * a * 0.012 - S.GX[k] * 0.00045 * shake;
+          uy += (Math.random() - 0.5) * a * 0.012 - S.GY[k] * 0.00045 * shake;
+        }
+        x += ux; y += uy;
+        if (x < 0) { x = -x; ux = -ux; } else if (x > 1) { x = 2 - x; ux = -ux; }
+        if (y < 0) { y = -y; uy = -uy; } else if (y > 1) { y = 2 - y; uy = -uy; }
+        S.px[i] = Math.min(0.9999, Math.max(0, x)); S.py[i] = Math.min(0.9999, Math.max(0, y)); S.vx[i] = ux; S.vy[i] = uy;
+      }
+    };
+    S.draw = () => {
+      const d = S.img.data; d.set(bgd); S.heap.fill(0);
+      for (let i = 0; i < n; i++) S.heap[((S.py[i] * G) | 0) * G + ((S.px[i] * G) | 0)]++;
+      const avg = n / (G * G);
+      for (let i = 0; i < n; i++) {
+        const x = 1 + ((S.px[i] * (W - 4)) | 0), y = 1 + ((S.py[i] * (H - 4)) | 0), c = SAND_RGB[S.tone[i]];
+        const lit = Math.min(1.12, 0.78 + 0.05 * Math.sqrt(Math.max(0, S.heap[((S.py[i] * G) | 0) * G + ((S.px[i] * G) | 0)] - avg)));
+        const o = (y * W + x) * 4, o2 = o + W * 4 + 4;
+        d[o] = Math.min(255, c[0] * lit); d[o + 1] = Math.min(255, c[1] * lit); d[o + 2] = Math.min(255, c[2] * lit);
+        d[o2] = c[0] * 0.45; d[o2 + 1] = c[1] * 0.45; d[o2 + 2] = c[2] * 0.45;
+        d[o + 4] = c[0] * 0.8 * lit; d[o + 5] = c[1] * 0.8 * lit; d[o + 6] = c[2] * 0.8 * lit;
+      }
+      cx.putImageData(S.img, 0, 0);
+    };
+    S.settleNow = () => { for (let s = 0; s < 220; s++) S.step(0.9 * (1 - s / 220)); S.form = 0; S.draw(); };
+    return S;
+  }
+
+  const Spiral = {
+    ready: false, on: false, raf: 0, src: null, gain: null, t0: 0, pts: [], notes: [], cur: -1, sand: null,
+    opts() {
+      return { kind: $('sp-kind').value, seeds: +$('sp-seeds').value, angle: +$('sp-angle').value, base: +$('sp-base').value,
+        seconds: +$('sp-secs').value };
+    },
+    plate() { return { L: clamp(+$('sp-size').value || 24, 5, 100) / 100, h: clamp(+$('sp-thick').value || 1, 0.2, 10) / 1000, material: $('sp-mat').value }; },
+    // The plate's response to a note: every mode near it, weighted by how strongly it resonates (Q 30), as on a real plate.
+    modesFor(hz) {
+      const pl = this.plate(), out = [];
+      for (let n = 1; n <= 12; n++) for (let m = 0; m < n; m++) {
+        const r = hz / SP.squareModeHz(n, m, pl), a = 1 / Math.sqrt((1 - r * r) ** 2 + (r / 30) ** 2);
+        if (a > 1.5) out.push({ n: n, m: m, a: a - 1 });
+      }
+      if (!out.length) { const near = SP.modesNear(hz, pl, 1)[0]; out.push({ n: near.n, m: near.m, a: 1 }); }
+      out.sort((x, y) => y.a - x.a);
+      return out.slice(0, 4);
+    },
+    init() {
+      if (this.ready) return;
+      this.ready = true;
+      this.sand = makeSand($('sp-plate'), [219, 188, 124]);
+      ['sp-kind', 'sp-seeds', 'sp-angle', 'sp-base', 'sp-secs', 'sp-mat', 'sp-size', 'sp-thick'].forEach((id) => $(id).addEventListener('input', () => { if (this.on) this.stop(); this.redraw(); }));
+      $('sp-vol').addEventListener('input', () => { $('sp-vol-out').textContent = Math.round(+$('sp-vol').value * 100) + '%'; if (this.gain && AE.ctx) this.gain.gain.setTargetAtTime(+$('sp-vol').value * 0.8, AE.ctx.currentTime, 0.05); });
+      $('sp-golden').addEventListener('click', () => { $('sp-angle').value = SP.GOLDEN_ANGLE.toFixed(2); this.redraw(); });
+      $('sp-fib').addEventListener('click', () => {
+        const v = +$('sp-seeds').value, f = SP.fib(20).filter((x) => x >= 21 && x <= 987);
+        $('sp-seeds').value = f.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)); this.redraw();
+      });
+      $('sp-play').addEventListener('click', () => (this.on ? this.stop() : this.start()));
+      $('sp-wav').addEventListener('click', () => this.wav());
+      $('sp-file').addEventListener('change', (ev) => { const f = ev.target.files && ev.target.files[0]; if (f) this.readFile(f); ev.target.value = ''; });
+      $('sp-use-plate').addEventListener('click', () => this.analyse($('sp-plate'), 'the plate\'s sand'));
+      $('sp-use-art').addEventListener('click', () => this.analyse($('sp-art'), 'the spiral'));
+      $('sp-check').addEventListener('click', () => this.check());
+      this.redraw();
+    },
+    redraw() {
+      const o = this.opts();
+      $('sp-seeds-out').textContent = o.seeds;
+      $('sp-angle-out').textContent = o.angle.toFixed(2) + '\u00b0';
+      $('sp-base-out').textContent = o.base + ' Hz';
+      $('sp-secs-out').textContent = o.seconds + ' s';
+      $('sp-angle').disabled = o.kind === 'golden';
+      this.pts = SP.spiralPoints({ seeds: o.seeds, angle: o.angle, kind: o.kind });
+      this.notes = SP.spiralNotes(this.pts, { base: o.base, seconds: o.seconds });
+      const arms = o.kind === 'phyllotaxis' ? SP.parastichies(this.pts) : [];
+      const step = o.kind === 'phyllotaxis' ? (o.angle / 360) * 12 : null;
+      $('sp-info').textContent = (arms.length === 2 ? arms[0] + ' and ' + arms[1] + ' spirals show. ' : '') +
+        (step ? 'Each note sits ' + step.toFixed(2) + ' semitones round the octave from the last. ' : 'Notes climb with the spiral. ') +
+        o.seeds + ' notes, from ' + o.base + ' to ' + Math.round(o.base * 4) + ' Hz.';
+      this.cur = -1;
+      this.drawArt(-1);
+      if (this.sand) { this.sand.setModes(this.modesFor(this.notes[0].hz)); this.capFor(this.notes[0].hz); if (reducedMotion) this.sand.settleNow(); else this.loop(); }
+    },
+    capFor(hz) {
+      const m = this.modesFor(hz)[0];
+      $('sp-plate-cap').textContent = 'The plate at ' + Math.round(hz) + ' Hz (strongest pattern ' + m.n + ',' + m.m + ')';
+    },
+    drawArt(cur) {
+      const cv = $('sp-art'); if (!cv) return;
+      const g = cv.getContext('2d'); if (!g) return;
+      const W = cv.width;
+      g.fillStyle = '#1b2223'; g.fillRect(0, 0, W, W);
+      const n = this.pts.length, size = Math.max(1.6, W / Math.sqrt(n) * 0.32);
+      this.pts.forEach((p, i) => {
+        const nt = this.notes[i], cls = Math.log2(nt.hz / this.opts().base) % 1;
+        const played = cur >= 0 && i <= cur;
+        g.fillStyle = 'hsl(' + Math.round(38 + cls * 300) + ',' + (played ? 70 : 45) + '%,' + (played ? 66 : 48) + '%)';
+        g.beginPath(); g.arc(p.x * W, p.y * W, size * (0.55 + 0.6 * p.r), 0, 6.2832); g.fill();
+      });
+      if (cur >= 0 && this.pts[cur]) {
+        const p = this.pts[cur];
+        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(p.x * W, p.y * W, size * 2.4, 0, 6.2832); g.stroke();
+      }
+    },
+    start() {
+      const ctx = audioCtx();
+      if (!ctx) { $('sp-info').textContent = 'This browser cannot play sound here.'; return; }
+      Sources.stopAllExcept('spiral');
+      const o = this.opts(), r = SP.renderSpiral(this.notes, { base: o.base, seconds: o.seconds, sr: 22050 });
+      const buf = ctx.createBuffer(2, r.L.length, r.sr);
+      buf.getChannelData(0).set(r.L); buf.getChannelData(1).set(r.R);
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buf; g.gain.value = 0; src.connect(g); g.connect(AE.bus);
+      g.gain.setTargetAtTime(+$('sp-vol').value * 0.8, ctx.currentTime, 0.05);
+      AE.out.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
+      src.onended = () => { if (this.src === src) this.stop(); };
+      src.start();
+      Object.assign(this, { src: src, gain: g, t0: ctx.currentTime, on: true });
+      $('sp-play').textContent = 'Stop';
+      this.loop();
+    },
+    stop() {
+      if (this.src && AE.ctx) {
+        const s = this.src, g = this.gain, t = AE.ctx.currentTime;
+        g.gain.setTargetAtTime(0, t, 0.05);
+        setTimeout(() => { try { s.stop(); } catch (e) { /* ignore */ } try { g.disconnect(); } catch (e) { /* ignore */ } }, 300);
+      }
+      this.src = null; this.gain = null; this.on = false; this.cur = -1;
+      if ($('sp-play')) $('sp-play').textContent = 'Play spiral';
+      this.drawArt(-1);
+    },
+    loop() {
+      if (this.raf) return;
+      const tick = () => {
+        this.raf = 0;
+        const sec = $('view-spiral');
+        if (!sec || sec.hidden || document.hidden) return;
+        let shake = 0;
+        if (this.on && AE.ctx) {
+          const t = AE.ctx.currentTime - this.t0, o = this.opts();
+          const i = Math.min(this.notes.length - 1, Math.floor((t / o.seconds) * this.notes.length));
+          if (i !== this.cur && i >= 0) { this.cur = i; this.drawArt(i); const hz = this.notes[i].hz; if (this.sand) this.sand.setModes(this.modesFor(hz)); this.capFor(hz); }
+          shake = 0.6 + 0.4 * clamp(+$('sp-vol').value / 0.5, 0, 1);
+        }
+        if (this.sand) {
+          if (this.sand.form > 0) { shake = Math.max(shake, 0.9 * Math.min(1, this.sand.form / 1.2)); this.sand.form -= 1 / 60; }
+          if (shake > 0.01) this.sand.step(shake);
+          this.sand.draw();
+        }
+        if (this.on || (this.sand && this.sand.form > 0)) this.raf = requestAnimationFrame(tick);
+      };
+      this.raf = requestAnimationFrame(tick);
+    },
+    wav() {
+      const o = this.opts(), r = SP.renderSpiral(this.notes, { base: o.base, seconds: o.seconds, sr: 44100 });
+      const n = r.L.length, buf = new ArrayBuffer(44 + n * 4), v = new DataView(buf);
+      const str = (off, t) => { for (let i = 0; i < t.length; i++) v.setUint8(off + i, t.charCodeAt(i)); };
+      str(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+      v.setUint32(24, 44100, true); v.setUint32(28, 44100 * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 4, true);
+      for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, Math.round(clamp(r.L[i], -1, 1) * 32767), true); v.setInt16(46 + i * 4, Math.round(clamp(r.R[i], -1, 1) * 32767), true); }
+      const a = h('a', { href: URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })), download: 'fibonacci-spiral-' + o.seeds + '-' + o.base + 'hz.wav' });
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    },
+    // Picture to frequency. The picture is drawn into a 64 x 64 grey grid in this browser; nothing leaves the page.
+    readFile(file) {
+      if (!/^image\//.test(file.type)) { this.results([], 'That file is not a picture.'); return; }
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); URL.revokeObjectURL(url); this.analyse(c, 'your picture'); };
+      img.onerror = () => { URL.revokeObjectURL(url); this.results([], 'That picture could not be read.'); };
+      img.src = url;
+    },
+    analyse(cv, what) {
+      const G = 64, side = Math.min(cv.width, cv.height), c = $('sp-in'), g = c && c.getContext && c.getContext('2d');
+      if (!g || !side) { this.results([], 'This browser cannot read pictures here.'); return; }
+      g.imageSmoothingEnabled = true;
+      g.drawImage(cv, (cv.width - side) / 2, (cv.height - side) / 2, side, side, 0, 0, c.width, c.height);
+      const small = document.createElement('canvas'); small.width = small.height = G;
+      small.getContext('2d').drawImage(c, 0, 0, G, G);
+      const d = small.getContext('2d').getImageData(0, 0, G, G).data, gray = new Float32Array(G * G);
+      let mean = 0;
+      for (let i = 0; i < G * G; i++) { gray[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255; mean += gray[i]; }
+      mean /= G * G;
+      if (mean > 0.5) for (let i = 0; i < G * G; i++) gray[i] = 1 - gray[i];  // dark sand on a light plate: flip, so sand is bright
+      const cands = SP.estimateModes(gray, G, 3), pl = this.plate();
+      this.results(cands.map((m) => ({ n: m.n, m: m.m, score: m.score, hz: SP.squareModeHz(m.n, m.m, pl) })), null, what);
+    },
+    results(list, err, what) {
+      const box = $('sp-results'); box.textContent = '';
+      if (err) { box.appendChild(h('p', { class: 'small', text: err })); return; }
+      const best = list[0];
+      box.appendChild(h('p', { class: 'small', text: 'Best matches for ' + what + ' on a ' + Math.round(this.plate().L * 100) + ' cm ' + SP.MATERIALS[this.plate().material].name.toLowerCase() + ' plate, ' + (this.plate().h * 1000).toFixed(1) + ' mm thick. These are estimates.' + (best && best.score < 0.25 ? ' The match is weak, so this picture may not be a square-plate pattern.' : '') }));
+      list.forEach((c) => {
+        const th = h('canvas', { width: 72, height: 72, 'aria-label': 'Pattern ' + c.n + ',' + c.m });
+        const tg = th.getContext && th.getContext('2d');
+        if (tg && tg.createImageData) {
+          const mk = SP.modeMask(c.n, c.m, 72, 0.12), im = tg.createImageData(72, 72);
+          for (let i = 0; i < 72 * 72; i++) { const s = mk[i]; im.data[i * 4] = s ? 225 : 40; im.data[i * 4 + 1] = s ? 196 : 48; im.data[i * 4 + 2] = s ? 140 : 50; im.data[i * 4 + 3] = 255; }
+          tg.putImageData(im, 0, 0);
+        }
+        const play = h('button', { type: 'button', class: 'btn quiet', text: 'Hear and show', onclick: () => this.hear(c) });
+        box.appendChild(h('div', { class: 'sp-cand' }, th, h('div', null, h('b', { text: 'About ' + Math.round(c.hz) + ' Hz' }), h('div', { class: 'small muted', text: 'Pattern ' + c.n + ',' + c.m + ', match ' + Math.round(Math.max(0, c.score) * 100) + '%' })), play));
+      });
+    },
+    hear(c) {
+      const ctx = audioCtx();
+      if (this.on) this.stop();
+      if (this.sand) { this.sand.setModes([{ n: c.n, m: c.m, a: 1 }]); $('sp-plate-cap').textContent = 'The plate at ' + Math.round(c.hz) + ' Hz (pattern ' + c.n + ',' + c.m + ')'; if (reducedMotion) this.sand.settleNow(); else this.loop(); }
+      if (!ctx) return;
+      Sources.stopAllExcept('spiral');
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime, hz = clamp(c.hz, 30, 4000);
+      o.frequency.value = hz; g.gain.value = 0; o.connect(g); g.connect(AE.bus);
+      g.gain.setTargetAtTime(+$('sp-vol').value * 0.35, t, 0.03); g.gain.setTargetAtTime(0, t + 1.6, 0.08);
+      AE.out.gain.setTargetAtTime(0.9, t, 0.05);
+      o.start(); o.stop(t + 2.2);
+    },
+    // Check the method: draw each of the 45 lowest patterns as noisy sand, turned and mirrored at random, and see
+    // whether the estimate finds the pattern that made it.
+    check() {
+      const G = 64; let ok = 0, tot = 0;
+      for (let n = 1; n <= 9; n++) for (let m = 0; m < n; m++) {
+        const mk = SP.modeMask(n, m, G, 0.1), g = new Float32Array(G * G), o = (Math.random() * 8) | 0;
+        for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+          let u = x, v = y; if (o & 1) u = G - 1 - u; if (o & 2) v = G - 1 - v; if (o & 4) { const t = u; u = v; v = t; }
+          g[y * G + x] = 0.15 + 0.6 * mk[v * G + u] + 0.25 * Math.random();
+        }
+        const e = SP.estimateModes(g, G, 1)[0]; tot++; if (e.n === n && e.m === m) ok++;
+      }
+      const box = $('sp-results'); box.textContent = '';
+      box.appendChild(h('p', { class: 'small', text: 'Method check: I drew the ' + tot + ' lowest square-plate patterns as noisy sand, turned or mirrored at random, and the estimate found the right pattern for ' + ok + ' of them. Real photos are harder: uneven light, a tilted camera or a round plate lower the match.' }));
+    }
+  };
+
+  /* ------------------------------------------------------------------ */
   /* Ancient sites: architecture as sound                                 */
   /* ------------------------------------------------------------------ */
   const KIND_TEXT = { measured: 'Measured', claimed: 'Claimed', estimate: 'Estimate', geometry: 'From its size', mapping: 'Artistic choice' };
@@ -3368,14 +3783,29 @@
   /* ------------------------------------------------------------------ */
   /* Routing, footer, wiring                                              */
   /* ------------------------------------------------------------------ */
-  const VIEWS = ['sand', 'listen', 'years', 'build', 'gaps', 'compare', 'whatif', 'ancient', 'binaural'];
+  const VIEWS = ['sand', 'listen', 'years', 'build', 'gaps', 'compare', 'whatif', 'ancient', 'binaural', 'spiral'];
+  // Spiral is optional: unticked, its menu link hides (this browser only); #spiral still opens it.
+  const SPIRAL_KEY = 'schumann.spiral.shown';
+  function spiralShown() { try { return localStorage.getItem(SPIRAL_KEY) !== '0'; } catch (e) { return true; } }
+  function applySpiralShown() {
+    const shown = spiralShown(), link = document.querySelector('[data-nav="spiral"]'), box = $('sp-show');
+    if (link) link.hidden = !shown && (location.hash || '') !== '#spiral';
+    if (box) box.checked = shown;
+  }
+  (function () {
+    const box = $('sp-show');
+    if (box) box.addEventListener('change', () => { try { localStorage.setItem(SPIRAL_KEY, box.checked ? '1' : '0'); } catch (e) { /* private mode */ } applySpiralShown(); });
+    applySpiralShown();
+  })();
   function route() {
     let v = (location.hash || '').replace('#', '');
+    applySpiralShown();
     if (VIEWS.indexOf(v) < 0 || !$('view-' + v)) v = 'sand';
     VIEWS.forEach((name) => { const sec = $('view-' + name); if (sec) sec.hidden = name !== v; });
     document.querySelectorAll('[data-nav]').forEach((a) => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const slotId = { sand: 'plate-home', ancient: 'an-plate-slot', whatif: 'wi-plate-slot', binaural: 'bin-plate-slot' }[v];
     if (v === 'binaural') { Binaural.init(); Binaural.drawEars(); }
+    if (v === 'spiral') { try { Spiral.init(); Spiral.loop(); } catch (e) { console.error(e); } } else if (Spiral.on) Spiral.stop();
     const slot = slotId && $(slotId), plate = $('plate');
     if (slot && plate && plate.parentNode !== slot) slot.appendChild(plate);
     PlateView.setVisible(!!slot);

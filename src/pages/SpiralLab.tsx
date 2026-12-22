@@ -15,6 +15,7 @@ import {
   squareModeHz, type MaterialId, type PlateSpec,
 } from '@/spiral/core';
 import { createSand, type PlateMode, type Sand } from '@/spiral/sand';
+import '@/spiral/spiral-lab.css';
 
 const PREVIEW_ID = 'spiral-lab';
 type Kind = 'phyllotaxis' | 'golden';
@@ -56,11 +57,9 @@ function ModeThumb({ n, m }: { n: number; m: number }) {
     for (let i = 0; i < 72 * 72; i++) { const s = mask[i]; img.data[i * 4] = s ? 225 : 40; img.data[i * 4 + 1] = s ? 196 : 48; img.data[i * 4 + 2] = s ? 140 : 50; img.data[i * 4 + 3] = 255; }
     g.putImageData(img, 0, 0);
   }, [n, m]);
-  return <canvas ref={ref} width={72} height={72} aria-label={`Plate pattern ${n},${m}`} style={{ width: 72, height: 72, borderRadius: 6, border: '1px solid var(--border)' }} />;
+  return <canvas ref={ref} width={72} height={72} aria-label={`Plate pattern ${n},${m}`} style={{ width: 72, height: 72, borderRadius: 6, border: '1px solid var(--line-2)' }} />;
 }
 
-const field: React.CSSProperties = { display: 'grid', gap: 4, fontSize: 13, color: 'var(--text-2)' };
-const button: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text-1)', cursor: 'pointer', fontSize: 14 };
 
 export default function SpiralLab() {
   const { togglePreview, previewId, stopPreview, engineRef, governor, running, panicked } = useSession();
@@ -191,7 +190,7 @@ export default function SpiralLab() {
 
   const fibSeeds = fib(20).filter((x) => x >= 21 && x <= 987);
   return (
-    <div className="flex flex-col gap-6" style={{ padding: '24px 24px 64px', maxWidth: 1200, margin: '0 auto' }}>
+    <div className="spiral-page flex flex-col gap-6" style={{ padding: '24px 24px 64px', maxWidth: 1200, margin: '0 auto' }}>
       <header>
         <h1 className="t-h2" style={{ color: 'var(--text-1)' }}>Spiral Lab</h1>
         <p className="t-body-sm" style={{ color: 'var(--text-2)', maxWidth: 760 }}>
@@ -206,25 +205,25 @@ export default function SpiralLab() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
         <Panel title="Your spiral">
           <div style={{ display: 'grid', gap: 12 }}>
-            <label style={field}>Pattern
+            <label className="sp-field">Pattern
               <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
                 <option value="phyllotaxis">Sunflower seeds (golden angle)</option>
                 <option value="golden">Golden spiral (grows by phi each quarter turn)</option>
               </select>
             </label>
-            <label style={field}>Seeds: {seeds}<input type="range" min={21} max={987} value={seeds} onChange={(e) => setSeeds(Number(e.target.value))} /></label>
-            <label style={field}>Turn between seeds: {angle.toFixed(2)}°<input type="range" min={120} max={160} step={0.01} value={angle} disabled={kind === 'golden'} onChange={(e) => setAngle(Number(e.target.value))} /></label>
+            <label className="sp-field">Seeds: {seeds}<input type="range" min={21} max={987} value={seeds} onChange={(e) => setSeeds(Number(e.target.value))} /></label>
+            <label className="sp-field">Turn between seeds: {angle.toFixed(2)}°<input type="range" min={120} max={160} step={0.01} value={angle} disabled={kind === 'golden'} onChange={(e) => setAngle(Number(e.target.value))} /></label>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" style={button} onClick={() => setAngle(Math.round(GOLDEN_ANGLE * 100) / 100)}>Golden angle</button>
-              <button type="button" style={button} onClick={() => setSeeds(fibSeeds.reduce((a, b) => (Math.abs(b - seeds) < Math.abs(a - seeds) ? b : a)))}>Nearest Fibonacci number of seeds</button>
+              <button type="button" className="sp-btn" onClick={() => setAngle(Math.round(GOLDEN_ANGLE * 100) / 100)}>Golden angle</button>
+              <button type="button" className="sp-btn" onClick={() => setSeeds(fibSeeds.reduce((a, b) => (Math.abs(b - seeds) < Math.abs(a - seeds) ? b : a)))}>Nearest Fibonacci number of seeds</button>
             </div>
-            <label style={field}>Lowest note: {base} Hz<input type="range" min={60} max={600} value={base} onChange={(e) => setBase(Number(e.target.value))} /></label>
-            <label style={field}>Length: {seconds} s<input type="range" min={8} max={60} value={seconds} onChange={(e) => setSeconds(Number(e.target.value))} /></label>
+            <label className="sp-field">Lowest note: {base} Hz<input type="range" min={60} max={600} value={base} onChange={(e) => setBase(Number(e.target.value))} /></label>
+            <label className="sp-field">Length: {seconds} s<input type="range" min={8} max={60} value={seconds} onChange={(e) => setSeconds(Number(e.target.value))} /></label>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" style={{ ...button, background: 'var(--accent)', color: 'var(--accent-ink, #111)' }} disabled={running || panicked} onClick={play}>
+              <button type="button" className="btn-amber" disabled={running || panicked} onClick={play}>
                 {playing ? <Square size={14} /> : <Play size={14} />}{playing ? 'Stop' : 'Play spiral'}
               </button>
-              <button type="button" style={button} onClick={download}><Download size={14} />Download WAV</button>
+              <button type="button" className="sp-btn" onClick={download}><Download size={14} />Download WAV</button>
             </div>
             <p className="t-body-sm" role="status" style={{ color: 'var(--text-2)' }}>
               {arms.length === 2 ? `${arms[0]} and ${arms[1]} spirals show. ` : ''}
@@ -245,13 +244,13 @@ export default function SpiralLab() {
             </figure>
           </div>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 12 }}>
-            <label style={field}>Material
+            <label className="sp-field">Material
               <select value={material} onChange={(e) => setMaterial(e.target.value as MaterialId)}>
                 {(Object.keys(MATERIALS) as MaterialId[]).map((id) => <option key={id} value={id}>{MATERIALS[id].name}</option>)}
               </select>
             </label>
-            <label style={field}>Side (cm)<input type="number" min={5} max={100} value={sideCm} onChange={(e) => setSideCm(Number(e.target.value) || 24)} /></label>
-            <label style={field}>Thickness (mm)<input type="number" min={0.2} max={10} step={0.1} value={thickMm} onChange={(e) => setThickMm(Number(e.target.value) || 1)} /></label>
+            <label className="sp-field">Side (cm)<input type="number" min={5} max={100} value={sideCm} onChange={(e) => setSideCm(Number(e.target.value) || 24)} /></label>
+            <label className="sp-field">Thickness (mm)<input type="number" min={0.2} max={10} step={0.1} value={thickMm} onChange={(e) => setThickMm(Number(e.target.value) || 1)} /></label>
           </div>
           <p className="t-body-sm" style={{ color: 'var(--text-3, var(--text-2))', marginTop: 8 }}>Plate frequencies come from a thin-plate model of a square plate, so they are estimates; a real plate's edges and clamping shift them.</p>
         </Panel>
@@ -264,20 +263,20 @@ export default function SpiralLab() {
           frequency: the same pattern sounds lower on a bigger or thinner plate. Your picture stays in this browser and is never uploaded.
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
-          <label style={button}><ImageIcon size={14} />Choose a picture<input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f); e.target.value = ''; }} /></label>
-          <button type="button" style={button} onClick={() => analyse(plateCanvas.current, plateCanvas.current?.width ?? 0, plateCanvas.current?.height ?? 0, "the plate's sand")}>Use the plate's sand</button>
-          <button type="button" style={button} onClick={() => analyse(art.current, art.current?.width ?? 0, art.current?.height ?? 0, 'the spiral')}>Use the spiral</button>
-          <button type="button" style={button} onClick={check}><ScanSearch size={14} />Check the method</button>
+          <label className="sp-btn"><ImageIcon size={14} />Choose a picture<input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f); e.target.value = ''; }} /></label>
+          <button type="button" className="sp-btn" onClick={() => analyse(plateCanvas.current, plateCanvas.current?.width ?? 0, plateCanvas.current?.height ?? 0, "the plate's sand")}>Use the plate's sand</button>
+          <button type="button" className="sp-btn" onClick={() => analyse(art.current, art.current?.width ?? 0, art.current?.height ?? 0, 'the spiral')}>Use the spiral</button>
+          <button type="button" className="sp-btn" onClick={check}><ScanSearch size={14} />Check the method</button>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(120px, 200px) 1fr', gap: 16, alignItems: 'start' }}>
           <canvas ref={preview} width={128} height={128} aria-label="The picture as the page reads it" style={{ width: '100%', aspectRatio: '1', borderRadius: 8, background: '#20282A' }} />
           <div role="status" aria-live="polite" style={{ display: 'grid', gap: 10 }}>
             <p className="t-body-sm" style={{ color: 'var(--text-2)' }}>{note}</p>
             {cands?.map((c) => (
-              <div key={`${c.n},${c.m}`} style={{ display: 'grid', gridTemplateColumns: '72px 1fr auto', gap: 12, alignItems: 'center', border: '1px solid var(--border)', borderRadius: 8, padding: 8 }}>
+              <div key={`${c.n},${c.m}`} style={{ display: 'grid', gridTemplateColumns: '72px 1fr auto', gap: 12, alignItems: 'center', border: '1px solid var(--line-2)', borderRadius: 8, padding: 8 }}>
                 <ModeThumb n={c.n} m={c.m} />
                 <div><strong style={{ color: 'var(--text-1)' }}>About {Math.round(c.hz)} Hz</strong><div className="t-body-sm" style={{ color: 'var(--text-2)' }}>Pattern {c.n},{c.m}, match {Math.round(Math.max(0, c.score) * 100)}%</div></div>
-                <button type="button" style={button} onClick={() => sand.current?.setModes([{ n: c.n, m: c.m, a: 1 }])}>Show on the plate</button>
+                <button type="button" className="sp-btn" onClick={() => sand.current?.setModes([{ n: c.n, m: c.m, a: 1 }])}>Show on the plate</button>
               </div>
             ))}
           </div>

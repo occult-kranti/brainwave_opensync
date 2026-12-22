@@ -1,0 +1,16 @@
+/* Spiral Lab controls, matching Harmonic Lab and Cymatic Studio (app tokens only). */
+.spiral-page .sp-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-2); }
+.spiral-page input[type=number], .spiral-page select {
+  width: 100%; min-height: 44px; padding: 8px 10px; background: var(--ink-1); border: 1px solid var(--line-2);
+  border-radius: 3px; color: var(--text-1); font-size: 16px; color-scheme: dark;
+}
+.spiral-page input[type=range] { width: 100%; accent-color: var(--amber); }
+.spiral-page .sp-btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 40px; padding: 8px 12px;
+  border: 1px solid var(--line-2); border-radius: 3px; font-size: 14px; line-height: 1.35;
+  background: var(--ink-3); color: var(--text-1); cursor: pointer;
+}
+.spiral-page .sp-btn:hover:not(:disabled) { border-color: var(--amber); color: var(--amber); }
+.spiral-page .sp-btn:disabled, .spiral-page select:disabled, .spiral-page input:disabled { opacity: .45; cursor: not-allowed; }
+.spiral-page .btn-amber { min-height: 40px; height: auto; }
+.spiral-page button:focus-visible, .spiral-page input:focus-visible, .spiral-page select:focus-visible, .spiral-page label.sp-btn:focus-within { outline: 2px solid var(--amber); outline-offset: 3px; }

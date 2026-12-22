@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Schumann sand table</title>
+<meta name="claude:search" content="A Chladni sand table in the browser whose sand pattern is driven live by sounds made from Schumann resonance measurements, the natural electromagnetic hum of the Earth-ionosphere cavity. It includes a player for every clip, a year-by-year comparison of how the sounds change with the solar cycle, and a builder for making your own Schumann signal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111719">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="title-block">
+      <h1>Schumann sand table</h1>
+      <hr class="title-rule" aria-hidden="true">
+      <p class="lede">Lightning keeps the space between the ground and the ionosphere ringing at about 7.8, 14 and 20 Hz. Here those measured tones become sound, and the sound shakes sand on a metal plate.</p>
+    </div>
+    <nav class="views" aria-label="Views">
+      <a href="#sand" data-nav="sand">Sand table</a>
+      <a href="#listen" data-nav="listen">Listen</a>
+      <a href="#years" data-nav="years">Years</a>
+      <a href="#build" data-nav="build">Build a signal</a>
+      <a href="#gaps" data-nav="gaps">Gaps</a>
+      <a href="#compare" data-nav="compare">Real vs generated</a>
+      <a href="#ancient" data-nav="ancient">Ancient sites</a>
+      <a href="#binaural" data-nav="binaural">Binaural</a>
+    </nav>
+  </div>
+  <p id="load-status" class="load-status wrap" role="status" aria-live="polite">Loading sound data…</p>
+</header>
+
+<main id="main">
+
+<section class="view view-sand" id="view-sand" data-view="sand" aria-labelledby="sand-h">
+  <h2 id="sand-h" class="visually-hidden">Sand table</h2>
+  <div class="wrap sand-grid">
+    <div class="plate-col">
+      <div id="plate-home" class="plate-slot"><div id="plate" class="plate" role="img" aria-label="A square metal plate covered with sand. The sand gathers along the lines where the plate does not move."></div></div>
+      <div class="plate-bar">
+        <p id="plate-hint" class="plate-hint">Pick a clip and press play. The sand moves only while there is sound.</p>
+        <div class="plate-tools">
+          <button type="button" id="spin-toggle" class="btn quiet" aria-pressed="false">Turn the plate slowly</button>
+          <button type="button" id="field-toggle" class="btn quiet" aria-pressed="false">Show vibration</button>
+          <button type="button" id="sand-reset" class="btn quiet">Scatter sand</button>
+        </div>
+      </div>
+    </div>
+    <aside class="sand-side" aria-label="Sound and plate readout">
+      <div class="panel readout" aria-live="off">
+        <div class="readout-head">
+          <span class="readout-title">Now driving the plate</span>
+          <span id="ro-source" class="source-tag">Silent</span>
+        </div>
+        <table class="ro-table">
+          <thead><tr><th scope="col">Mode</th><th scope="col">Schumann</th><th scope="col">Plate mode</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First</th><td id="ro-f1">–</td><td id="ro-m1">–</td></tr>
+            <tr><th scope="row">Second</th><td id="ro-f2">–</td><td id="ro-m2">–</td></tr>
+            <tr><th scope="row">Third</th><td id="ro-f3">–</td><td id="ro-m3">–</td></tr>
+          </tbody>
+        </table>
+        <div class="meter-row">
+          <span class="meter-label" id="loud-label">Loudness</span>
+          <div class="meter" role="meter" aria-labelledby="loud-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loud-meter"><span id="loud-fill"></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label class="field-label" for="clip-select">Play a clip</label>
+        <div class="row-gap">
+          <select id="clip-select" class="select"><option>Loading…</option></select>
+          <button type="button" id="clip-play" class="btn primary">Play</button>
+        </div>
+        <p id="clip-note" class="small muted"></p>
+      </div>
+
+      <div class="panel">
+        <div class="row-between">
+          <span class="field-label" id="tone-h">Drive with a test tone</span>
+          <button type="button" id="tone-toggle" class="switch" role="switch" aria-checked="false" aria-labelledby="tone-h"><span></span></button>
+        </div>
+        <div class="slider"><label for="tone-f1">First mode <output id="tone-f1-out">7.83 Hz</output></label><input type="range" id="tone-f1" min="7.3" max="8.4" step="0.01" value="7.83"></div>
+        <div class="slider"><label for="tone-f2">Second mode <output id="tone-f2-out">14.30 Hz</output></label><input type="range" id="tone-f2" min="13.6" max="15" step="0.01" value="14.3"></div>
+        <div class="slider"><label for="tone-f3">Third mode <output id="tone-f3-out">20.80 Hz</output></label><input type="range" id="tone-f3" min="19.6" max="21.8" step="0.01" value="20.8"></div>
+        <div class="slider"><label for="tone-vol">Tone volume <output id="tone-vol-out">40%</output></label><input type="range" id="tone-vol" min="0" max="1" step="0.01" value="0.4"></div>
+        <div class="slider"><label for="magnify">Detuning magnifier <output id="magnify-out">×6</output></label><input type="range" id="magnify" min="1" max="12" step="0.5" value="6"></div>
+      </div>
+
+      <details class="panel howto">
+        <summary>How it works</summary>
+        <p>The plate is a free square plate, the kind Chladni bowed in 1787. Its vibration shapes are approximated with free–free beam functions, combined in the symmetric and antisymmetric pairs W = X<sub>n</sub>(x)X<sub>m</sub>(y) ± X<sub>m</sub>(x)X<sub>n</sub>(y). Their frequencies follow Warburton's formula for a Kirchhoff plate (Poisson's ratio 0.3), which grows roughly as n² + m².</p>
+        <p>Each clip carries the three Schumann modes as three tones. The page listens to whatever is playing, finds the three tones, and turns each back into a Schumann frequency. The plate is then driven at those three frequencies, on one fixed scale where 7.83 Hz lands near the (3,2) mode. Every plate mode answers like a damped oscillator, so a driving frequency between two modes blends their shapes instead of jumping. Departures from the usual Schumann values are magnified (the detuning magnifier) so that shifts of a few hundredths of a hertz become visible.</p>
+        <p>The plate is driven at one corner, which moves in every mode, so the patterns are mirror-symmetric about that diagonal. Sand grains only jump where the plate's acceleration beats gravity; they are kicked in proportion to how hard the plate moves under them and slide toward the quiet places, the nodal lines. Louder sound gives thinner lines. When the sound stops, the sand stays where it is.</p>
+        <p>With three tones playing at once, the sand settles where the plate is quiet for all three together, weighted by how loud each tone is. The stronger first mode usually sets the main figure.</p>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="view-listen" data-view="listen" aria-labelledby="listen-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="listen-h">Listen</h2>
+      <p class="view-intro">Every sound in the project. Pitch follows the measured Schumann frequencies; in the intensity sounds, loudness follows the measured strength. The sand table follows whatever plays.</p>
+    </div>
+    <div class="toolbar">
+      <label class="visually-hidden" for="listen-search">Search clips</label>
+      <input type="search" id="listen-search" class="input" placeholder="Search clips, for example 2001 or storm" autocomplete="off">
+      <div class="toolbar-buttons">
+        <button type="button" id="listen-prev" class="btn">Previous</button>
+        <button type="button" id="listen-next" class="btn">Next</button>
+      </div>
+    </div>
+    <p id="listen-private" class="private-note" hidden></p>
+    <div id="listen-groups" class="groups"></div>
+  </div>
+</section>
+
+<section class="view" id="view-years" data-view="years" aria-labelledby="years-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="years-h">Years compared</h2>
+      <p id="years-headline" class="result-line"></p>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label class="field-label" for="years-family">Sounds</label>
+        <select id="years-family" class="select">
+          <option value="frequency">Frequency sounds (f1–f3 as pitch)</option>
+          <option value="intensity">Intensity sounds (loudness)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label class="field-label" for="years-feature">Sound feature</label>
+        <select id="years-feature" class="select"></select>
+      </div>
+      <div class="control control-check">
+        <label class="check"><input type="checkbox" id="years-z"> Show within each station as z-scores</label>
+      </div>
+    </div>
+    <p id="years-feature-note" class="small muted"></p>
+    <div class="chart-stack">
+      <div id="years-chart" class="chart chart-main"></div>
+      <div id="years-sn" class="chart chart-small"></div>
+      <div id="years-storm" class="chart chart-small"></div>
+    </div>
+    <p class="small muted">Click a year to hear it and see its average day.</p>
+
+    <div id="year-detail" class="year-detail" hidden>
+      <div class="year-detail-head">
+        <h3 id="year-detail-title">Year</h3>
+        <div class="row-gap">
+          <label class="visually-hidden" for="heat-var">Heatmap variable</label>
+          <select id="heat-var" class="select select-small"></select>
+          <button type="button" id="year-play" class="btn primary">Play</button>
+        </div>
+      </div>
+      <div id="year-heat" class="heat"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="min0">
+        <h3>All comparisons, smallest p first</h3>
+        <p class="small muted">Spearman rank correlation between a sound feature and a space-weather driver. p comes from a shift test that keeps the order of the years; q is corrected for the number of comparisons (false discovery rate).</p>
+        <div class="table-wrap"><table id="cmp-table" class="data-table"></table></div>
+      </div>
+      <div class="min0">
+        <h3>Years that stand out</h3>
+        <p class="small muted">Distance from the station's typical year, in standard deviations, with the features that differ most.</p>
+        <ol id="standouts" class="standouts"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-build" data-view="build" aria-labelledby="build-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="build-h">Build a Schumann signal</h2>
+      <p class="view-intro">Shape the three modes, add a storm or a day–night cycle, and listen. A day plays in 24 seconds, one second per hour, with the same pitch mapping as the clips. It drives the sand table too: <a href="#sand">watch it on the sand table</a>.</p>
+    </div>
+    <div class="build-grid">
+      <div class="panel build-controls min0">
+        <div class="row-gap wrap-row">
+          <button type="button" id="build-play" class="btn primary">Play signal</button>
+          <span id="build-clock" class="small muted">Stopped</span>
+        </div>
+        <fieldset class="fs">
+          <legend>Frequencies</legend>
+          <div class="slider"><label for="b-f1">First mode <output id="b-f1-out"></output></label><input type="range" id="b-f1" min="7.2" max="8.5" step="0.01"></div>
+          <div class="slider"><label for="b-f2">Second mode <output id="b-f2-out"></output></label><input type="range" id="b-f2" min="13.5" max="15" step="0.01"></div>
+          <div class="slider"><label for="b-f3">Third mode <output id="b-f3-out"></output></label><input type="range" id="b-f3" min="19.5" max="22" step="0.01"></div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend>Strength and line width</legend>
+          <div class="slider"><label for="b-a1">First mode amplitude <output id="b-a1-out"></output></label><input type="range" id="b-a1" min="0" max="1" step="0.01"></div>
+          <div class="slider"><label for="b-a2">Second mode amplitude <output id="b-a2-out"></output></label><input type="range" id="b-a2" min="0" max="1" step="0.01"></div>
+          <div class="slider"><label for="b-a3">Third mode amplitude <output id="b-a3-out"></output></label><input type="range" id="b-a3" min="0" max="1" step="0.01"></div>
+          <div class="slider"><label for="b-q">Quality factor Q (narrower lines when higher) <output id="b-q-out"></output></label><input type="range" id="b-q" min="2" max="12" step="0.1"></div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend>Space weather and lightning</legend>
+          <div class="slider"><label for="b-kp">Geomagnetic storm, Kp <output id="b-kp-out"></output></label><input type="range" id="b-kp" min="0" max="9" step="0.33"></div>
+          <div class="slider"><label for="b-depth">Day–night lightning cycle depth <output id="b-depth-out"></output></label><input type="range" id="b-depth" min="0" max="0.9" step="0.01"></div>
+          <div class="slider"><label for="b-peak">Lightning peak, UT hour <output id="b-peak-out"></output></label><input type="range" id="b-peak" min="0" max="23" step="1"></div>
+          <div class="slider"><label for="b-noise">Background noise <output id="b-noise-out"></output></label><input type="range" id="b-noise" min="0" max="1" step="0.01"></div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend>Insert a gap</legend>
+          <div class="seg" role="radiogroup" aria-label="Gap">
+            <label><input type="radio" name="b-gap" value="none"> No gap</label>
+            <label><input type="radio" name="b-gap" value="silence"> Silence</label>
+            <label><input type="radio" name="b-gap" value="fill"> Generated fill</label>
+          </div>
+          <div class="slider"><label for="b-gapstart">Gap starts, UT hour <output id="b-gapstart-out"></output></label><input type="range" id="b-gapstart" min="0" max="23" step="1"></div>
+          <div class="slider"><label for="b-gaplen">Gap length <output id="b-gaplen-out"></output></label><input type="range" id="b-gaplen" min="1" max="12" step="1"></div>
+          <p class="small muted">A generated fill sounds the way the model-filled hours do in the clips: half as loud, with an 8 Hz tremble.</p>
+        </fieldset>
+      </div>
+      <div class="build-out min0">
+        <div class="panel">
+          <h3 class="panel-h">Spectrum, 0–45 Hz</h3>
+          <div id="build-spectrum" class="chart chart-mid"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-h">One day, hour by hour</h3>
+          <div id="build-day-f" class="chart chart-small"></div>
+          <div id="build-day-a" class="chart chart-small"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-h">Presets</h3>
+          <div class="row-gap wrap-row">
+            <button type="button" class="btn" data-preset="quiet">Quiet day</button>
+            <button type="button" class="btn" data-preset="storm">Storm (Kp 7)</button>
+            <button type="button" class="btn" data-preset="real" id="preset-real">Real 2024 average day</button>
+          </div>
+          <p id="preset-private" class="private-note" hidden></p>
+          <label class="field-label" for="preset-json">Settings as text (copy to keep, paste to load)</label>
+          <textarea id="preset-json" class="textarea" rows="5" spellcheck="false"></textarea>
+          <div class="row-gap wrap-row">
+            <button type="button" id="preset-copy" class="btn">Copy</button>
+            <button type="button" id="preset-load" class="btn">Load from text</button>
+            <span id="preset-msg" class="small muted" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-gaps" data-view="gaps" aria-labelledby="gaps-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="gaps-h">Filling the gaps</h2>
+      <p class="view-intro">The 2024 record has holes. A model filled them. Here the fill is set against the real data around it, and against stretches of real data that were hidden on purpose to test it.</p>
+    </div>
+    <p id="gaps-private" class="private-note" hidden></p>
+    <div id="gaps-body" hidden>
+      <p id="gaps-summary" class="result-line"></p>
+      <div class="controls">
+        <div class="control grow">
+          <label class="field-label" for="gap-select">Gap (start, hours, kind)</label>
+          <select id="gap-select" class="select"></select>
+        </div>
+        <div class="control">
+          <label class="field-label" for="gap-var">Variable</label>
+          <select id="gap-var" class="select">
+            <option value="f1">First mode frequency</option>
+            <option value="a1">First mode amplitude</option>
+            <option value="f2">Second mode frequency</option>
+            <option value="a2">Second mode amplitude</option>
+            <option value="f3">Third mode frequency</option>
+            <option value="a3">Third mode amplitude</option>
+          </select>
+        </div>
+      </div>
+      <div id="gap-chart" class="chart chart-main"></div>
+
+      <h3>Hidden-stretch tests</h3>
+      <p class="small muted">Real hours were hidden, filled by the model, then compared with what was actually measured.</p>
+      <div class="controls">
+        <div class="control grow">
+          <label class="field-label" for="example-select">Test stretch</label>
+          <select id="example-select" class="select"></select>
+        </div>
+      </div>
+      <div id="example-chart" class="chart chart-main"></div>
+
+      <h3>How good is the fill?</h3>
+      <p class="small muted">Mean absolute error on hidden hours, by distance from the nearest real data. Shorter bars are better. Linear joins the two ends; climatology is the month's average day; persistence repeats the last real value.</p>
+      <div class="var-tabs" role="tablist" aria-label="Variable" id="skill-tabs"></div>
+      <div id="skill-table" class="skill"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="view-compare" data-view="compare" aria-labelledby="compare-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="compare-h">Whole year: real vs generated</h2>
+      <p class="view-intro">For each year a model that never saw that year (or that month) generated it from the calendar and space weather alone. Here the generated year is laid over the measured one. <span class="chip chip-gen">Generated</span> marks model output; it is never measured data.</p>
+      <p id="yc-headline" class="result-line"></p>
+    </div>
+    <p id="yc-private" class="private-note" hidden></p>
+    <div id="yc-body">
+      <div class="controls yc-controls">
+        <div class="control grow">
+          <label class="field-label" for="yc-year">Year</label>
+          <select id="yc-year" class="select"></select>
+        </div>
+        <div class="control">
+          <label class="field-label" for="yc-var">Variable</label>
+          <select id="yc-var" class="select"></select>
+        </div>
+        <div class="yc-state" role="status" aria-live="polite"><span id="yc-state" class="chip chip-empty">Nothing loaded yet</span></div>
+      </div>
+
+      <div id="yc-main">
+        <div class="panel yc-chart-panel">
+          <div class="yc-chart-head">
+            <h3 class="panel-h" id="yc-title">Through the year</h3>
+            <div class="yc-zoom" role="group" aria-label="Zoom the year">
+              <button type="button" id="yc-earlier" class="btn quiet" disabled>Earlier</button>
+              <button type="button" id="yc-later" class="btn quiet" disabled>Later</button>
+              <button type="button" id="yc-zoomin" class="btn quiet">Zoom in</button>
+              <button type="button" id="yc-zoomout" class="btn quiet" disabled>Zoom out</button>
+              <button type="button" id="yc-reset" class="btn quiet" disabled>Whole year</button>
+            </div>
+          </div>
+          <p id="yc-zoom-note" class="small muted">Drag across the chart to zoom in on a stretch. Double-click to see the whole year again.</p>
+          <div id="yc-timeline" class="chart chart-main yc-plot"></div>
+          <div id="yc-diff" class="chart chart-small yc-plot"></div>
+        </div>
+
+        <div class="yc-grid">
+          <div class="panel min0">
+            <h3 class="panel-h">Repeating cycles</h3>
+            <p id="yc-spec-note" class="small muted"></p>
+            <div id="yc-spectra" class="chart chart-mid"></div>
+          </div>
+          <div class="panel min0">
+            <h3 class="panel-h">How close is the generated year?</h3>
+            <div id="yc-stats" class="stat-row"></div>
+            <p id="yc-method" class="small muted"></p>
+            <div id="yc-monthly" class="month-mae"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Every year at once</h3>
+      <p class="small muted">Correlation r between the generated and the measured values (1 is a perfect match in shape), and how the generated values do against the simpler baseline guess (a positive number means the model's errors are that much smaller). Pick a year to load it.</p>
+      <div class="table-wrap"><table id="yc-table" class="data-table yc-table"></table></div>
+      <p id="yc-public-note" class="small muted" hidden>Years from a station shared privately are not included here.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="view" id="view-ancient" data-view="ancient" aria-labelledby="ancient-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="ancient-h">Ancient sites as sound</h2>
+      <p class="view-intro">Temples, tombs, pillars and stone circles turned into sound. Each piece mixes three things: tones measured inside the building where anyone has measured them, tones its size gives it, and the satellites that passed over it on 22 December 2026. The stones, pillars or steps then play the building's own notes in turn, and the sand table follows whatever plays.</p>
+      <p id="an-headline" class="result-line"></p>
+    </div>
+    <p id="an-state" class="small muted" role="status" aria-live="polite"></p>
+    <div id="an-body" hidden>
+      <div class="an-map-wrap panel">
+        <div id="an-map" class="an-map" role="group" aria-label="Map of the sites"></div>
+        <p class="small muted">Earth image: NASA Blue Marble. Dot size shows how many satellites were in view there on 22 December 2026. Pick a site on the map or from the list.</p>
+      </div>
+      <div class="controls">
+        <div class="control grow">
+          <label class="field-label" for="an-site">Site</label>
+          <select id="an-site" class="select"></select>
+        </div>
+        <div class="control">
+          <button type="button" id="an-play" class="btn primary">Play this site</button>
+        </div>
+        <div class="control">
+          <button type="button" id="an-world" class="btn">Play all sites together</button>
+        </div>
+      </div>
+
+
+      <div class="panel plate-dock">
+        <div class="plate-dock-head"><h3 class="panel-h">Sand table</h3><a href="#sand" class="small">Open the full sand table</a></div>
+        <div id="an-plate-slot" class="plate-slot docked"></div>
+        <p class="small muted">The sand follows whatever is playing. It moves only while there is sound.</p>
+      </div>
+      <div class="an-grid">
+        <div class="panel">
+          <h3 class="panel-h" id="an-name"></h3>
+          <p class="small muted" id="an-meta"></p>
+          <p id="an-shape"></p>
+          <div id="an-plan" class="an-plan" aria-hidden="true"></div>
+          <p class="small muted" id="an-plan-note"></p>
+        </div>
+        <div class="panel">
+          <h3 class="panel-h">Satellites overhead, 22 December 2026</h3>
+          <p id="an-sat-line"></p>
+          <div id="an-sat-chart" class="chart"></div>
+        </div>
+      </div>
+
+      <h3>The tones in this piece</h3>
+      <div class="an-kinds" id="an-kinds"></div>
+      <div class="table-wrap"><table class="data-table wrap-cells" id="an-freqs"><thead><tr><th class="num">Tone (Hz)</th><th class="num">Heard as</th><th>Kind</th><th>What it is</th><th class="num">From nearest Schumann octave</th></tr></thead><tbody></tbody></table></div>
+      <p class="small muted" id="an-extra"></p>
+
+      <h3>What has been measured here</h3>
+      <ul id="an-facts" class="wi-points"></ul>
+      <p id="an-caution" class="private-note" hidden></p>
+
+      <h3>Across all sites</h3>
+      <ul id="an-findings" class="wi-points"></ul>
+      <div id="an-images" class="wi-images"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-binaural" data-view="binaural" aria-labelledby="bin-h" hidden>
+  <div class="wrap">
+    <div class="view-head">
+      <h2 id="bin-h">Binaural sand table</h2>
+      <p class="view-intro">Each ear gets its own tone. The two tones differ by a Schumann frequency, so with headphones you hear a slow beat between them that is in neither ear alone. Each ear's tone shakes its own plate, and the beat drives the main sand table.</p>
+      <p class="whatif-banner" role="note"><strong>Headphones needed.</strong> <span>Start quiet. Binaural beats are a hearing effect made inside the head. Studies of effects on mood, focus or brain waves disagree, and this page makes no health claim.</span></p>
+    </div>
+    <div class="bin-grid">
+      <div class="panel">
+        <div class="controls">
+          <div class="control grow">
+            <label class="field-label" for="bin-carrier-preset">Base tone</label>
+            <select id="bin-carrier-preset" class="select"></select>
+          </div>
+        </div>
+        <div class="slider"><label for="bin-carrier">Base tone <output id="bin-carrier-out">250.6 Hz</output></label><input type="range" id="bin-carrier" min="60" max="500" step="0.1" value="250.6"></div>
+        <fieldset class="bin-beats">
+          <legend class="field-label">Beats (the difference between the ears)</legend>
+          <label><input type="checkbox" id="bin-b1" checked> First mode <output id="bin-b1-out">7.83 Hz</output></label>
+          <input type="range" id="bin-f1" min="1" max="30" step="0.01" value="7.83" aria-label="First beat frequency">
+          <label><input type="checkbox" id="bin-b2"> Second mode <output id="bin-b2-out">14.30 Hz</output></label>
+          <input type="range" id="bin-f2" min="1" max="30" step="0.01" value="14.3" aria-label="Second beat frequency">
+          <label><input type="checkbox" id="bin-b3"> Third mode <output id="bin-b3-out">20.80 Hz</output></label>
+          <input type="range" id="bin-f3" min="1" max="30" step="0.01" value="20.8" aria-label="Third beat frequency">
+        </fieldset>
+        <div class="slider"><label for="bin-vol">Volume <output id="bin-vol-out">20%</output></label><input type="range" id="bin-vol" min="0" max="0.5" step="0.01" value="0.1"></div>
+        <div class="row-gap">
+          <button type="button" id="bin-play" class="btn primary">Play binaural</button>
+          <button type="button" id="bin-left" class="btn quiet">Test left ear</button>
+          <button type="button" id="bin-right" class="btn quiet">Test right ear</button>
+        </div>
+        <p id="bin-status" class="small muted" role="status" aria-live="polite">Stopped. It stops by itself after 20 minutes.</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-h">Each ear's plate</h3>
+        <div class="bin-ears">
+          <figure><canvas id="bin-left-plate" width="200" height="200" aria-label="Sand pattern for the left ear's tone"></canvas><figcaption id="bin-left-cap">Left ear</figcaption></figure>
+          <figure><canvas id="bin-right-plate" width="200" height="200" aria-label="Sand pattern for the right ear's tone"></canvas><figcaption id="bin-right-cap">Right ear</figcaption></figure>
+        </div>
+        <p class="small muted">A square metal plate's sand pattern for each ear's tone (Chladni figures, calculated). The two are close but not the same; the beat lives in that small difference.</p>
+      </div>
+    </div>
+    <div class="panel plate-dock">
+      <div class="plate-dock-head"><h3 class="panel-h">The beat on the sand table</h3><a href="#sand" class="small">Open the full sand table</a></div>
+      <div id="bin-plate-slot" class="plate-slot docked"></div>
+      <p class="small muted">While binaural plays, the main plate is driven by the beat frequencies themselves, on the same scale as the Schumann recordings.</p>
+    </div>
+    <details class="panel howto">
+      <summary>What is measured and what is a choice</summary>
+      <p>Measured: the default beats, 7.83, 14.3 and 20.8 Hz, are the long-run average Schumann frequencies (Nagycenk observatory, Zenodo 13220677, CC BY 4.0).</p>
+      <p>A choice: the base tone. The default, 250.6 Hz, is 7.83 Hz raised five octaves. The other base tones are tones measured or calculated for the ancient sites on this site, and they keep the labels given there.</p>
+      <p>How it works: the left ear hears the base tone and the right ear hears the base tone plus the beat. The brain hears a beat at the difference (Oster, Scientific American, 1973). A 2023 systematic review found the reported effects on attention, mood and brain waves inconsistent (Ingendoh, Posny and Heine, PLOS ONE 18: e0286023).</p>
+      <p>The plates: each ear's pattern blends the free square plate's modes near that tone, using the same kind of plate model as the main table. Nothing flashes at the beat rate.</p>
+    </details>
+  </div>
+</section>
+
+
+
+
+</main>
+
+<div id="playerbar" class="playerbar" aria-label="Player">
+  <div class="wrap playerbar-inner">
+    <button type="button" id="pb-prev" class="icon-btn" aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button type="button" id="pb-play" class="icon-btn play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pb-icon" d="M7 4v16l13-8z"/></svg></button>
+    <button type="button" id="pb-next" class="icon-btn" aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <div class="pb-info min0">
+      <div class="pb-title-row"><span id="pb-title" class="pb-title">Nothing playing</span><span id="pb-badge" class="badge-gen" hidden>Generated fill</span></div>
+      <div class="pb-progress-row">
+        <span id="pb-time" class="pb-time">0:00</span>
+        <input type="range" id="pb-seek" min="0" max="1000" value="0" step="1" aria-label="Position in clip">
+        <span id="pb-dur" class="pb-time">0:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <p id="foot-note" class="foot-note"></p>
+    <h2 class="foot-h">Data and credits</h2>
+    <ul id="credits" class="credits"></ul>
+    <p id="updated" class="small muted"></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

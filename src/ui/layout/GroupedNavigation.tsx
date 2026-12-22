@@ -2,19 +2,23 @@ import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { AppRoute } from '@/app/routes';
+import { useHiddenTools } from '@/app/optionalTools';
 import { DISCLOSURE_CATEGORIES, MORE_GROUPS, getPrimaryNavRoutes, getSafetyRoute, entriesForCategory, type NavigationCategory } from '@/app/navigation';
 
 /** One shallow task hierarchy for the desktop rail and mobile drawer. */
 export function GroupedNavigation({
   idPrefix,
   collapsed = false,
-  renderRoute,
+  renderRoute: renderShown,
 }: {
   idPrefix: string;
   collapsed?: boolean;
   renderRoute: (route: AppRoute) => ReactNode;
 }) {
   const { pathname } = useLocation();
+  const hidden = useHiddenTools();
+  // A hidden optional tool leaves the menu, unless it is the page being shown.
+  const renderRoute = (route: AppRoute) => hidden.includes(route.path) && route.path !== pathname ? null : renderShown(route);
   return <>
     <section aria-label="Start here" data-nav-group="primary">{getPrimaryNavRoutes().map(renderRoute)}</section>
     <section aria-label="Tools" data-nav-group="tools">

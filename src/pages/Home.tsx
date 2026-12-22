@@ -8,13 +8,16 @@ import {
   navigationMatches,
   type NavigationEntry,
 } from '@/app/navigation';
+import { OPTIONAL_TOOLS, useHiddenTools } from '@/app/optionalTools';
+import { OptionalToolSwitch } from '@/ui/components/OptionalToolSwitch';
 import './home.css';
 
 export default function Home() {
   const [query, setQuery] = useState('');
+  const hidden = useHiddenTools();
   const matches = useMemo(
-    () => NAVIGATION_ENTRIES.filter((entry) => entry.route.path !== '/' && navigationMatches(entry, query)),
-    [query],
+    () => NAVIGATION_ENTRIES.filter((entry) => entry.route.path !== '/' && !hidden.includes(entry.route.path) && navigationMatches(entry, query)),
+    [query, hidden],
   );
   const tools = matches.filter((entry) => ['primary', 'create', 'analyze', 'experiments'].includes(entry.category));
   const research = matches.filter((entry) => entry.category === 'research' && entry.route.group !== 'help');
@@ -52,7 +55,7 @@ export default function Home() {
             <Link className="home-task-link" to="/harmonics">Build a chord <ArrowRight size={15} aria-hidden /></Link>
             <Link className="home-text-link" to="/studio">Open Studio</Link>
             <Link className="home-text-link" to="/cymatics">Cymatic Studio</Link>
-            <Link className="home-text-link" to="/spiral-lab">Spiral Lab</Link>
+            {!hidden.includes('/spiral-lab') && <Link className="home-text-link" to="/spiral-lab">Spiral Lab</Link>}
           </article>
           <article className="home-task">
             <AudioLines size={21} aria-hidden />
@@ -98,6 +101,11 @@ export default function Home() {
           <summary><span className="t-h3">{researchCategory?.title ?? 'More: research & reading'}</span><span className="t-body-sm text-2">Research labs, sources, study notes and help</span></summary>
           <DirectoryList entries={research} />
         </details>}
+
+        <div className="home-optional t-body-sm text-2" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', marginTop: 18 }} aria-label="Optional tools" role="group">
+          <span>Optional tools:</span>
+          {OPTIONAL_TOOLS.map((tool) => <OptionalToolSwitch key={tool.path} path={tool.path} />)}
+        </div>
 
         {help.length > 0 && <nav className="home-help" aria-label="Help">
           <span className="t-body-sm text-2">Help</span>

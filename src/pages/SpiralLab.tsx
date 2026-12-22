@@ -4,6 +4,7 @@
  * estimated frequencies. Pictures are read in the browser and never uploaded.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { OptionalToolSwitch } from '@/ui/components/OptionalToolSwitch';
 import { Download, Image as ImageIcon, Play, ScanSearch, Square } from 'lucide-react';
 import { useSession } from '@/ui/session/useSession';
 import { Panel } from '@/ui/components/primitives';
@@ -198,6 +199,8 @@ export default function SpiralLab() {
           Here each seed becomes a note: its angle picks the place in the octave and its distance from the centre the octave.
           Each note shakes a square metal plate, and the sand shows that note's pattern. The picture panel works the other way.
         </p>
+        <p className="t-caption" style={{ color: 'var(--text-3)', margin: '6px 0 0' }}>This tool is optional: untick to hide it from the menu, Home and related links. Its address keeps working, and the same switch is on Home.</p>
+        <OptionalToolSwitch path="/spiral-lab" />
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>

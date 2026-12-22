@@ -26,6 +26,7 @@ export const STORAGE_KEYS = {
   cymaticsCoach: 'opensync.cymatics.coach.v1',
   quicklab: 'opensync.quicklab.v1',
   harmonicRecipes: 'opensync.harmonic-recipes.v1',
+  optionalTools: 'opensync.optional-tools.v1',
   // v2
   frontPanel: 'open-sync:front-panel.v2',
   doseHistory: 'open-sync:dose-history.v2',

@@ -24,12 +24,14 @@ const samples: readonly CatalogSample[] = featured.length ? [...featured, ...SCH
 export default function Cymatics() {
   const { engineRef, governor, panicked, paused, previewId, running, stopPreview, togglePreview } = useSession();
   const getStudioSignal = useCallback(() => running && !paused && !panicked ? engineRef.current?.analysers() ?? null : null, [engineRef, running, paused, panicked]);
-  const playTone = (hz: number, waveform: Waveform) => {
+  const playTone = (hz: number, waveform: Waveform, beat = 0) => {
     if (running || panicked) return;
     const samples = makeTone(hz, waveform);
+    // A binaural beat plays hz in the left ear and hz + beat in the right; the beat itself is never a sound wave.
+    const right = beat > 0 ? makeTone(Math.min(1240, hz + beat), waveform) : samples;
     togglePreview(TONE_ID, () => {
       const gain = Math.min(governor.maxGainDbFs, governor.infantMode ? -40 : -24);
-      const started = engineRef.current.playBuffer(samples, samples, 48000, gain, stopPreview);
+      const started = engineRef.current.playBuffer(samples, right, 48000, gain, stopPreview);
       if (!started) queueMicrotask(stopPreview);
     });
   };

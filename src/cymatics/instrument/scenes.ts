@@ -10,7 +10,7 @@ export type Scene = typeof SCENES[number];
 export type View = Scene['motif'];
 export type Shape = 'round' | 'square';
 export type Waveform = 'sine' | 'triangle' | 'square' | 'sawtooth';
-export type Effect = 'natural' | 'mono' | 'mirror' | 'halftone';
+export type Effect = 'natural' | 'mono' | 'mirror' | 'halftone' | 'real';
 export type Input = 'tone' | 'studio' | 'mic' | 'file' | 'tab' | 'system';
 
 export interface Look {
@@ -28,12 +28,14 @@ export interface Look {
   mix: number;
   phase: number;
   stereo: 'xy' | 'ms';
+  /** Binaural beat in Hz; 0 is off. The left ear plays hz, the right ear hz + beat. */
+  beat: number;
 }
 
 export const DEFAULT_LOOK: Look = {
   scene: 'atelier', view: 'sand', hz: 432, shape: 'round', plate: '',
   wave: 'sine', effect: 'natural', detail: 60, response: 54, depth: 46,
-  light: 65, mix: 0, phase: 90, stereo: 'xy',
+  light: 65, mix: 0, phase: 90, stereo: 'xy', beat: 0,
 };
 
 export function sceneLook(scene: Scene): Look {
@@ -66,10 +68,11 @@ export function parseLook(value: unknown): Look {
     hz: bounded(data.hz ?? NaN, 20, 1200, defaults.hz), shape: pick(data.shape, ['round', 'square'], defaults.shape),
     plate: typeof data.plate === 'string' ? data.plate.slice(0, 64) : '',
     wave: pick(data.wave, ['sine', 'triangle', 'square', 'sawtooth'], defaults.wave),
-    effect: pick(data.effect, ['natural', 'mono', 'mirror', 'halftone'], defaults.effect),
+    effect: pick(data.effect, ['natural', 'mono', 'mirror', 'halftone', 'real'], defaults.effect),
     detail: percent('detail'), response: percent('response'), depth: percent('depth'),
     light: percent('light'), mix: percent('mix'),
     phase: bounded(data.phase ?? NaN, 0, 180, defaults.phase),
     stereo: pick(data.stereo, ['xy', 'ms'], defaults.stereo),
+    beat: Math.round(bounded(data.beat ?? NaN, 0, 40, defaults.beat) * 100) / 100,
   };
 }

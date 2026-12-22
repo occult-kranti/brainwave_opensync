@@ -2,7 +2,7 @@
 
 An independent page for listening to the Earth's Schumann resonances and watching them move sand on a simulated plate.
 
-- Planned route: https://occult-kranti.github.io/brainwave_opensync/devices/schumann/ (not live yet; see Deploy)
+- Live route: https://occult-kranti.github.io/brainwave_opensync/devices/schumann/
 - Source branch: `research/schumann-sound`
 - Built from the public build of `occult-kranti/schumann-resonance` (`site_public/`), copied into `site/`.
 
@@ -39,4 +39,4 @@ Rebuild the public site in the schumann-resonance pipeline (`python3 -I pipeline
 
 ## Deploy
 
-`.github/workflows/schumann-sound.yml` publishes `dist/` to `gh-pages` under `devices/schumann/`, the same way the device and location labs do. It runs only when started by hand (Actions, Run workflow, branch `research/schumann-sound`), so nothing goes live by a push.
+`.github/workflows/schumann-sound.yml` publishes `dist/` to `gh-pages` under `devices/schumann/`, the same way the device and location labs do. It runs on every push to `research/schumann-sound` that touches `schumann-sound/`, and can also be started by hand.

@@ -1,7 +1,9 @@
 name: Deploy Schumann sound table
 
-# Manual only: run it from Actions on branch research/schumann-sound to put the page live.
 on:
+  push:
+    branches: [research/schumann-sound]
+    paths: ['schumann-sound/**', '.github/workflows/schumann-sound.yml']
   workflow_dispatch:
 
 permissions:

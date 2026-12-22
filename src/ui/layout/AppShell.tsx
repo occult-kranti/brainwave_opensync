@@ -13,6 +13,7 @@
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { RelatedTools } from './RelatedTools';
 import { NavLink, useLocation } from 'react-router';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -829,6 +830,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               transition={{ duration: 0.2, ease: 'easeOut' }}
             >
               {children}
+              <RelatedTools path={location.pathname} />
             </motion.div>
           </AnimatePresence>
         </main>

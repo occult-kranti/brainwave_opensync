@@ -20,11 +20,11 @@ export interface NavigationEntry {
 
 export const NAVIGATION_CATEGORIES: readonly NavigationCategory[] = [
   { id: 'primary', title: 'Start here', description: 'Choose a sound or work on a session.', icon: House },
-  { id: 'create', title: 'Create & explore', description: 'Build chords, edit sound recipes, and explore patterns.', icon: Music2 },
+  { id: 'create', title: 'Make sound', description: 'Sound engines: build chords, edit recipes, shape patterns and drive the sand plates.', icon: Music2 },
   { id: 'analyze', title: 'Analyze audio', description: 'Inspect a recording or monitor a live signal.', icon: Activity },
-  { id: 'experiments', title: 'Run experiments', description: 'Compare sounds, track observations, and inspect protocols.', icon: FlaskConical },
-  { id: 'research', title: 'Theory & research', description: 'Read source material, evidence, and unresolved claims.', icon: BookOpen },
-  { id: 'help', title: 'Help', description: 'Listening settings, instructions, and project information.', icon: CircleHelp },
+  { id: 'experiments', title: 'Test & compare', description: 'Measure signals, compare sounds and keep your own notes.', icon: FlaskConical },
+  { id: 'research', title: 'More: research & reading', description: 'Research labs, theory, sources, connected projects and help. Nothing here is removed; it is one click away.', icon: BookOpen },
+  { id: 'help', title: 'Safety', description: 'Listening limits and the audio advisory, always pinned.', icon: CircleHelp },
 ];
 
 type EntrySpec = readonly [path: string, category: NavigationCategoryId, title: string, description: string, aliases: readonly string[]];
@@ -43,17 +43,17 @@ const ENTRY_SPECS: readonly EntrySpec[] = [
   ['/analyzer', 'analyze', 'Live analyzer', 'Monitor the Studio signal or a microphone input.', ['analyzer', 'live', 'microphone', 'input', 'spectrum', 'level']],
   ['/nano-lab', 'experiments', 'NanoLab audio', 'Compare beat envelopes, amplitude modulation, and baseband controls.', ['nanoparticle', 'FFT', 'frequency', 'two tone', 'WAV', 'measurement', 'manifest']],
   ['/quicklab', 'experiments', 'Quick Lab', 'Run a small listening comparison and record your ratings.', ['self experiment', 'compare', 'A/B', 'ratings']],
-  ['/lab', 'experiments', 'Experiment Lab', 'Inspect planned audio experiments and their methods.', ['protocol', 'study', 'experiment']],
+  ['/lab', 'research', 'Experiment Lab', 'Inspect planned audio experiments and their methods.', ['protocol', 'study', 'experiment']],
   ['/replication', 'experiments', 'Replication Bay', 'Compare published stimuli and inspect reconstruction limits.', ['replicate', 'protocol', 'Monroe', 'Gateway', 'stimulus']],
   ['/dream', 'experiments', 'Sleep experiments', 'Review advanced sleep protocols and keep a dream journal.', ['sleep & dream', 'sleep and dream', 'dream lab', 'lucid', 'journal', 'TLR', 'WBTB']],
-  ['/lucid', 'experiments', 'Lucid Audio Lab', 'Study audio cue research, timing maps, and lucid practice sessions.', ['lucid dreaming', 'Gateway', 'REM', 'cue', 'octave portraits', 'hypotheses', 'hemi-sync']],
-  ['/sound-research', 'experiments', 'Sound Research', 'Explore signal models, biological mechanisms, government records, primary texts and original listening studies.', ['healing', 'research', 'SOTA', 'resonance', 'simulation', 'binaural', 'occult', 'products', 'hypotheses', 'government', 'Russia', 'China', 'physics', 'biology']],
-  ['/newton-tesla', 'experiments', 'Newton–Tesla Lab', 'Trace primary texts and patents through a concept network, mathematical models and experimental comparisons.', ['Newton', 'Tesla', 'alchemy', 'occult', 'patent', 'electromagnetic', 'RLC', 'optics', 'phase', 'resonance', 'network']],
+  ['/lucid', 'research', 'Lucid Audio Lab', 'Study audio cue research, timing maps, and lucid practice sessions.', ['lucid dreaming', 'Gateway', 'REM', 'cue', 'octave portraits', 'hypotheses', 'hemi-sync']],
+  ['/sound-research', 'research', 'Sound Research', 'Explore signal models, biological mechanisms, government records, primary texts and original listening studies.', ['healing', 'research', 'SOTA', 'resonance', 'simulation', 'binaural', 'occult', 'products', 'hypotheses', 'government', 'Russia', 'China', 'physics', 'biology']],
+  ['/newton-tesla', 'research', 'Newton–Tesla Lab', 'Trace primary texts and patents through a concept network, mathematical models and experimental comparisons.', ['Newton', 'Tesla', 'alchemy', 'occult', 'patent', 'electromagnetic', 'RLC', 'optics', 'phase', 'resonance', 'network']],
   ['/bashar-research', 'research', 'Bashar Research', 'Inspect original transcripts, claim attribution and typed connections to physics research.', ['Bashar', 'index', 'transcripts', 'YouTube', 'antigravity', 'nanoparticles', 'government', 'patents']],
-  ['/frequency-hypotheses', 'experiments', 'Frequency Hypotheses', 'Compare physical channels, thermal particle motion and interference; explore original test proposals.', ['frequency', 'hypotheses', 'Brownian', 'thermal', 'sound', 'electromagnetic', 'simulation', 'use case']],
-  ['/levitation', 'experiments', 'Levitation Lab', 'Compare acoustic and magnetic forces, inspect government records and test the limits of resonance claims.', ['levitation', 'acoustic', 'magnetic', 'antigravity', 'NASA', 'patents', 'quantum', 'free energy', 'Russia', 'China', 'USA']],
-  ['/healing', 'experiments', 'Healing Sound Lab', 'Review healing-sound doses, VAT and bowl evidence, and nano portraits.', ['healing', 'vibroacoustic', 'bowls', 'VAT', 'whole body vibration', 'nanoparticle', 'ultrasound', 'tuning fork']],
-  ['/nature', 'experiments', 'Nature Calls Lab', 'Learn animal call bands, plant bioacoustics, and the cricket thermometer.', ['animals', 'birds', 'cat', 'sparrow', 'blue jay', 'squirrel', 'cricket', 'plants', 'bioacoustics', 'nature', 'Dolbear']],
+  ['/frequency-hypotheses', 'research', 'Frequency Hypotheses', 'Compare physical channels, thermal particle motion and interference; explore original test proposals.', ['frequency', 'hypotheses', 'Brownian', 'thermal', 'sound', 'electromagnetic', 'simulation', 'use case']],
+  ['/levitation', 'research', 'Levitation Lab', 'Compare acoustic and magnetic forces, inspect government records and test the limits of resonance claims.', ['levitation', 'acoustic', 'magnetic', 'antigravity', 'NASA', 'patents', 'quantum', 'free energy', 'Russia', 'China', 'USA']],
+  ['/healing', 'research', 'Healing Sound Lab', 'Review healing-sound doses, VAT and bowl evidence, and nano portraits.', ['healing', 'vibroacoustic', 'bowls', 'VAT', 'whole body vibration', 'nanoparticle', 'ultrasound', 'tuning fork']],
+  ['/nature', 'research', 'Nature Calls Lab', 'Learn animal call bands, plant bioacoustics, and the cricket thermometer.', ['animals', 'birds', 'cat', 'sparrow', 'blue jay', 'squirrel', 'cricket', 'plants', 'bioacoustics', 'nature', 'Dolbear']],
   ['/levels', 'research', 'Levels', 'Inspect proposed levels and their evidence limits.', ['focus levels', 'ladder', 'frequency']],
   ['/archaeoacoustics', 'research', 'Archaeoacoustics', 'Follow the sources for ancient acoustic sites, musical ratios, and EEG studies.', ['temples', 'pyramids', 'cymatics', 'sound in stone', 'listening presets']],
   ['/archaeoacoustics/celestial', 'research', 'Celestial Music', 'Compare pyramid numerology, media wavelengths, solar modes, and musical intervals.', ['Giza', 'Schumann', 'Kepler', 'speed of light', 'octave']],
@@ -70,8 +70,8 @@ const ENTRY_SPECS: readonly EntrySpec[] = [
   ['/programs', 'research', 'Programs Archive', 'Browse historical sound programs and their sources.', ['Gateway', 'Monroe', 'archive', 'history']],
   ['/projects', 'research', 'Connected projects', 'Open the preserved audio suite and related research projects.', ['open-sync', 'Tesla', 'Newton', 'alchemy', 'resonant', 'astrology', 'medical']],
   ['/safety', 'help', 'Safety', 'Set listening limits and read the audio advisory.', ['volume', 'duration', 'dose', 'hearing', 'stop', 'infant']],
-  ['/guide', 'help', 'Guide', 'Find instructions for each tool.', ['help', 'instructions', 'how to', 'manual']],
-  ['/about', 'help', 'About', 'Read project information, licenses, and privacy details.', ['open source', 'privacy', 'license', 'version']],
+  ['/guide', 'research', 'Guide', 'Find instructions for each tool.', ['help', 'instructions', 'how to', 'manual']],
+  ['/about', 'research', 'About', 'Read project information, licenses, and privacy details.', ['open source', 'privacy', 'license', 'version']],
 ];
 
 // Home is eager in the route registry and consumes this metadata. Resolve
@@ -85,7 +85,17 @@ export const NAVIGATION_ENTRIES: readonly NavigationEntry[] = ENTRY_SPECS.map(([
   category, title, description, aliases,
 }));
 
-export const DISCLOSURE_CATEGORIES: readonly NavigationCategory[] = NAVIGATION_CATEGORIES.filter((category) => category.id !== 'primary');
+/** Safety is pinned on its own, so only the tool groups and More open and close. */
+export const DISCLOSURE_CATEGORIES: readonly NavigationCategory[] = NAVIGATION_CATEGORIES.filter((category) => category.id !== 'primary' && category.id !== 'help');
+
+/** Headings inside More, so a long reading list can be scanned. Every More entry has exactly one. */
+export const MORE_GROUPS: readonly (readonly [title: string, paths: readonly string[]])[] = [
+  ['Research labs', ['/lucid', '/healing', '/nature', '/sound-research', '/newton-tesla', '/frequency-hypotheses', '/levitation', '/lab']],
+  ['Learn & theory', ['/levels', '/knowledge', '/theory', '/critique', '/hypotheses', '/programs']],
+  ['Sources', ['/archaeoacoustics', '/bashar-research', '/channeled']],
+  ['Projects', ['/projects']],
+  ['Help', ['/guide', '/about']],
+];
 
 export function getPrimaryNavRoutes(): readonly AppRoute[] {
   return NAVIGATION_ENTRIES.filter((entry) => entry.category === 'primary').map((entry) => entry.route);

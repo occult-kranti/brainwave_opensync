@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { AppRoute } from '@/app/routes';
-import { DISCLOSURE_CATEGORIES, getPrimaryNavRoutes, getSafetyRoute, entriesForCategory, type NavigationCategory } from '@/app/navigation';
+import { DISCLOSURE_CATEGORIES, MORE_GROUPS, getPrimaryNavRoutes, getSafetyRoute, entriesForCategory, type NavigationCategory } from '@/app/navigation';
 
 /** One shallow task hierarchy for the desktop rail and mobile drawer. */
 export function GroupedNavigation({
@@ -22,7 +22,7 @@ export function GroupedNavigation({
         <NavigationDisclosure key={category.id} {...{ category, idPrefix, collapsed, renderRoute, pathname }} />,
       )}
     </section>
-    {DISCLOSURE_CATEGORIES.filter((category) => ['research', 'help'].includes(category.id)).map((category) =>
+    {DISCLOSURE_CATEGORIES.filter((category) => category.id === 'research').map((category) =>
       <NavigationDisclosure key={category.id} {...{ category, idPrefix, collapsed, renderRoute, pathname }} />,
     )}
     {renderRoute(getSafetyRoute())}
@@ -57,6 +57,12 @@ function NavigationDisclosure({ category, idPrefix, collapsed, renderRoute, path
       <Chevron size={14} strokeWidth={1.5} aria-hidden="true" style={{ flexShrink: 0 }} />
     </button>
     {!open && activeEntry && !collapsed && <p className="t-caption" style={{ color: 'var(--amber)', padding: '0 16px 12px', margin: 0 }}>Current page: {activeEntry.title}</p>}
-    <div id={contentId} hidden={!open}>{open && entries.map((entry) => renderRoute(entry.route))}</div>
+    <div id={contentId} hidden={!open}>{open && (category.id === 'research' ? MORE_GROUPS.map(([title, paths]) => {
+      const group = entries.filter((entry) => paths.includes(entry.route.path));
+      return group.length > 0 && <div key={title} role="group" aria-label={title}>
+        {!collapsed && <p className="t-caption" style={{ color: 'var(--text-3)', padding: '10px 16px 2px', margin: 0, letterSpacing: '0.04em' }}>{title}</p>}
+        {group.map((entry) => renderRoute(entry.route))}
+      </div>;
+    }) : entries.map((entry) => renderRoute(entry.route)))}</div>
   </section>;
 }

@@ -335,11 +335,11 @@ describe('rail section label — RESEARCH (the · SOON suffix is retired)', () =
   it('desktop rail shows RESEARCH without SOON markers', async () => {
     const c = await mountShell(1280);
     const rail = c.querySelector('[data-testid="module-rail"]')!;
-    expect(rail.textContent).toContain('Theory & research');
+    expect(rail.textContent).toContain('More: research & reading');
     expect(rail.textContent).not.toContain('RESEARCH · SOON');
     expect(rail.textContent).not.toContain('SOON');
-    // Experiments remain available in their task group.
-    await act(async () => rail.querySelector<HTMLButtonElement>('[data-testid="rail-experiments-toggle"]')!.click());
+    // Reading labs stay one click away inside More.
+    await act(async () => rail.querySelector<HTMLButtonElement>('[data-testid="rail-research-toggle"]')!.click());
     const lab = rail.querySelector('a[href="/lab"]')!;
     expect(lab).toBeTruthy();
     expect(lab.querySelector('div')!.style.opacity).not.toBe('0.45');
@@ -351,7 +351,7 @@ describe('rail section label — RESEARCH (the · SOON suffix is retired)', () =
       c.querySelector<HTMLElement>('[data-testid="bottom-tab-more"]')!.click();
     });
     const drawer = c.querySelector('[data-testid="more-drawer"]')!;
-    expect(drawer.textContent).toContain('Theory & research');
+    expect(drawer.textContent).toContain('More: research & reading');
     expect(drawer.textContent).not.toContain('RESEARCH · SOON');
   });
 });

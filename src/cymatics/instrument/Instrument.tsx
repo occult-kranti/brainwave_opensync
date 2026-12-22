@@ -12,7 +12,7 @@ import './instrument.css';
 
 interface Props {
   getStudioSignal: () => Analysers | null;
-  playTone: (hz: number, wave: Waveform) => void;
+  playTone: (hz: number, wave: Waveform, beat?: number) => void;
   stopTone: () => void;
   tonePlaying: boolean;
   sessionRunning: boolean;
@@ -35,7 +35,7 @@ const SOURCE_CHOICES: { id: Input; label: string }[] = [
 ];
 const EFFECTS: { id: Effect; name: string }[] = [
   { id: 'natural', name: 'Natural' }, { id: 'mono', name: 'Monochrome' },
-  { id: 'mirror', name: 'Mirror' }, { id: 'halftone', name: 'Halftone' },
+  { id: 'mirror', name: 'Mirror' }, { id: 'halftone', name: 'Halftone' }, { id: 'real', name: 'Real sand' },
 ];
 const MODELS = {
   sand: ['Chladni plate', 'A simulated plate response. Grains highlight the regions with the least motion.'],
@@ -349,7 +349,7 @@ export default function Instrument(props: Props) {
             <div className="ci-figure-label"><span>FIG. {scene.number}</span><strong>{MODELS[look.view][0]}</strong></div>
             <div className="ci-surface-status"><i data-on={!frozen} />{frozen ? 'FROZEN' : 'LIVE VIEW'}</div>
             <canvas ref={canvas} width="960" height="960" role="img" aria-label={`${MODELS[look.view][0]} visualization`} />
-            <span className="ci-figure-index">{input === 'tone' ? `${look.hz.toFixed(1)} Hz / TONE` : `${meter.hz || '—'} Hz / ${input.toUpperCase()}`}</span>
+            <span className="ci-figure-index">{input === 'tone' ? (look.beat > 0 && (look.view === 'sand' || look.view === 'ink') ? `L ${look.hz.toFixed(1)} / R ${(look.hz + look.beat).toFixed(1)} Hz / BINAURAL` : `${look.hz.toFixed(1)} Hz / TONE`) : `${meter.hz || '—'} Hz / ${input.toUpperCase()}`}</span>
             {stage && <button type="button" className="ci-stage-exit" onClick={toggleStage}>Exit stage</button>}
           </div>
           <div className="ci-capture-bar">
@@ -388,8 +388,8 @@ export default function Instrument(props: Props) {
               <div className="ci-quick" aria-label="Quick frequencies">
                 {QUICK_HZ.map((hz) => <button type="button" key={hz} aria-pressed={look.hz === hz} onClick={() => commitFrequency(hz)}>{hz}</button>)}
               </div>
-              <button type="button" className="ci-play ci-source-action" disabled={props.sessionRunning || props.panicked} onClick={() => props.tonePlaying ? props.stopTone() : props.playTone(look.hz, look.wave)}>
-            {props.tonePlaying ? <Square size={14} /> : <Play size={14} />} {props.tonePlaying ? 'Stop tone' : 'Hear pattern'}
+              <button type="button" className="ci-play ci-source-action" disabled={props.sessionRunning || props.panicked} onClick={() => props.tonePlaying ? props.stopTone() : props.playTone(look.hz, look.wave, look.view === 'sand' || look.view === 'ink' ? look.beat : 0)}>
+            {props.tonePlaying ? <Square size={14} /> : <Play size={14} />} {props.tonePlaying ? 'Stop tone' : look.beat > 0 && (look.view === 'sand' || look.view === 'ink') ? 'Hear binaural pattern' : 'Hear pattern'}
           </button>
             </>}
             {input === 'studio' && <p className="ci-source-note">{props.sessionRunning ? 'Listening to the active Open Sync session.' : 'Start playback in Open Sync Studio to drive the figure.'}</p>}
@@ -443,6 +443,11 @@ export default function Instrument(props: Props) {
               <button type="button" aria-pressed={look.shape === 'round'} onClick={() => set('shape', 'round')}><Circle size={14} /> Round</button>
               <button type="button" aria-pressed={look.shape === 'square'} onClick={() => set('shape', 'square')}><Square size={14} /> Square</button>
             </div>}
+            {look.view === 'sand' || look.view === 'ink' ? <div className="ci-mix ci-beat"><span>Binaural beat <b>{look.beat > 0 ? `${look.beat.toFixed(2)} Hz` : 'Off'}</b></span>
+              <input className="ci-range" type="range" aria-label="Binaural beat" min="0" max="40" step="0.01" value={look.beat} onChange={(event) => set('beat', Math.round(Number(event.target.value) * 100) / 100)} />
+              <span className="ci-quick" aria-label="Schumann beats">{[0, 7.83, 14.3, 20.8].map((b) => <button type="button" key={b} aria-pressed={look.beat === b} onClick={() => set('beat', b)}>{b ? `${b}` : 'Off'}</button>)}</span>
+              {look.beat > 0 && <small>Left half: the left ear's tone. Right half: the right ear's, {look.beat} Hz higher. Use headphones.</small>}
+            </div> : null}
             {look.view === 'sand' || look.view === 'ink' ? <label className="ci-select"><span>Virtual plate</span><select value={plate.id} onChange={(event) => set('plate', event.target.value)}>
               {plates.map((choice) => <option key={choice.id} value={choice.id}>{choice.label.toLowerCase()}</option>)}
             </select></label> : null}

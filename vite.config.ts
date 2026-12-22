@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { NAVIGATE_FALLBACK_DENYLIST } from './src/pwa/navigationDenylist'
 
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as { version: string }
 
@@ -131,7 +132,8 @@ export default defineConfig({
         globIgnores: ['previews/**', 'stimulus_pack/**', 'open-sync/**', 'research/**', 'v2/**', 'previous/**', 'archive/**', 'icons/og-image.png', 'robots.txt', 'sitemap.xml'],
         navigateFallback: `${base}index.html`,
         // The separately built previous release owns its own app shell and worker.
-        navigateFallbackDenylist: [/\/previews\//, /\/stimulus_pack\//, /\/v2(?:\/|$)/, /\/previous(?:\/|$)/, /\/archive(?:\/|$)/, /\/open-sync(?:\/|$)/, /\/research(?:\/|$)/],
+        // Separately built pages (earlier editions, research atlas, /devices/ pages) keep their own index.html.
+        navigateFallbackDenylist: NAVIGATE_FALLBACK_DENYLIST,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {

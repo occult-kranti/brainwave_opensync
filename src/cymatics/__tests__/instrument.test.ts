@@ -36,4 +36,13 @@ describe('cymatic instrument recipes and previews', () => {
       expect(tone.every((value) => Math.abs(value) <= 0.551)).toBe(true);
     }
   });
+
+  it('keeps the binaural beat and the real-sand look within bounds', () => {
+    expect(DEFAULT_LOOK.beat).toBe(0);
+    expect(parseLook({ beat: 7.83, effect: 'real' })).toMatchObject({ beat: 7.83, effect: 'real' });
+    expect(parseLook({ beat: 99 }).beat).toBe(40);
+    expect(parseLook({ beat: -3 }).beat).toBe(0);
+    expect(parseLook({ beat: 'x' }).beat).toBe(0);
+    expect(parseLook({ beat: 14.3333 }).beat).toBe(14.33);
+  });
 });

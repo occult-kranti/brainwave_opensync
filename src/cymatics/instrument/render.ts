@@ -60,17 +60,121 @@ function drawRim(ctx: CanvasRenderingContext2D, look: Look, scene: Scene) {
   ctx.fillRect(0, 0, SIZE, SIZE);
 }
 
-function paintGrains(ctx: CanvasRenderingContext2D, look: Look, scene: Scene, plate: VirtualPlate, hz: number) {
-  const field = grainField(plate, hz);
+/** Plate amplitude on a 75 x 75 grid. With a binaural beat the left half shows the left ear's tone (hz) and the
+ * right half the right ear's (hz + beat); each half is normalised on its own so both read at full strength. */
+function sampleField(plate: VirtualPlate, hz: number, beat: number) {
   const sample = new Float32Array(75 * 75);
-  let max = 0;
-  for (let y = 0; y < 75; y++) {
-    for (let x = 0; x < 75; x++) {
+  const halves = beat > 0 ? [grainField(plate, hz), grainField(plate, hz + beat)] : [grainField(plate, hz)];
+  halves.forEach((field, half) => {
+    let max = 0;
+    for (let y = 0; y < 75; y++) for (let x = 0; x < 75; x++) {
+      if (halves.length === 2 && (x < 37 ? 0 : 1) !== half) continue;
       const value = field(x / 74, y / 74);
       sample[y * 75 + x] = value;
       max = Math.max(max, Math.abs(value));
     }
+    for (let y = 0; y < 75; y++) for (let x = 0; x < 75; x++) {
+      if (halves.length === 2 && (x < 37 ? 0 : 1) !== half) continue;
+      sample[y * 75 + x] /= Math.max(max, 1e-8);
+    }
+  });
+  return sample;
+}
+
+function amplitudeAt(sample: Float32Array, u: number, v: number) {
+  const ix = Math.min(73, Math.floor(u));
+  const iy = Math.min(73, Math.floor(v));
+  const row = iy * 75 + ix;
+  const t = u - ix;
+  const top = sample[row] * (1 - t) + sample[row + 1] * t;
+  const bottom = sample[row + 75] * (1 - t) + sample[row + 76] * t;
+  const delta = v - iy;
+  return Math.abs(top * (1 - delta) + bottom * delta);
+}
+
+// Real sand: mostly quartz (tan to cream), some feldspar (pink-orange), clear grains and a few dark lithic grains.
+const MINERALS: readonly [number, number, readonly [number, number, number], readonly [number, number, number]][] = [
+  [0.06, 0, [56, 50, 45], [92, 82, 72]],
+  [0.17, 0, [184, 120, 82], [217, 153, 110]],
+  [0.24, 1, [226, 222, 210], [242, 239, 230]],
+  [1, 0, [178, 148, 97], [237, 211, 158]],
+];
+
+/** Grains settle where the plate is still and heap up there: each grain is a lit, shadowed speck of its own size
+ * and mineral colour, and dense ridges are drawn several grains deep. */
+function paintRealSand(ctx: CanvasRenderingContext2D, look: Look, plate: VirtualPlate, hz: number) {
+  const sample = sampleField(plate, hz, look.beat);
+  const D = 2 * RADIUS, layer = document.createElement('canvas');
+  layer.width = layer.height = D;
+  const lx = layer.getContext('2d');
+  if (!lx) return;
+  const image = lx.createImageData(D, D), data = image.data;
+  const shade = (x: number, y: number, r: number, g: number, b: number, a: number) => {
+    if (x < 0 || y < 0 || x >= D || y >= D) return;
+    const o = (y * D + x) * 4;
+    if (data[o + 3] === 0) {  // bare plate: lay the colour down at this opacity
+      data[o] = r; data[o + 1] = g; data[o + 2] = b; data[o + 3] = 255 * a;
+      return;
+    }
+    const keep = 1 - a;
+    data[o] = data[o] * keep + r * a; data[o + 1] = data[o + 1] * keep + g * a; data[o + 2] = data[o + 2] * keep + b * a;
+    data[o + 3] = Math.min(255, data[o + 3] + (255 - data[o + 3]) * a);
+  };
+  const count = Math.round(110000 + look.detail * 1400);
+  const width = 0.028 + look.depth * 0.0011;
+  const light = 0.55 + look.light / 160;
+  const seed = Math.round(hz * 100) + look.beat * 7 + 17;
+  let state = seed >>> 0;
+  const rand = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; };
+  for (let i = 0; i < count; i++) {
+    let x = rand(), y = rand();
+    const grain = rand(), kind = rand(), tint = rand(), size = rand();
+    if (look.shape === 'round' && (x - 0.5) ** 2 + (y - 0.5) ** 2 > 0.246) continue;
+    const amplitude = amplitudeAt(sample, x * 74, y * 74);
+    const still = Math.exp(-Math.pow(amplitude / width, 1.3));
+    if (grain > still * 0.97 + 0.012) continue;
+    // a grain that stopped a little short of the line: jitter towards it, as real grains do
+    x += (rand() - 0.5) * 0.004; y += (rand() - 0.5) * 0.004;
+    const mineral = MINERALS.find(([edge]) => kind < edge) ?? MINERALS[3];
+    const [, clear, dark, bright] = mineral;
+    const r = dark[0] + (bright[0] - dark[0]) * tint, g = dark[1] + (bright[1] - dark[1]) * tint, b = dark[2] + (bright[2] - dark[2]) * tint;
+    const px = Math.floor(x * D), py = Math.floor(y * D);
+    const big = size > 0.72 ? 2 : size > 0.3 ? 1 : 0;  // grains vary about 3 to 1 in width
+    // cast shadow down and to the right of the light (top left)
+    shade(px + 1 + big, py + 1 + big, 8, 6, 5, 0.38);
+    if (big > 1) shade(px + 2, py + 3, 8, 6, 5, 0.3);
+    for (let dy = 0; dy <= big; dy++) for (let dx = 0; dx <= big; dx++) {
+      const lit = (dx + dy === 0 ? 1.18 : dx + dy >= big * 2 ? 0.62 : 0.9) * light;
+      shade(px + dx, py + dy, Math.min(255, r * lit), Math.min(255, g * lit), Math.min(255, b * lit), clear ? 0.75 : 1);
+    }
+    if (clear && big) shade(px, py, 255, 252, 240, 0.6);  // glint on clear quartz
   }
+  lx.putImageData(image, 0, 0);
+  ctx.drawImage(layer, CENTER - RADIUS, CENTER - RADIUS);
+  if (look.beat > 0) seam(ctx, look);
+}
+
+function seam(ctx: CanvasRenderingContext2D, look: Look) {
+  ctx.save();
+  ctx.strokeStyle = '#ffffff30';
+  ctx.setLineDash([6, 8]);
+  ctx.beginPath();
+  ctx.moveTo(CENTER, CENTER - RADIUS);
+  ctx.lineTo(CENTER, CENTER + RADIUS);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ffffffb0';
+  ctx.font = '600 22px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`L ${look.hz.toFixed(1)} Hz`, CENTER - RADIUS / 2, CENTER + RADIUS - 34);
+  ctx.fillText(`R ${(look.hz + look.beat).toFixed(1)} Hz`, CENTER + RADIUS / 2, CENTER + RADIUS - 34);
+  ctx.restore();
+}
+
+function paintGrains(ctx: CanvasRenderingContext2D, look: Look, scene: Scene, plate: VirtualPlate, hz: number) {
+  if (look.effect === 'real' && look.view === 'sand') { paintRealSand(ctx, look, plate, hz); return; }
+  const sample = sampleField(plate, hz, look.beat);
+  const max = 1;
   const color = look.effect === 'mono' ? '#fff5e5' : scene.colors[0];
   const ink = look.view === 'ink';
   const print = look.effect === 'halftone';
@@ -81,16 +185,9 @@ function paintGrains(ctx: CanvasRenderingContext2D, look: Look, scene: Scene, pl
     const y = print ? (Math.floor(index / 98) + 0.5) / 98 : TEXTURE[index * 3 + 1];
     const grain = TEXTURE[index * 3 + 2];
     if (look.shape === 'round' && (x - 0.5) ** 2 + (y - 0.5) ** 2 > 0.246) continue;
-    const u = (look.effect === 'mirror' ? Math.abs(x - 0.5) + 0.5 : x) * 74;
+    const u = (look.effect === 'mirror' && !look.beat ? Math.abs(x - 0.5) + 0.5 : x) * 74;
     const v = y * 74;
-    const ix = Math.min(73, Math.floor(u));
-    const iy = Math.min(73, Math.floor(v));
-    const row = iy * 75 + ix;
-    const t = u - ix;
-    const top = sample[row] * (1 - t) + sample[row + 1] * t;
-    const bottom = sample[row + 75] * (1 - t) + sample[row + 76] * t;
-    const delta = v - iy;
-    const amplitude = Math.abs(top * (1 - delta) + bottom * delta) / Math.max(max, 1e-8);
+    const amplitude = amplitudeAt(sample, u, v) / max;
     const threshold = (ink ? 0.018 : 0.059) + look.depth * (ink ? 0.00074 : 0.0017);
     const nodal = Math.exp(-Math.pow(amplitude / threshold, 1.35));
     if (!print && grain > nodal * 0.93 + (ink ? 0.01 : 0.065)) continue;
@@ -100,6 +197,7 @@ function paintGrains(ctx: CanvasRenderingContext2D, look: Look, scene: Scene, pl
     ctx.fillRect(CENTER - RADIUS + x * 2 * RADIUS, CENTER - RADIUS + y * 2 * RADIUS, size, size);
   }
   ctx.globalAlpha = 1;
+  if (look.beat > 0) seam(ctx, look);
 }
 
 function paintWater(ctx: CanvasRenderingContext2D, look: Look, scene: Scene, time: number, hz: number, level: number) {

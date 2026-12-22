@@ -1,8 +1,14 @@
 // @vitest-environment node
 // @ts-expect-error -- node types excluded from tsconfig.app on purpose
 import { existsSync } from 'node:fs';
+// @ts-expect-error -- node types excluded from tsconfig.app on purpose
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { SCHUMANN_SAMPLES } from '../schumannSamples';
+
+// The sounds ship with the current edition only; other editions get the instrument code without them.
+const AUDIO_DIR: string = fileURLToPath(new URL('../../../../public/cymatics-audio/schumann/', import.meta.url));
+const HAS_AUDIO = existsSync(AUDIO_DIR);
 
 describe('Schumann recordings in the studio picker', () => {
   it('lists only public recordings, each with a note and an existing file', () => {
@@ -13,7 +19,7 @@ describe('Schumann recordings in the studio picker', () => {
       expect(ids.has(s.id)).toBe(false);
       ids.add(s.id);
       expect(s.note.length).toBeGreaterThan(20);
-      expect(existsSync(`public/cymatics-audio/schumann/${s.download}`)).toBe(true);
+      if (HAS_AUDIO) expect(existsSync(AUDIO_DIR + s.download)).toBe(true);
     }
   });
 

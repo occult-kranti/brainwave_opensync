@@ -18,7 +18,8 @@ const featured: CatalogSample[] = base === '/' || base === '/brainwave_opensync/
   url: `${base}cymatics-audio/nino2024_a1_sonified.wav`,
   download: 'nino2024_a1_sonified.wav',
 }] : [];
-const samples: readonly CatalogSample[] = [...featured, ...SCHUMANN_SAMPLES];
+// The Schumann recordings live in this edition's public folder, so other editions don't list them.
+const samples: readonly CatalogSample[] = featured.length ? [...featured, ...SCHUMANN_SAMPLES] : [];
 
 export default function Cymatics() {
   const { engineRef, governor, panicked, paused, previewId, running, stopPreview, togglePreview } = useSession();

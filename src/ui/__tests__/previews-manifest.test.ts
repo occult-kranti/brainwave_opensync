@@ -24,6 +24,7 @@ import { describe, expect, it } from 'vitest';
 import { PRESETS } from '@/data/presets';
 import { RUNTIME_PREVIEW_CATALOG, isRuntimePreview } from '@/data/runtimePreviewCatalog';
 import { SCHUMANN_PRESETS } from '@/data/schumannPresets';
+import { FIBONACCI_CHAKRA_PRESETS } from '@/data/fibonacciChakraPresets';
 import { PREVIEW_MAX_SEC } from '../session/sessionMath';
 import {
   previewUrl,
@@ -54,9 +55,9 @@ describe('previews manifest — coverage + integrity', () => {
   });
 
   it('keeps runtime declarations bounded and disjoint from physical files', () => {
-    expect(RUNTIME_PREVIEW_CATALOG).toHaveLength(8 + SCHUMANN_PRESETS.length);
+    expect(RUNTIME_PREVIEW_CATALOG).toHaveLength(8 + SCHUMANN_PRESETS.length + FIBONACCI_CHAKRA_PRESETS.length);
     for (const entry of RUNTIME_PREVIEW_CATALOG) {
-      expect(entry.id).toMatch(/^(bashar-study-|frequency-study-|schumann-)/);
+      expect(entry.id).toMatch(/^(bashar-study-|frequency-study-|schumann-|fibchakra-)/);
       expect(entry.mode).toBe('engine');
       expect(entry.maxSeconds).toBe(PREVIEW_MAX_SEC);
       expect(entry.sampleRate).toBe(48000);

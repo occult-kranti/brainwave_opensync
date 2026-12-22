@@ -201,8 +201,8 @@ describe('V3 collapsible sidebar — three states', () => {
     expect(rail.textContent).not.toContain('STUDIO');
     expect(rail.textContent).not.toContain('Stop all sound');
     const researchToggle = rail.querySelector<HTMLButtonElement>('[data-testid="rail-research-toggle"]')!;
-    expect(researchToggle.getAttribute('aria-label')).toBe('Theory & research');
-    expect(researchToggle.getAttribute('title')).toBe('Show Theory & research');
+    expect(researchToggle.getAttribute('aria-label')).toBe('More: research & reading');
+    expect(researchToggle.getAttribute('title')).toBe('Show More: research & reading');
     expect(researchToggle.getAttribute('aria-expanded')).toBe('false');
     expect(rail.querySelector('a[href="/theory"]')).toBeNull();
     for (const category of DISCLOSURE_CATEGORIES) {

@@ -16,8 +16,8 @@ export default function Home() {
     () => NAVIGATION_ENTRIES.filter((entry) => entry.route.path !== '/' && navigationMatches(entry, query)),
     [query],
   );
-  const tools = matches.filter((entry) => entry.route.group === 'tools');
-  const research = matches.filter((entry) => entry.route.group === 'research');
+  const tools = matches.filter((entry) => ['primary', 'create', 'analyze', 'experiments'].includes(entry.category));
+  const research = matches.filter((entry) => entry.category === 'research' && entry.route.group !== 'help');
   const help = matches.filter((entry) => entry.route.group === 'help');
   const searching = query.trim().length > 0;
   const researchCategory = NAVIGATION_CATEGORIES.find((category) => category.id === 'research');
@@ -48,9 +48,11 @@ export default function Home() {
           <article className="home-task">
             <Music2 size={21} aria-hidden />
             <h2 className="t-h2">Create</h2>
-            <p className="t-body-sm text-2">Build chords and musical patterns, or edit tones and layers in Studio.</p>
+            <p className="t-body-sm text-2">Build chords and patterns, edit tones in Studio, or watch sound shape sand.</p>
             <Link className="home-task-link" to="/harmonics">Build a chord <ArrowRight size={15} aria-hidden /></Link>
             <Link className="home-text-link" to="/studio">Open Studio</Link>
+            <Link className="home-text-link" to="/cymatics">Cymatic Studio</Link>
+            <Link className="home-text-link" to="/spiral-lab">Spiral Lab</Link>
           </article>
           <article className="home-task">
             <AudioLines size={21} aria-hidden />
@@ -66,36 +68,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-labs" aria-labelledby="home-labs-title">
-        <h2 id="home-labs-title" className="t-h2">Research labs</h2>
-        <p className="t-body-sm text-2">Evidence-graded collections with listening presets — pick a lab.</p>
-        <div className="home-lab-grid">
-          <Link className="home-lab-card" to="/lucid" data-testid="home-lab-lucid">
-            <img src={`${import.meta.env.BASE_URL}art/lucid-dream.jpg`} alt="Lucid Audio Lab cover art" loading="lazy" />
-            <span className="home-lab-body">
-              <span className="t-label text-3">LUCID AUDIO LAB</span>
-              <strong className="t-body">Cue research, night timing, Gateway file</strong>
-              <span className="t-body-sm text-2">What sound can and cannot do for lucid dreams.</span>
-            </span>
-          </Link>
-          <Link className="home-lab-card" to="/healing" data-testid="home-lab-healing">
-            <img src={`${import.meta.env.BASE_URL}art/bowl-session.jpg`} alt="Healing Sound Lab cover art" loading="lazy" />
-            <span className="home-lab-body">
-              <span className="t-label text-3">HEALING SOUND LAB</span>
-              <strong className="t-body">Clinical doses, honest labels</strong>
-              <span className="t-body-sm text-2">Bowls, vibroacoustics, the 30 Hz window, nano portraits.</span>
-            </span>
-          </Link>
-          <Link className="home-lab-card" to="/nature" data-testid="home-lab-nature">
-            <img src={`${import.meta.env.BASE_URL}art/sparrow.jpg`} alt="Nature Calls Lab cover art" loading="lazy" />
-            <span className="home-lab-body">
-              <span className="t-label text-3">NATURE CALLS LAB</span>
-              <strong className="t-body">Animal call signs, plant acoustics</strong>
-              <span className="t-body-sm text-2">Measured bands for cat, sparrow, jay, squirrel — plus a cricket thermometer.</span>
-            </span>
-          </Link>
-        </div>
-      </section>
 
       <section className="home-directory" aria-labelledby="home-directory-title">
         <div className="home-directory-header">
@@ -123,7 +95,7 @@ export default function Home() {
         </div>}
 
         {research.length > 0 && <details className="home-reading" data-testid="home-research" open={searching || undefined}>
-          <summary><span className="t-h3">{researchCategory?.title ?? 'Theory & research'}</span><span className="t-body-sm text-2">Sources, interpretations, and study notes</span></summary>
+          <summary><span className="t-h3">{researchCategory?.title ?? 'More: research & reading'}</span><span className="t-body-sm text-2">Research labs, sources, study notes and help</span></summary>
           <DirectoryList entries={research} />
         </details>}
 
@@ -131,6 +103,35 @@ export default function Home() {
           <span className="t-body-sm text-2">Help</span>
           {help.map((entry) => <Link key={entry.route.path} className="home-text-link" to={entry.route.path}>{entry.title}</Link>)}
         </nav>}
+        <details className="home-labs home-reading" data-testid="home-labs-more">
+        <summary><span className="t-h3">Research labs</span><span className="t-body-sm text-2">Evidence-graded collections with listening presets</span></summary>
+        <div className="home-lab-grid">
+          <Link className="home-lab-card" to="/lucid" data-testid="home-lab-lucid">
+            <img src={`${import.meta.env.BASE_URL}art/lucid-dream.jpg`} alt="Lucid Audio Lab cover art" loading="lazy" />
+            <span className="home-lab-body">
+              <span className="t-label text-3">LUCID AUDIO LAB</span>
+              <strong className="t-body">Cue research, night timing, Gateway file</strong>
+              <span className="t-body-sm text-2">What sound can and cannot do for lucid dreams.</span>
+            </span>
+          </Link>
+          <Link className="home-lab-card" to="/healing" data-testid="home-lab-healing">
+            <img src={`${import.meta.env.BASE_URL}art/bowl-session.jpg`} alt="Healing Sound Lab cover art" loading="lazy" />
+            <span className="home-lab-body">
+              <span className="t-label text-3">HEALING SOUND LAB</span>
+              <strong className="t-body">Clinical doses, honest labels</strong>
+              <span className="t-body-sm text-2">Bowls, vibroacoustics, the 30 Hz window, nano portraits.</span>
+            </span>
+          </Link>
+          <Link className="home-lab-card" to="/nature" data-testid="home-lab-nature">
+            <img src={`${import.meta.env.BASE_URL}art/sparrow.jpg`} alt="Nature Calls Lab cover art" loading="lazy" />
+            <span className="home-lab-body">
+              <span className="t-label text-3">NATURE CALLS LAB</span>
+              <strong className="t-body">Animal call signs, plant acoustics</strong>
+              <span className="t-body-sm text-2">Measured bands for cat, sparrow, jay, squirrel — plus a cricket thermometer.</span>
+            </span>
+          </Link>
+        </div>
+        </details>
       </section>
     </div>
   );

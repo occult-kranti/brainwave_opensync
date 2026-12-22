@@ -4,13 +4,11 @@
  * estimated frequencies. Pictures are read in the browser and never uploaded.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
 import { Download, Image as ImageIcon, Play, ScanSearch, Square } from 'lucide-react';
 import { useSession } from '@/ui/session/useSession';
 import { Panel } from '@/ui/components/primitives';
 import { encodeWav } from '@/engine';
 import { applyRenderRails } from '@/soniclab/safety';
-import { assetUrl } from '@/lib/assetUrl';
 import {
   estimateModes, fib, GOLDEN_ANGLE, MATERIALS, modeMask, modesNear, parastichies, renderSpiral, spiralNotes, spiralPoints,
   squareModeHz, type MaterialId, type PlateSpec,
@@ -283,13 +281,6 @@ export default function SpiralLab() {
         </div>
       </Panel>
 
-      <nav aria-label="Related tools" className="t-body-sm" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', color: 'var(--text-2)' }}>
-        <span>Related tools:</span>
-        <Link to="/cymatics">Cymatic Studio</Link>
-        <Link to="/sonic-lab">Sonic Lab (Fibonacci rhythms)</Link>
-        <Link to="/harmonics">Harmonic Lab</Link>
-        <a href={assetUrl('devices/schumann/#spiral')}>Schumann sound table</a>
-      </nav>
     </div>
   );
 }

@@ -20,7 +20,7 @@ describe('W8 home & docs screens', () => {
     expect(html).toContain('They do not measure your brain activity.');
     expect(html).toContain('Build a chord');
     expect(html).toContain('Find a tool or page');
-    expect(html).toContain('Theory &amp; research');
+    expect(html).toContain('More: research &amp; reading');
     expect(html).toContain('Research labs');
     expect(html).toContain('data-testid="home-lab-lucid"');
     expect(html).toContain('data-testid="home-lab-healing"');

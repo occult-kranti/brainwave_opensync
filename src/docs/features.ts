@@ -70,6 +70,7 @@ export const APP_SCREENS: readonly { route: string; label: string }[] = [
   { route: '/hypotheses', label: 'Hypothesis Tracker' },
   { route: '/programs', label: 'Programs Archive' },
   { route: '/cymatics', label: 'Cymatic Studio' },
+  { route: '/spiral-lab', label: 'Spiral Lab' },
   { route: '/dream', label: 'Sleep & Dream' },
   { route: '/lucid', label: 'Lucid Audio Lab' },
   { route: '/sound-research', label: 'Sound Research' },
@@ -92,6 +93,13 @@ export const APP_SCREENS: readonly { route: string; label: string }[] = [
 ] as const;
 
 const FEATURES_CORE: readonly FeatureEntry[] = [
+  {
+    id: 'spiral-lab', module: 'Spiral Lab', route: '/spiral-lab', name: 'Fibonacci spiral sound and picture to frequency',
+    grade: 'A', gradeScope: 'Grade A geometry and plate physics; the note mapping is an app choice and makes no wellness claim.',
+    simple: 'Set a sunflower or golden spiral and hear each seed as a note while a sand plate shows its pattern. Choose a picture of a sand pattern to estimate the frequency that made it.',
+    deep: 'Seeds follow Vogel\'s model, so consecutive Fibonacci spirals appear at the golden angle. Each seed\'s angle sets its place in the octave and its distance sets the octave, an app mapping. Plate patterns and frequencies come from a thin-plate model of a square plate whose material, side and thickness you set, so frequencies are estimates. The picture is matched against the plate patterns in the browser, in all eight turns and mirror images, and is never uploaded.',
+    howTo: ['Set the seeds, the turn between seeds and the lowest note, then press Play spiral.', 'Choose a picture, or use the plate or spiral picture, to see the best-matching patterns and their estimated frequencies.', 'Use Check the method to test the estimate on 45 known patterns.'],
+  },
   {
     id: 'archaeoacoustics-exhibit', module: 'Archaeoacoustics', route: '/archaeoacoustics', name: 'Archaeoacoustics',
     simple: 'Open the exhibit to compare sound, architecture, and frequency claims. Use the chapters to find sources, listening presets, and models.',

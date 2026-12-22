@@ -40,6 +40,7 @@ const ALL_ROUTE_PATHS = [
   '/levels',
   '/analyzer',
   '/cymatics',
+  '/spiral-lab',
   '/dream',
   '/lucid',
   '/sound-research', '/newton-tesla', '/levitation', '/bashar-research', '/frequency-hypotheses', '/healing',

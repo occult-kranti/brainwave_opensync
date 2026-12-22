@@ -83,6 +83,7 @@ export const ROUTES: readonly AppRoute[] = [
   r('/sample-lab', 'RECORDING ANALYSIS', 'Sample Lab', FileAudio, 'tools', () => import('@/pages/SampleLab')),
   r('/analyzer', 'LIVE ANALYZER', 'Analyzer', Activity, 'tools', () => import('@/pages/Analyzer')),
   r('/cymatics', 'CYMATICS', 'Cymatic Studio', Waves, 'tools', () => import('@/pages/Cymatics')),
+  r('/spiral-lab', 'SPIRAL LAB', 'Spiral Lab', Orbit, 'tools', () => import('@/pages/SpiralLab')),
   r('/dream', 'SLEEP EXPERIMENTS', 'Sleep & Dream', Moon, 'tools', () => import('@/pages/Dream')),
   r('/lucid', 'LUCID AUDIO LAB', 'Lucid Audio Lab', MoonStar, 'tools', () => import('@/pages/LucidLab')),
   r('/sound-research', 'SOUND RESEARCH', 'Sound Research', FlaskConical, 'tools', () => import('@/pages/SoundResearch')),

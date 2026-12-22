@@ -38,6 +38,7 @@ const ENTRY_SPECS: readonly EntrySpec[] = [
   ['/sonic-lab', 'create', 'Sonic Lab', 'Try audio patterns, rhythms, and illusions.', ['Shepard', 'Risset', 'Fibonacci', 'noise', 'generator', 'patterns']],
   ['/library', 'create', 'Frequency reference', 'Browse frequency references and hear short examples.', ['library', 'frequency library', 'Hz', 'Bashar', 'pitch', 'tone']],
   ['/cymatics', 'create', 'Cymatics', 'Simulate sound-driven patterns.', ['cymatic studio', 'visualization', 'sand', 'plate', 'Chladni']],
+  ['/spiral-lab', 'create', 'Spiral Lab', 'Turn a Fibonacci spiral into sound and sand patterns, or estimate a frequency from a pattern picture.', ['Fibonacci', 'golden angle', 'phi', 'spiral', 'sunflower', 'phyllotaxis', 'image', 'picture', 'Chladni']],
   ['/sample-lab', 'analyze', 'Recording analysis', 'Inspect an audio file in your browser.', ['sample lab', 'recording', 'file', 'audio files', 'spectrum', 'spectrogram', 'loudness']],
   ['/analyzer', 'analyze', 'Live analyzer', 'Monitor the Studio signal or a microphone input.', ['analyzer', 'live', 'microphone', 'input', 'spectrum', 'level']],
   ['/nano-lab', 'experiments', 'NanoLab audio', 'Compare beat envelopes, amplitude modulation, and baseband controls.', ['nanoparticle', 'FFT', 'frequency', 'two tone', 'WAV', 'measurement', 'manifest']],

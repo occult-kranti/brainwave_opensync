@@ -4,7 +4,7 @@ import { isBasharPreset } from '@/ui/components/presetPresentation';
 
 export const PRESET_COLLECTIONS = [
   ['bashar-studies', 'Bashar research sounds'], ['frequency-studies', 'Frequency studies'],
-  ['levitation', 'Levitation studies'], ['schumann', 'Schumann & ancient sites'],
+  ['levitation', 'Levitation studies'], ['schumann', 'Schumann & ancient sites'], ['fibonacci-chakra', 'Fibonacci & chakras'],
   ['research', 'Sound research'], ['newton-tesla', 'Newton–Tesla studies'], ['all', 'Browse all presets'], ['start', 'Start here'], ['hypnosis', 'Hypnosis & suggestion'],
   ['practice', 'Meditation & rest'], ['sleep', 'Sleep & wind-down'], ['dream', 'Dreaming & imagery'],
   ['focus', 'Focus & attention'], ['comfort', 'Comfort & healing traditions'], ['nature', 'Nature & soundscapes'],
@@ -16,6 +16,7 @@ export const STARTER_IDS = ['practice-soft-landing', 'practice-bowl-attention', 
 export const COLLECTION_NOTES: Record<PresetCollection, string> = {
  'bashar-studies': 'Four original listening comparisons inspired by source questions. Pitches and timings are app choices, with no levitation or physiological claim.',
  'frequency-studies': 'Four quiet references for detuning and sampling arithmetic. These sounds do not run the particle models or drive hardware.',
+ 'fibonacci-chakra': 'Fibonacci numbers set the tones, the beats and the step lengths, alone or with the modern chakra tone set in single, paired and three-tone combinations. These are listening recipes; no health effect is claimed.',
  schumann: 'Tones behind the Schumann sound table: the Earth resonance modes as binaural beats, two years of data turned into pitch, and the measured or estimated tones of 23 ancient buildings. These are audio illustrations; listening benefits are unvalidated.',
  levitation: 'Four quiet listening illustrations of frequency, phase drift and order. These sounds do not drive a levitator or establish a healing effect.',
  'newton-tesla': 'Original acoustic comparisons inspired by questions about phase and tuning. These sounds are not electromagnetic apparatus or historical recordings.',
@@ -35,6 +36,7 @@ export function presetFamily(p: Preset): string {
  if (p.id.startsWith('frequency-study-')) return 'Frequency studies';
  if (p.id.startsWith('levitation-')) return 'Levitation studies';
  if (p.id.startsWith('schumann-')) return 'Schumann & ancient sites';
+ if (p.id.startsWith('fibchakra-')) return 'Fibonacci & chakras';
  if (p.id.startsWith('nt-')) return 'Newton–Tesla studies';
  if (p.id.startsWith('research-')) return 'Sound research';
  if (p.id.startsWith('hypnosis-') || p.id === 'practice-suggestion-space' || p.id === 'practice-theta-comparison') return 'Hypnosis & suggestion';
@@ -59,6 +61,7 @@ export function matchesCollection(p: Preset, collection: PresetCollection): bool
   case 'frequency-studies': return p.id.startsWith('frequency-study-');
   case 'levitation': return p.id.startsWith('levitation-');
   case 'schumann': return p.id.startsWith('schumann-');
+  case 'fibonacci-chakra': return p.id.startsWith('fibchakra-');
   case 'newton-tesla': return p.id.startsWith('nt-');
   case 'research': return p.id.startsWith('research-');
   case 'all': return true;
@@ -77,7 +80,7 @@ export function matchesCollection(p: Preset, collection: PresetCollection): bool
   case 'bashar': return isBasharPreset(p);
  }
 }
-export const FAMILY_ORDER = ['Bashar research sounds', 'Frequency studies', 'Levitation studies', 'Schumann & ancient sites', 'Sound research', 'Newton–Tesla studies', 'Hypnosis & suggestion', 'Meditation & breath', 'Rest & relaxation', 'Sleep & wind-down', 'Dreaming & imagery', 'Focus & attention', 'Nature & acoustic portraits', 'Healing traditions & comfort', 'Overnight · seven hours', 'Programs & traditions', 'NanoLab · signal controls', 'Bashar sounds', 'Experimental listening', 'Infant · restricted listening'];
+export const FAMILY_ORDER = ['Bashar research sounds', 'Frequency studies', 'Levitation studies', 'Schumann & ancient sites', 'Fibonacci & chakras', 'Sound research', 'Newton–Tesla studies', 'Hypnosis & suggestion', 'Meditation & breath', 'Rest & relaxation', 'Sleep & wind-down', 'Dreaming & imagery', 'Focus & attention', 'Nature & acoustic portraits', 'Healing traditions & comfort', 'Overnight · seven hours', 'Programs & traditions', 'NanoLab · signal controls', 'Bashar sounds', 'Experimental listening', 'Infant · restricted listening'];
 
 export function matchesListeningFilters(p: Preset, setup: string, duration: string, sound: string): boolean {
   const minutes = presetDurationMin(p);

@@ -28,6 +28,8 @@ function inputError(error: unknown): string {
 }
 
 export type PublishedSample = { url: string; name: string };
+/** A published recording offered in the studio's recording picker. */
+export type CatalogSample = PublishedSample & { id: string; group?: string; note: string; download: string };
 
 export function useInstrumentInput(panicked: boolean) {
   const connection = useRef<Connection | null>(null);

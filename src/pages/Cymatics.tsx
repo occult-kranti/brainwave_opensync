@@ -3,15 +3,22 @@ import Instrument from '@/cymatics/instrument/Instrument';
 import { useSession } from '@/ui/session/useSession';
 import type { Waveform } from '@/cymatics/instrument/scenes';
 import { makeTone } from '@/cymatics/instrument/signal';
+import { SCHUMANN_SAMPLES } from '@/cymatics/instrument/schumannSamples';
+import type { CatalogSample } from '@/cymatics/instrument/useInstrumentInput';
 
 const PrecisionCymatics = lazy(() => import('./PrecisionCymatics'));
 const SampleLab = lazy(() => import('./SampleLab'));
 const TONE_ID = 'cymatics:instrument';
 const base = import.meta.env.BASE_URL;
-const nino = base === '/' || base === '/brainwave_opensync/' ? {
+const featured: CatalogSample[] = base === '/' || base === '/brainwave_opensync/' ? [{
+  id: 'nino-2024-a1',
   name: 'Niño 2024 A1 sonification',
+  group: 'Featured recording',
+  note: '53-second supplied WAV · simulated patterns, no automatic sound',
   url: `${base}cymatics-audio/nino2024_a1_sonified.wav`,
-} : undefined;
+  download: 'nino2024_a1_sonified.wav',
+}] : [];
+const samples: readonly CatalogSample[] = [...featured, ...SCHUMANN_SAMPLES];
 
 export default function Cymatics() {
   const { engineRef, governor, panicked, paused, previewId, running, stopPreview, togglePreview } = useSession();
@@ -27,7 +34,7 @@ export default function Cymatics() {
   };
 
   return <Instrument
-    sample={nino}
+    samples={samples}
     getStudioSignal={getStudioSignal}
     playTone={playTone}
     stopTone={() => { if (previewId === TONE_ID) stopPreview(); }}

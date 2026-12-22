@@ -181,3 +181,7 @@
 .ci-exhibit .ci-source-note { margin-top:4px; }
 .ci-exhibit-actions { display:flex; flex-wrap:wrap; gap:7px; }
 .ci-exhibit-actions a { color:inherit; text-decoration:none; }
+
+.ci-sample-pick { display: grid; gap: 4px; margin-bottom: 8px; font-size: 0.82rem; }
+.ci-sample-pick span { opacity: 0.75; }
+.ci-sample-pick select { max-width: 100%; padding: 6px 8px; border-radius: 6px; font: inherit; }

@@ -36,8 +36,12 @@ Version 3 starts with **Listen, Create, and Inspect**. [Presets](https://occult-
 ## Featured Cymatics recording
 
 Open [Niño 2024 A1 in Cymatic Studio](https://occult-kranti.github.io/brainwave_opensync/cymatics/?sample=nino-2024-a1&scene=violet)
-and select **Visualize the WAV**. The view reacts to the supplied recording and runs silently; the exact
+and select **Visualize this recording**. The view reacts to the supplied recording and runs silently; the exact
 WAV can be downloaded separately. These are simulations, not filmed plate patterns.
+
+## Schumann recordings in Cymatic Studio
+
+The **Recording** picker in [Cymatic Studio](https://occult-kranti.github.io/brainwave_opensync/cymatics/) also offers 73 MP3s from the [Schumann sound table](https://occult-kranti.github.io/brainwave_opensync/devices/schumann/): measured Schumann frequencies as pitch (Nagycenk 1994–2014, Zenodo 13220677), measured intensity as loudness (Williams, Bozoki et al., Zenodo 4276361), both CC BY 4.0, and 23 ancient-site pieces that are creative sound mappings with their sources listed on that page. Link to one with `?sample=<id>`.
 
 ## Bashar sounds
 

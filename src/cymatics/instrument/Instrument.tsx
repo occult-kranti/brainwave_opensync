@@ -6,7 +6,7 @@ import { makeDemoSignal, signalReader, type Analysers, type Signal } from './sig
 import AudioAnalysis from './AudioAnalysis';
 import { useAnalysisSample } from './useAnalysisSample';
 import { createRenderer } from './render';
-import { useInstrumentInput, type PublishedSample } from './useInstrumentInput';
+import { useInstrumentInput, type CatalogSample } from './useInstrumentInput';
 import { downloadBlob, startCapture } from './Capture';
 import './instrument.css';
 
@@ -19,7 +19,7 @@ interface Props {
   sessionPaused: boolean;
   panicked: boolean;
   advanced: ReactNode;
-  sample?: PublishedSample;
+  samples?: readonly CatalogSample[];
   fileAnalysis?: (file: File | null) => ReactNode;
 }
 
@@ -91,8 +91,12 @@ function Dial({ name, value, change, max = 100 }: { name: string; value: number;
 
 export default function Instrument(props: Props) {
   const [look, setLook] = useState(startingLook);
-  const [input, setInput] = useState<Input>(() =>
-    props.sample && typeof location !== 'undefined' && new URLSearchParams(location.search).get('sample') === 'nino-2024-a1' ? 'file' : 'tone');
+  const samples = props.samples ?? [];
+  const linkedSample = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('sample') : null;
+  const [sampleId, setSampleId] = useState(() => samples.find((item) => item.id === linkedSample)?.id ?? samples[0]?.id ?? '');
+  const sample = samples.find((item) => item.id === sampleId);
+  const sampleGroups = [...new Set(samples.map((item) => item.group ?? 'Recordings'))];
+  const [input, setInput] = useState<Input>(() => samples.some((item) => item.id === linkedSample) ? 'file' : 'tone');
   const [usingSample, setUsingSample] = useState(false);
   const [frozen, setFrozen] = useState(() => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
   const [settings, setSettings] = useState(false);
@@ -260,7 +264,7 @@ export default function Instrument(props: Props) {
   };
   const share = async () => {
     const url = new URL(location.href);
-    if (usingSample) url.searchParams.set('sample', 'nino-2024-a1');
+    if (usingSample && sample) url.searchParams.set('sample', sample.id);
     url.searchParams.delete('scene');
     url.searchParams.set('look', JSON.stringify(look));
     try {
@@ -311,21 +315,32 @@ export default function Instrument(props: Props) {
           <div className="ci-view-picker" aria-label="Visualization">
             {VIEW_CHOICES.map(({ id, label, icon: Icon }) => <button type="button" key={id} aria-pressed={look.view === id} onClick={() => set('view', id)}><Icon size={16} />{label}</button>)}
           </div>
-          {props.sample && <div className="ci-exhibit">
-            <div><strong>{props.sample.name}</strong><p className="ci-source-note">53-second supplied WAV · simulated patterns, no automatic sound</p></div>
+          {sample && <div className="ci-exhibit">
+            {samples.length > 1 && <label className="ci-sample-pick">
+              <span>Recording ({samples.length})</span>
+              <select value={sampleId} onChange={(event) => {
+                if (usingSample && (active || waiting)) stop();
+                setSampleId(event.target.value);
+              }}>
+                {sampleGroups.map((group) => <optgroup key={group} label={group}>
+                  {samples.filter((item) => (item.group ?? 'Recordings') === group).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                </optgroup>)}
+              </select>
+            </label>}
+            <div><strong>{sample.name}</strong><p className="ci-source-note">{sample.note}</p></div>
             <div className="ci-exhibit-actions">
               <button className="ci-source-action ci-play" type="button" disabled={props.panicked} onClick={() => {
                 if (usingSample && (active || waiting)) { stop(); return; }
-                if (!props.sample) return;
+                if (!sample) return;
                 if (props.tonePlaying) props.stopTone();
                 setSelectedFile(null);
                 setUsingSample(true);
                 setInput('file');
-                void start('file', props.sample);
+                void start('file', sample);
               }}>
-                {usingSample && (active || waiting) ? <><Square size={15} /> {waiting ? 'Cancel loading' : 'Stop visualization'}</> : <><Play size={15} /> Visualize the WAV</>}
+                {usingSample && (active || waiting) ? <><Square size={15} /> {waiting ? 'Cancel loading' : 'Stop visualization'}</> : <><Play size={15} /> Visualize this recording</>}
               </button>
-              <a className="ci-source-action" href={props.sample.url} download="nino2024_a1_sonified.wav"><ArrowDownToLine size={15} /> Download WAV</a>
+              <a className="ci-source-action" href={sample.url} download={sample.download}><ArrowDownToLine size={15} /> Download {sample.download.endsWith('.mp3') ? 'MP3' : 'WAV'}</a>
             </div>
             {usingSample && status && <p className="ci-source-note" role="status">{status}</p>}
           </div>}

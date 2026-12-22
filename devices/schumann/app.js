@@ -650,6 +650,8 @@
       });
       this.nodes = { g: g, oscs: oscs };
       this.on = true;
+      const v0 = this.vals();
+      oscs.forEach((o, i) => o.frequency.setValueAtTime(toneHz(MODES[i], v0[i]), ctx.currentTime));  // start on pitch, no glide from 440 Hz
       this.update();
       g.gain.setTargetAtTime(0.7, ctx.currentTime, 0.05);
       syncToneUI();
@@ -658,6 +660,7 @@
       if (!this.nodes || !AE.ctx) return;
       const t = AE.ctx.currentTime, v = this.vals();
       MODES.forEach((k, i) => this.nodes.oscs[i].frequency.setTargetAtTime(toneHz(k, v[i]), t, 0.03));
+      AE.out.gain.cancelScheduledValues(t);  // drop a volume restore still queued by an earlier stop
       AE.out.gain.setTargetAtTime(+$('tone-vol').value * 0.9, t, 0.05);
     },
     off() {
@@ -695,22 +698,47 @@
       const db = 20 * Math.log10(Math.sqrt(ss / AE.time.length) + 1e-9);
       const L = clamp((db + 52) / 40, 0, 1);
       this.loud = L > this.loud ? this.loud * 0.4 + L * 0.6 : this.loud * 0.85 + L * 0.15;
+      const src = Sources.active();
+      // The test tone and the builder know exactly what they play: use their values, not a guess from the spectrum.
+      const known = src === 'tone' && Tone.nodes ? { f: Tone.vals(), a: MODES.map((k) => S.mapping.gain[k] || 0.3) }
+        : src === 'builder' && Builder.nodes ? Builder.current() : null;
+      if (known) {
+        for (let k = 0; k < 3; k++) { this.f[k] = known.f[k]; this.amp[k] = known.a[k]; }
+        return;
+      }
       AE.analyser.getFloatFrequencyData(AE.freq);
       const binHz = AE.ctx.sampleRate / AE.analyser.fftSize;
       const c = MODES.map((k) => S.mapping.scale * S.mapping.ref[k]);
-      const bounds = [c[0] / 2, Math.sqrt(c[0] * c[1]), Math.sqrt(c[1] * c[2]), c[2] * 2];
       const F = AE.freq;
+      // Each mode's tone can move 12 semitones either way, so the ranges overlap (f2 and f3 even cross now and
+      // then). Fixed bands handed tones to the wrong mode. Instead: take the strongest separate peaks over the
+      // whole range, then give each mode the peak that keeps the total distance from the modes' centres smallest.
+      const lo = Math.max(2, Math.ceil(c[0] / 2 / binHz)), hi = Math.min(F.length - 2, Math.floor(c[2] * 2 / binHz));
+      const peaks = [];
+      for (let i = lo; i <= hi; i++) if (F[i] > -95 && F[i] >= F[i - 1] && F[i] > F[i + 1]) peaks.push(i);
+      peaks.sort((x, y) => F[y] - F[x]);
+      const top = [];
+      for (const i of peaks) { if (top.every((j) => Math.abs(j - i) > 3)) top.push(i); if (top.length === 3) break; }
+      const hz = top.map((bi) => {
+        const a = F[bi - 1], b = F[bi], g = F[bi + 1], den = a - 2 * b + g;
+        return (bi + (den !== 0 ? clamp(0.5 * (a - g) / den, -0.5, 0.5) : 0)) * binHz;
+      });
+      const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+      let best = null, bestCost = Infinity;
+      perms.forEach((pm) => {  // pm[k] = which peak mode k gets; a missing or out-of-range peak leaves the mode silent
+        let cost = 0;
+        for (let k = 0; k < 3; k++) {
+          const j = pm[k];
+          cost += j < hz.length && Math.abs(12 * Math.log2(hz[j] / c[k])) <= 12.5 ? Math.abs(12 * Math.log2(hz[j] / c[k])) : 13;
+        }
+        if (cost < bestCost) { bestCost = cost; best = pm; }
+      });
       for (let k = 0; k < 3; k++) {
-        const lo = Math.max(2, Math.ceil(bounds[k] / binHz)), hi = Math.min(F.length - 2, Math.floor(bounds[k + 1] / binHz));
-        let bi = -1, bv = -Infinity;
-        for (let i = lo; i <= hi; i++) if (F[i] > bv) { bv = F[i]; bi = i; }
-        if (bi > 0 && bv > -95) {
-          const a = F[bi - 1], b = F[bi], g = F[bi + 1];
-          const den = a - 2 * b + g;
-          const d = den !== 0 ? clamp(0.5 * (a - g) / den, -0.5, 0.5) : 0;
-          const f = schumannFromTone(MODES[k], (bi + d) * binHz);
+        const j = best[k];
+        if (j < hz.length && Math.abs(12 * Math.log2(hz[j] / c[k])) <= 12.5) {
+          const f = schumannFromTone(MODES[k], hz[j]);
           this.f[k] = this.f[k] == null ? f : this.f[k] * 0.5 + f * 0.5;
-          this.amp[k] = Math.pow(10, bv / 20);
+          this.amp[k] = Math.pow(10, F[top[j]] / 20);
         } else this.amp[k] = 0;
       }
     }
@@ -1018,7 +1046,11 @@
       const src = Sources.active();
       let L = Ana.loud;
       let drivers;
-      if (src === 'binaural') drivers = Binaural.drivers();
+      if (src === 'binaural') {
+        drivers = Binaural.drivers();
+        // the mono analyser hears the two ears beat against each other; drive the sand from the volume instead
+        L = Binaural.test ? 0 : 0.8 * clamp(+$('bin-vol').value / 0.5, 0, 1);
+      } else if (src === 'clip' && Player.item && Player.item.kind === 'ancient') drivers = idleDrivers();  // not Schumann tones
       else if (src) drivers = PlateDrive.drivers(Ana.f, Ana.amp);
       if (this.formT > 0) {
         this.formT -= dt;
@@ -1300,7 +1332,8 @@
     for (let i = 0; i < 3; i++) {
       const fEl = $('ro-f' + (i + 1)), mEl = $('ro-m' + (i + 1));
       const bin = src === 'binaural' && drv && drv[i] && drv[i].amp > 0;
-      const on = bin || (src && src !== 'binaural' && Ana.amp[i] > 0 && drv);
+      const ancient = src === 'clip' && Player.item && Player.item.kind === 'ancient';
+      const on = bin || (src && src !== 'binaural' && !ancient && Ana.amp[i] > 0 && drv);
       fEl.textContent = bin ? drv[i].f.toFixed(2) + ' Hz beat' : on && isNum(Ana.f[i]) ? Ana.f[i].toFixed(3) + ' Hz' : '–';
       if (on && drv[i] && drv[i].chosen) {
         const b = drv[i].blend || [drv[i].chosen];
@@ -1828,6 +1861,12 @@
   const Builder = {
     p: Object.assign({}, PRESETS.quiet), playing: false, nodes: null, t0: 0, timer: 0, lastHour: -1,
     hourNow() { return this.playing && AE.ctx ? (((AE.ctx.currentTime - this.t0) % 24) + 24) % 24 : null; },
+    current() {  // what the builder is playing now, for the readout and the sand
+      const hh = this.hourNow();
+      if (hh == null) return null;
+      const v = this.at(hh), gap = this.inGap(hh), mode = gap ? this.p.gap : 'none', mul = mode === 'silence' ? 0 : mode === 'fill' ? 0.5 : 1;
+      return { f: v.f.slice(0, 3), a: MODES.map((k, i) => (S.mapping.gain[k] || 0.3) * v.a[i] * mul) };
+    },
     inGap(hh) {
       if (this.p.gap === 'none') return false;
       const d = (((hh - this.p.gapStart) % 24) + 24) % 24;
@@ -1880,15 +1919,25 @@
     tick() {
       if (!this.nodes || !AE.ctx) return;
       const t = AE.ctx.currentTime, hh = this.hourNow(), v = this.at(hh), n = this.nodes, g = S.mapping.gain;
+      const sr = AE.ctx.sampleRate, q = Math.max(0.5, this.p.q);
+      let sinePeak = 0, noiseVar = (this.p.noise * 0.025) ** 2 * (1 / 3) * (1800 * Math.PI / 2) / (sr / 2);
       MODES.forEach((k, i) => {
         const fr = toneHz(k, v.f[i]), vc = n.voices[i];
+        if (!n.primed) { vc.o.frequency.setValueAtTime(fr, t); vc.bp.frequency.setValueAtTime(fr, t); }  // start on pitch
         vc.o.frequency.setTargetAtTime(fr, t, 0.05);
         vc.bp.frequency.setTargetAtTime(fr, t, 0.05);
+        sinePeak += (g[k] || 0.3) * v.a[i] * 0.9;
+        // white noise (variance 1/3) through a band-pass of bandwidth f/Q keeps about (pi/2 * f/Q) / (sr/2) of its power
+        noiseVar += ((g[k] || 0.3) * v.a[i] * this.p.noise * 7) ** 2 * (1 / 3) * (Math.PI / 2 * fr / q) / (sr / 2);
         vc.bp.Q.setTargetAtTime(Math.max(0.5, this.p.q), t, 0.05);
         vc.og.gain.setTargetAtTime((g[k] || 0.3) * v.a[i] * 0.9, t, 0.08);
         vc.ng.gain.setTargetAtTime((g[k] || 0.3) * v.a[i] * this.p.noise * 7, t, 0.08);
       });
       n.floorG.gain.setTargetAtTime(this.p.noise * 0.025, t, 0.08);
+      n.primed = true;
+      // keep the loudest moment below full scale: sines can add in phase, noise peaks reach about 3 x its RMS
+      const peak = sinePeak + 3 * Math.sqrt(noiseVar);
+      n.out.gain.setTargetAtTime(0.85 / Math.max(1, peak / 0.95), t, 0.1);
       const gap = this.inGap(hh);
       const mode = gap ? this.p.gap : 'none';
       n.gapG.gain.setTargetAtTime(mode === 'silence' ? 0 : mode === 'fill' ? 0.5 : 1, t, 0.03);
@@ -2888,13 +2937,15 @@
       $('bin-carrier-out').textContent = c.toFixed(1) + ' Hz';
       [1, 2, 3].forEach((i) => { $('bin-b' + i + '-out').textContent = (+$('bin-f' + i).value).toFixed(2) + ' Hz'; });
       $('bin-vol-out').textContent = Math.round(+$('bin-vol').value * 200) + '%';
-      const b = this.beats().find((x) => x.on);
-      $('bin-left-cap').textContent = 'Left ear: ' + c.toFixed(1) + ' Hz';
-      $('bin-right-cap').textContent = 'Right ear: ' + (c + (b ? b.f : 0)).toFixed(1) + ' Hz';
+      const { fc, b } = this.firstOn();
+      $('bin-left-cap').textContent = 'Left ear: ' + fc.toFixed(1) + ' Hz';
+      $('bin-right-cap').textContent = 'Right ear: ' + (fc + (b ? b.f : 0)).toFixed(1) + ' Hz';
     },
-    start(test) {
+    start(test, restart) {
       const ctx = audioCtx();
       if (!ctx) { $('bin-status').textContent = 'This browser cannot play sound here.'; return; }
+      if (!test && !this.beats().some((b) => b.on)) { $('bin-status').textContent = 'Tick at least one beat to play.'; return; }
+      const keepEnd = restart && this.endAt ? this.endAt : 0;
       this.stop(true);
       Sources.stopAllExcept('binaural');
       const merger = ctx.createChannelMerger(2);
@@ -2923,7 +2974,10 @@
       g.gain.setTargetAtTime(+$('bin-vol').value, ctx.currentTime, test ? 0.05 : 0.8);  // slow fade in
       AE.out.gain.setTargetAtTime(0.9, ctx.currentTime, 0.05);
       clearTimeout(this.timer);
-      this.timer = setTimeout(() => this.stop(), test ? 2500 : 20 * 60 * 1000);
+      this.want = this.beats().map((b) => b.on).join();
+      const ms = test ? 2500 : keepEnd ? Math.max(1000, keepEnd - Date.now()) : 20 * 60 * 1000;  // ticking a beat does not reset the 20 minutes
+      this.endAt = test ? 0 : Date.now() + ms;
+      this.timer = setTimeout(() => this.stop(), ms);
       $('bin-play').textContent = test ? 'Play binaural' : 'Stop';
       $('bin-status').textContent = test ? 'Playing only in the ' + test + ' ear for two seconds.' : 'Playing. It stops by itself after 20 minutes.';
       if (Ticker && Ticker.start) Ticker.start();
@@ -2935,7 +2989,7 @@
       if (!this.nodes || !AE.ctx || this.test) return;
       const t = AE.ctx.currentTime, bs = this.beats();
       const want = bs.map((b) => b.on).join();
-      if (want !== this.want) { this.want = want; if (this.on) { this.start(null); return; } }
+      if (want !== this.want) { this.want = want; if (this.on) { if (bs.some((b) => b.on)) this.start(null, true); else this.stop(); return; } }
       this.nodes.oscs.forEach((x) => { const fc = this.layerCarrier(x.i); x.o.frequency.setTargetAtTime(x.ch === 0 ? fc : fc + bs[x.i].f, t, 0.05); });
       this.nodes.g.gain.setTargetAtTime(+$('bin-vol').value, t, 0.1);
     },
@@ -2970,10 +3024,14 @@
       }
       return modes;
     },
+    firstOn() {  // the first ticked beat and the base tone it plays on (beat 2 and 3 sit a third and a fifth up)
+      const bs = this.beats(), i = bs.findIndex((x) => x.on);
+      return { fc: i >= 0 ? this.layerCarrier(i) : this.carrier(), b: i >= 0 ? bs[i] : null };
+    },
     drawEars() {
-      const b = this.beats().find((x) => x.on), c = this.carrier();
-      this.drawPlate($('bin-left-plate'), c, '#DBBC7C');
-      this.drawPlate($('bin-right-plate'), c + (b ? b.f : 0), '#C3BDCE');
+      const { fc, b } = this.firstOn();
+      this.drawPlate($('bin-left-plate'), fc, '#DBBC7C');
+      this.drawPlate($('bin-right-plate'), fc + (b ? b.f : 0), '#C3BDCE');
     },
     drawPlate(cv, f, col) {
       if (!cv || !cv.getContext) return;

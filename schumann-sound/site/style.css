@@ -450,3 +450,5 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .sp-cand canvas { width: 72px; height: 72px; border-radius: 6px; border: 1px solid var(--line); }
 .sp-cand b { color: var(--text); }
 @media (max-width: 560px) { .sp-rev { grid-template-columns: 1fr; } .sp-rev figure { max-width: 200px; } }
+
+.sp-optional{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;opacity:.8;margin-top:6px;cursor:pointer}

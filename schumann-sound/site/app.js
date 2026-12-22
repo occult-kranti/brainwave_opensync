@@ -3784,8 +3784,22 @@
   /* Routing, footer, wiring                                              */
   /* ------------------------------------------------------------------ */
   const VIEWS = ['sand', 'listen', 'years', 'build', 'gaps', 'compare', 'whatif', 'ancient', 'binaural', 'spiral'];
+  // Spiral is optional: unticked, its menu link hides (this browser only); #spiral still opens it.
+  const SPIRAL_KEY = 'schumann.spiral.shown';
+  function spiralShown() { try { return localStorage.getItem(SPIRAL_KEY) !== '0'; } catch (e) { return true; } }
+  function applySpiralShown() {
+    const shown = spiralShown(), link = document.querySelector('[data-nav="spiral"]'), box = $('sp-show');
+    if (link) link.hidden = !shown && (location.hash || '') !== '#spiral';
+    if (box) box.checked = shown;
+  }
+  (function () {
+    const box = $('sp-show');
+    if (box) box.addEventListener('change', () => { try { localStorage.setItem(SPIRAL_KEY, box.checked ? '1' : '0'); } catch (e) { /* private mode */ } applySpiralShown(); });
+    applySpiralShown();
+  })();
   function route() {
     let v = (location.hash || '').replace('#', '');
+    applySpiralShown();
     if (VIEWS.indexOf(v) < 0 || !$('view-' + v)) v = 'sand';
     VIEWS.forEach((name) => { const sec = $('view-' + name); if (sec) sec.hidden = name !== v; });
     document.querySelectorAll('[data-nav]').forEach((a) => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

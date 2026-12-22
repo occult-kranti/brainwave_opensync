@@ -39,6 +39,12 @@ Open [Niño 2024 A1 in Cymatic Studio](https://occult-kranti.github.io/brainwave
 and select **Visualize this recording**. The view reacts to the supplied recording and runs silently; the exact
 WAV can be downloaded separately. These are simulations, not filmed plate patterns.
 
+## Schumann pages
+
+- [Schumann sound table](https://occult-kranti.github.io/brainwave_opensync/devices/schumann/): a live 3D sand plate (Chladni patterns) driven by the sounds, with pages to listen, compare years, build your own Schumann sound, see the data gaps, map ancient sites to sound and play binaural beats with a sand plate for each ear.
+- [Cymatic Studio](https://occult-kranti.github.io/brainwave_opensync/cymatics/): the 73 Schumann recordings in the **Recording** picker, a **Real sand** look, and a **Binaural beat** control (0 to 40 Hz, Schumann quick picks) that shows each ear's pattern and plays the two tones to the two ears.
+- [Schumann & ancient sites presets](https://occult-kranti.github.io/brainwave_opensync/presets?collection=schumann): 27 experimental tone recipes (the resonance modes as binaural beats, two years of data as pitch, and 23 ancient buildings' tones), each with its sources.
+
 ## Schumann recordings in Cymatic Studio
 
 The **Recording** picker in [Cymatic Studio](https://occult-kranti.github.io/brainwave_opensync/cymatics/) also offers 73 MP3s from the [Schumann sound table](https://occult-kranti.github.io/brainwave_opensync/devices/schumann/): measured Schumann frequencies as pitch (Nagycenk 1994–2014, Zenodo 13220677), measured intensity as loudness (Williams, Bozoki et al., Zenodo 4276361), both CC BY 4.0, and 23 ancient-site pieces that are creative sound mappings with their sources listed on that page. Link to one with `?sample=<id>`.

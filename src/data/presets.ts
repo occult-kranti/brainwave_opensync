@@ -7,6 +7,7 @@
 
 import { LEVITATION_PRESETS } from './levitationPresets';
 import { FRONTIER_PRESETS } from './frontierPresets';
+import { SCHUMANN_PRESETS } from './schumannPresets';
 import { NEWTON_TESLA_PRESETS } from './newtonTeslaPresets';
 import { SOUND_RESEARCH_PRESETS } from './soundResearchPresets';
 import { HYPNOSIS_PRESETS } from './hypnosisPractice';
@@ -846,6 +847,7 @@ const RAW_PRESETS: readonly PresetSpec[] = [
   ...HEALING_PRESETS,
   ...HEALING_PRESETS_R4,
   ...BASHAR_PRESETS,
+  ...SCHUMANN_PRESETS,
 ];
 
 /** Full preset catalog with H.870 dose metadata computed for every entry. */

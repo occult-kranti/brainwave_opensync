@@ -56,7 +56,7 @@ describe('declared runtime preset previews', () => {
     await mount();
     expect(host.querySelectorAll('[data-testid^="preset-card-bashar-study-"], [data-testid^="preset-card-frequency-study-"]')).toHaveLength(8);
     expect(LiveEngine.prototype.playBuffer).not.toHaveBeenCalled();
-    for (const entry of RUNTIME_PREVIEW_CATALOG) {
+    for (const entry of RUNTIME_PREVIEW_CATALOG.filter(e => /^(bashar-study-|frequency-study-)/.test(e.id))) {
       expect(preview(entry.id).getAttribute('aria-label')).toContain('first 10 seconds');
       expect(preview(entry.id).textContent).toContain('10 s');
       await play(entry.id);

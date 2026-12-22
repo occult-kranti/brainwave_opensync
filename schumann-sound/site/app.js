@@ -725,11 +725,15 @@
       });
       const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
       let best = null, bestCost = Infinity;
+      // Cost: semitones from each mode's centre, plus 2 per dB that a peak's level differs from that mode's usual
+      // level (f1, f2 and f3 play at gains 0.5, 0.3 and 0.2, i.e. 0, -4.4 and -8 dB). Loudness tells crossed tones apart.
+      const gmax = Math.max(...MODES.map((k) => S.mapping.gain[k] || 0.3));
+      const rel = MODES.map((k) => 20 * Math.log10((S.mapping.gain[k] || 0.3) / gmax)), top0 = top.length ? F[top[0]] : 0;
       perms.forEach((pm) => {  // pm[k] = which peak mode k gets; a missing or out-of-range peak leaves the mode silent
         let cost = 0;
         for (let k = 0; k < 3; k++) {
-          const j = pm[k];
-          cost += j < hz.length && Math.abs(12 * Math.log2(hz[j] / c[k])) <= 12.5 ? Math.abs(12 * Math.log2(hz[j] / c[k])) : 13;
+          const j = pm[k], st = j < hz.length ? Math.abs(12 * Math.log2(hz[j] / c[k])) : 99;
+          cost += st <= 12.5 ? st + 2 * Math.abs((F[top[j]] - top0) - rel[k]) : 19;
         }
         if (cost < bestCost) { bestCost = cost; best = pm; }
       });
@@ -883,10 +887,13 @@
       return any;
     }
     // Sand grains: kicked where the plate moves, sliding down the energy gradient to the nodal lines.
-    const MAXP = 40000;
+    // Up to 90,000 grains. Small or low-power screens start with fewer; PlateView.adapt trims more if frames run slow.
+    const MAXP = 90000;
+    const lowPower = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
     const px = new Float32Array(MAXP), py = new Float32Array(MAXP), vx = new Float32Array(MAXP), vy = new Float32Array(MAXP);
     const hz = new Float32Array(MAXP), vz = new Float32Array(MAXP);
-    const sim = { count: MAXP };
+    const sim = { count: lowPower ? 42000 : MAXP };
     const THRESH = { v: 0.06 };
     function scatter() {
       for (let i = 0; i < MAXP; i++) { px[i] = Math.random(); py[i] = Math.random(); vx[i] = vy[i] = 0; hz[i] = 0; vz[i] = 0; }
@@ -926,7 +933,7 @@
           if (over > 0 && Math.random() < over * 0.45) { w = over * 0.0065 * (0.4 + Math.random()); z = 1e-5; } else { z = 0; w = 0; }
         } else {
           z += w; w -= grav;
-          if (z <= 0) { z = 0; w = 0; }
+          if (z <= 0) { z = 0; w = w < -0.0009 ? -w * 0.32 : 0; if (w) z = 1e-5; }  // small bounce on landing
         }
         if (x < 0 || x > 1 || y < 0 || y > 1) {
           x = Math.random(); y = Math.random(); ux = uy = 0; z = 0.05 + Math.random() * 0.06; w = 0;
@@ -941,7 +948,7 @@
       if (!airborne) return;
       let air = 0;
       for (let i = 0; i < sim.count; i++) {
-        if (hz[i] > 0) { hz[i] += vz[i]; vz[i] -= 0.0011; if (hz[i] <= 0) { hz[i] = 0; vz[i] = 0; } else air++; }
+        if (hz[i] > 0) { hz[i] += vz[i]; vz[i] -= 0.0011; if (hz[i] <= 0) { hz[i] = 0; vz[i] = vz[i] < -0.0009 ? -vz[i] * 0.32 : 0; if (vz[i]) { hz[i] = 1e-5; air++; } } else air++; }
         vx[i] = 0; vy[i] = 0;
       }
       airborne = air;
@@ -1013,6 +1020,18 @@
     resumeLater(why) { clearTimeout(this.timer); this.timer = setTimeout(() => this.resume(why), 4000); }
   };
 
+  // Sand colours for the flat views: mostly quartz tans and creams, some feldspar, a few dark lithic grains.
+  const SAND_RGB = (function () {
+    const out = [];
+    for (let i = 0; i < 97; i++) {
+      const k = (i * 37 % 97) / 97, t = (i * 61 % 89) / 89;
+      if (k < 0.06) out.push([66 + 30 * t, 60 + 24 * t, 54 + 20 * t]);
+      else if (k < 0.17) out.push([184 + 33 * t, 120 + 33 * t, 82 + 28 * t]);
+      else if (k < 0.24) out.push([236, 233, 222]);
+      else out.push([178 + 59 * t, 148 + 63 * t, 97 + 61 * t]);
+    }
+    return out;
+  })();
   const PlateView = {
     visible: true, raf: 0, last: 0, formT: 0, renderer: null, mode: null, fieldOn: false,
     frameTimes: [], roLast: 0,
@@ -1075,7 +1094,7 @@
       ft.length = 0;
       const sim = PlatePhysics.sim;
       if (avg > 14 && sim.count > 16000) {
-        sim.count = Math.round(sim.count * 0.8);
+        sim.count = Math.max(16000, Math.round(sim.count * 0.8));
         if (this.geo) this.geo.setDrawRange(0, sim.count);
       }
     },
@@ -1136,26 +1155,38 @@
       // Sand grains
       const P = PlatePhysics.MAXP;
       const pos = new Float32Array(P * 3), seed = new Float32Array(P);
-      for (let i = 0; i < P; i++) seed[i] = Math.random();
+      const layer = new Float32Array(P);
+      for (let i = 0; i < P; i++) { seed[i] = Math.random(); layer[i] = Math.random(); }
       const geo = new T.BufferGeometry();
       geo.setAttribute('position', new T.BufferAttribute(pos, 3));
       geo.setAttribute('seed', new T.BufferAttribute(seed, 1));
+      geo.setAttribute('layer', new T.BufferAttribute(layer, 1));
       geo.setDrawRange(0, PlatePhysics.sim.count);
       geo.boundingSphere = new T.Sphere(new T.Vector3(0, 0, 0), 2);
-      const uni = { uSize: { value: 0.0118 }, uScale: { value: 400 }, uLight: { value: new T.Vector3(-0.55, 0.55, 0.65) } };
+      const uni = { uSize: { value: 0.0094 }, uScale: { value: 400 }, uLight: { value: new T.Vector3(-0.55, 0.55, 0.65) } };
       const grainMat = new T.ShaderMaterial({
         uniforms: uni,
         vertexShader: [
-          'attribute float seed; uniform float uSize; uniform float uScale; varying float vSeed;',
+          // Grain size varies about 2.5 to 1, like sieved sand; vLayer says how deep in a pile the grain sits.
+          'attribute float seed; attribute float layer; uniform float uSize; uniform float uScale; varying float vSeed; varying float vLayer;',
           'void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;',
-          ' gl_PointSize = max(1.6, uSize * uScale / -mv.z); vSeed = seed; }'
+          ' float sz = 0.6 + 0.9 * fract(seed * 7.31); gl_PointSize = max(1.3, uSize * sz * uScale / -mv.z); vSeed = seed; vLayer = layer; }'
         ].join('\n'),
         fragmentShader: [
-          'uniform vec3 uLight; varying float vSeed;',
-          'void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0; float r = dot(c, c); if (r > 1.0) discard;',
-          ' vec3 n = vec3(c.x, -c.y, sqrt(1.0 - r)); float d = max(dot(n, normalize(uLight)), 0.0);',
-          ' vec3 base = mix(vec3(0.64, 0.52, 0.31), vec3(0.95, 0.84, 0.60), vSeed);',
-          ' vec3 col = base * (0.38 + 0.8 * d) + vec3(0.14, 0.12, 0.08) * pow(d, 10.0);',
+          'uniform vec3 uLight; varying float vSeed; varying float vLayer;',
+          'void main(){ vec2 c = gl_PointCoord * 2.0 - 1.0;',
+          // slightly irregular outline, so grains are not perfect discs
+          ' float ang = atan(c.y, c.x); float edge = 1.0 - 0.18 * fract(vSeed * 53.7) * (0.5 + 0.5 * sin(ang * 3.0 + vSeed * 40.0));',
+          ' float r = dot(c, c) / (edge * edge); if (r > 1.0) discard;',
+          ' vec3 n = vec3(c.x, -c.y, sqrt(max(0.0, 1.0 - r))); float d = max(dot(n, normalize(uLight)), 0.0);',
+          // mineral mix: mostly quartz (pale tan to cream), some feldspar (pink-orange), a few dark lithic grains
+          ' float k = fract(vSeed * 91.17); vec3 base;',
+          ' if (k < 0.06) base = mix(vec3(0.22, 0.20, 0.18), vec3(0.36, 0.32, 0.28), vSeed);',
+          ' else if (k < 0.17) base = mix(vec3(0.72, 0.47, 0.32), vec3(0.85, 0.60, 0.43), vSeed);',
+          ' else if (k < 0.24) base = vec3(0.93, 0.92, 0.88);',
+          ' else base = mix(vec3(0.70, 0.58, 0.38), vec3(0.93, 0.83, 0.62), vSeed);',
+          ' float ao = 0.62 + 0.38 * vLayer;',  // grains low in a pile get less light
+          ' vec3 col = base * (0.30 + 0.85 * d) * ao + vec3(0.16, 0.14, 0.10) * pow(d, 14.0) * (k >= 0.17 && k < 0.24 ? 2.2 : 1.0);',
           ' gl_FragColor = vec4(col, 1.0); }'
         ].join('\n')
       });
@@ -1223,7 +1254,7 @@
 
       this.mode = '3d';
       if (!controls) { const sb = $('spin-toggle'); if (sb) sb.hidden = true; }
-      Object.assign(this, { T: T, renderer: renderer, scene: scene, camera: camera, geo: geo, pos: pos, uni: uni, controls: controls, dtex: dtex, ftex: ftex, fieldMesh: fieldMesh });
+      Object.assign(this, { T: T, renderer: renderer, scene: scene, camera: camera, geo: geo, pos: pos, uni: uni, layer: layer, dens: new Uint16Array(96 * 96), controls: controls, dtex: dtex, ftex: ftex, fieldMesh: fieldMesh });
       const resize = () => {
         const w = box.clientWidth || 600, hgt = box.clientHeight || 400;
         renderer.setSize(w, hgt, false);
@@ -1278,11 +1309,17 @@
     draw() {
       const PP = PlatePhysics, n = PP.sim.count;
       if (this.mode === '3d') {
-        const pos = this.pos;
+        const pos = this.pos, D = this.dens, G = 96, lay = this.layer;
+        // Count resting grains per cell; where many gather they stack into ridges, each grain at its own depth in the pile.
+        D.fill(0);
+        for (let i = 0; i < n; i++) if (PP.hz[i] <= 0) D[((PP.py[i] * G) | 0) * G + ((PP.px[i] * G) | 0)]++;
+        const avg = n / (G * G);
         for (let i = 0; i < n; i++) {
           const j = i * 3;
           pos[j] = (PP.px[i] - 0.5) * 2;
-          pos[j + 1] = 0.006 + PP.hz[i] * 2;
+          const c = D[((PP.py[i] * G) | 0) * G + ((PP.px[i] * G) | 0)];
+          const pile = c > avg ? Math.min(0.03, 0.0021 * Math.sqrt(c - avg)) : 0;  // ridge height grows with the square root of the heap
+          pos[j + 1] = 0.006 + pile * lay[i] + PP.hz[i] * 2;
           pos[j + 2] = (PP.py[i] - 0.5) * 2;
         }
         this.geo.attributes.position.needsUpdate = true;
@@ -1313,9 +1350,9 @@
         for (let i = 0; i < n; i++) {
           const x = (PP.px[i] * (W - 2)) | 0, y = (PP.py[i] * (Hh - 2) - PP.hz[i] * Hh) | 0;
           if (y < 0) continue;
-          const o = (y * W + x) * 4;
-          d[o] = 228; d[o + 1] = 200; d[o + 2] = 140;
-          d[o + 4] = 176; d[o + 5] = 146; d[o + 6] = 90;
+          const o = (y * W + x) * 4, c = SAND_RGB[i % SAND_RGB.length];
+          d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2];
+          d[o + 4] = c[0] * 0.72; d[o + 5] = c[1] * 0.72; d[o + 6] = c[2] * 0.72;
         }
         this.cx.putImageData(this.img, 0, 0);
       }
@@ -2980,6 +3017,7 @@
       this.timer = setTimeout(() => this.stop(), ms);
       $('bin-play').textContent = test ? 'Play binaural' : 'Stop';
       $('bin-status').textContent = test ? 'Playing only in the ' + test + ' ear for two seconds.' : 'Playing. It stops by itself after 20 minutes.';
+      if (!reducedMotion) this.earLoop();
       if (Ticker && Ticker.start) Ticker.start();
       PlateView.setVisible(PlateView.visible);
     },
@@ -3033,30 +3071,122 @@
       this.drawPlate($('bin-left-plate'), fc, '#DBBC7C');
       this.drawPlate($('bin-right-plate'), fc + (b ? b.f : 0), '#C3BDCE');
     },
-    drawPlate(cv, f, col) {
-      if (!cv || !cv.getContext) return;
-      const cx = cv.getContext('2d');
-      if (!cx || !cx.createImageData) return;
-      const W = cv.width, H = cv.height, img = cx.createImageData(W, H), d = img.data;
-      const ms = this.field(f), N = 120;
-      const cs = new Float32Array(10 * N);
-      for (let n = 0; n < 10; n++) for (let i = 0; i < N; i++) cs[n * N + i] = Math.cos(n * Math.PI * i / (N - 1));
-      const vals = new Float32Array(N * N);
+    /* Each ear's plate is a small sand simulation: grains are shaken where the plate moves and drift down the
+       slope of the motion towards the still (nodal) lines, where they pile up. */
+    earSetup() {
+      if (this.ears) return this.ears;
+      const low = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+      const mk = (id, rim) => {
+        const cv = $(id);
+        if (!cv || !cv.getContext) return null;
+        const cx = cv.getContext('2d');
+        if (!cx || !cx.createImageData) return null;
+        const n = low ? 7000 : 12000, G = 96;
+        const e = { cv: cv, cx: cx, rim: rim, n: n, G: G, f: null, form: 0,
+          px: new Float32Array(n), py: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n), tone: new Uint8Array(n),
+          A: new Float32Array(G * G), GX: new Float32Array(G * G), GY: new Float32Array(G * G), heap: new Uint16Array(G * G) };
+        for (let i = 0; i < n; i++) { e.px[i] = Math.random(); e.py[i] = Math.random(); e.tone[i] = (Math.random() * SAND_RGB.length) | 0; }
+        e.img = cx.createImageData(cv.width, cv.height);
+        e.bg = this.earBackground(cv.width, cv.height, rim);
+        return e;
+      };
+      this.ears = [mk('bin-left-plate', [219, 188, 124]), mk('bin-right-plate', [195, 189, 206])];
+      return this.ears;
+    },
+    earBackground(W, H, rim) {  // dark brushed steel with a thin coloured rim telling the ears apart
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#3a4243'); gr.addColorStop(1, '#252c2d');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (Math.random() < 0.5 ? '255,255,255' : '0,0,0') + ',0.03)'; g.fillRect(Math.random() * W, Math.random() * H, 20 + Math.random() * 70, 1); }
+      g.strokeStyle = 'rgb(' + rim.join(',') + ')'; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
+      return g.getImageData(0, 0, W, H).data;
+    },
+    earField(e, f) {
+      const ms = this.field(f), G = e.G;
+      const cs = new Float32Array(10 * G);
+      for (let n = 0; n < 10; n++) for (let i = 0; i < G; i++) cs[n * G + i] = Math.cos(n * Math.PI * (i + 0.5) / G);
       let mx = 1e-9;
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
         let v = 0;
-        for (const md of ms) v += md.a * (cs[md.n * N + x] * cs[md.m * N + y] - cs[md.m * N + x] * cs[md.n * N + y]);
-        vals[y * N + x] = v; mx = Math.max(mx, Math.abs(v));
+        for (const md of ms) v += md.a * (cs[md.n * G + x] * cs[md.m * G + y] - cs[md.m * G + x] * cs[md.n * G + y]);
+        e.A[y * G + x] = Math.abs(v); if (Math.abs(v) > mx) mx = Math.abs(v);
       }
-      const rgb = [parseInt(col.slice(1, 3), 16), parseInt(col.slice(3, 5), 16), parseInt(col.slice(5, 7), 16)];
-      for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
-        const v = Math.abs(vals[Math.floor(py / H * N) * N + Math.floor(px / W * N)]) / mx;
-        const sand = Math.exp(-v * 16);  // sand gathers where the plate is still
-        const k = (py * W + px) * 4;
-        d[k] = 32 + sand * (rgb[0] - 32); d[k + 1] = 40 + sand * (rgb[1] - 40); d[k + 2] = 42 + sand * (rgb[2] - 42); d[k + 3] = 255;
+      for (let k = 0; k < G * G; k++) e.A[k] /= mx;
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+        const k = y * G + x;
+        e.GX[k] = (e.A[y * G + Math.min(G - 1, x + 1)] - e.A[y * G + Math.max(0, x - 1)]) * G / 2;
+        e.GY[k] = (e.A[Math.min(G - 1, y + 1) * G + x] - e.A[Math.max(0, y - 1) * G + x]) * G / 2;
       }
-      cx.putImageData(img, 0, 0);
-    }
+      e.f = f;
+    },
+    earStep(e, shake) {
+      const G = e.G, n = e.n, A = e.A, GX = e.GX, GY = e.GY;
+      for (let i = 0; i < n; i++) {
+        let x = e.px[i], y = e.py[i];
+        const k = Math.min(G - 1, (y * G) | 0) * G + Math.min(G - 1, (x * G) | 0);
+        const a = A[k] * shake;
+        let ux = e.vx[i] * 0.55, uy = e.vy[i] * 0.55;
+        if (a > 0.035 && Math.random() < a * 1.6) {  // only a moving patch of plate can throw a grain
+          ux += (Math.random() - 0.5) * a * 0.012 - GX[k] * 0.00045 * shake;
+          uy += (Math.random() - 0.5) * a * 0.012 - GY[k] * 0.00045 * shake;
+        }
+        x += ux; y += uy;
+        if (x < 0) { x = -x; ux = -ux; } else if (x > 1) { x = 2 - x; ux = -ux; }
+        if (y < 0) { y = -y; uy = -uy; } else if (y > 1) { y = 2 - y; uy = -uy; }
+        e.px[i] = Math.min(0.9999, Math.max(0, x)); e.py[i] = Math.min(0.9999, Math.max(0, y)); e.vx[i] = ux; e.vy[i] = uy;
+      }
+    },
+    earDraw(e) {
+      const W = e.cv.width, H = e.cv.height, d = e.img.data, G = e.G, heap = e.heap;
+      d.set(e.bg);
+      heap.fill(0);
+      for (let i = 0; i < e.n; i++) heap[((e.py[i] * G) | 0) * G + ((e.px[i] * G) | 0)]++;
+      const avg = e.n / (G * G);
+      for (let i = 0; i < e.n; i++) {
+        const x = 1 + ((e.px[i] * (W - 4)) | 0), y = 1 + ((e.py[i] * (H - 4)) | 0);
+        const c = SAND_RGB[e.tone[i]], h = heap[((e.py[i] * G) | 0) * G + ((e.px[i] * G) | 0)];
+        const lit = Math.min(1.12, 0.78 + 0.05 * Math.sqrt(Math.max(0, h - avg)));  // heaped grains catch more light
+        const o = (y * W + x) * 4;
+        d[o] = Math.min(255, c[0] * lit); d[o + 1] = Math.min(255, c[1] * lit); d[o + 2] = Math.min(255, c[2] * lit);  // lit face
+        const o2 = o + W * 4 + 4;  // shadow corner, away from the light (top left)
+        d[o2] = c[0] * 0.45; d[o2 + 1] = c[1] * 0.45; d[o2 + 2] = c[2] * 0.45;
+        d[o + 4] = c[0] * 0.8 * lit; d[o + 5] = c[1] * 0.8 * lit; d[o + 6] = c[2] * 0.8 * lit;
+      }
+      e.cx.putImageData(e.img, 0, 0);
+    },
+    earTargets() {
+      const { fc, b } = this.firstOn();
+      return [fc, fc + (b ? b.f : 0)];
+    },
+    drawEars() {
+      const ears = this.earSetup(), fs = this.earTargets();
+      ears.forEach((e, i) => { if (e && e.f !== fs[i]) { this.earField(e, fs[i]); e.form = 2.6; } });
+      if (reducedMotion) {  // no animation: settle the sand at once and draw it still
+        ears.forEach((e) => { if (e && e.form > 0) { for (let s = 0; s < 220; s++) this.earStep(e, 0.9 * (1 - s / 220)); e.form = 0; } if (e) this.earDraw(e); });
+        return;
+      }
+      this.earLoop();
+    },
+    earLoop() {
+      if (this.earRaf) return;
+      const tick = () => {
+        this.earRaf = 0;
+        const sec = $('view-binaural');
+        if (!sec || sec.hidden || document.hidden) return;
+        const vol = this.on && !this.test ? clamp(+$('bin-vol').value / 0.5, 0, 1) : 0;
+        let busy = false;
+        (this.ears || []).forEach((e) => {
+          if (!e) return;
+          const shake = Math.max(vol * 0.85, e.form > 0 ? 0.9 * Math.min(1, e.form / 1.2) : 0);
+          if (e.form > 0) e.form -= 1 / 60;
+          if (shake > 0.01) { this.earStep(e, shake); busy = true; }
+          this.earDraw(e);
+        });
+        if (busy || this.on) this.earRaf = requestAnimationFrame(tick);
+      };
+      this.earRaf = requestAnimationFrame(tick);
+    },
   };
 
   /* ------------------------------------------------------------------ */
@@ -3245,7 +3375,7 @@
     VIEWS.forEach((name) => { const sec = $('view-' + name); if (sec) sec.hidden = name !== v; });
     document.querySelectorAll('[data-nav]').forEach((a) => { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const slotId = { sand: 'plate-home', ancient: 'an-plate-slot', whatif: 'wi-plate-slot', binaural: 'bin-plate-slot' }[v];
-    if (v === 'binaural') Binaural.init();
+    if (v === 'binaural') { Binaural.init(); Binaural.drawEars(); }
     const slot = slotId && $(slotId), plate = $('plate');
     if (slot && plate && plate.parentNode !== slot) slot.appendChild(plate);
     PlateView.setVisible(!!slot);

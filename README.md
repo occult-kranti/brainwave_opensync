@@ -219,3 +219,9 @@ The [Sound Methods page](https://occult-kranti.github.io/brainwave_opensync/soun
 ## Published editions
 
 The original workspace is on `master`. The Sound Observatory redesign, interactive 3D/4D visuals and two atmosphere themes are on `archive/dark-landscapes`, deployed at [the archive](https://occult-kranti.github.io/brainwave_opensync/archive/). See [release layout](docs/RELEASES.md) for source history and deployment.
+
+
+### Release policy update — 2026-12-26 (latest)
+
+- Next 90-long cycle: 30 sand cymatics, then 30 Ascend-dominant, then 30 Blue Veil-dominant. Finish the already scheduled work first; older private sand drafts remain held, not published as replacements. The new sand art is preview-first: natural granular circumference, 80% initial fill, +4 percentage points per 6-second clockwise/anticlockwise rotation, inward settling of larger grains and gentle fragmentation at reset. Apply to future solo sand shorts and long films only after preview approval. All visual motion derives from native audio features; no random substitute or newly generated vocals.
+- Long-form titles start with the actual frequency and `Binural Beats Astral Meditation`, then preset/mode and exact runtime; no title hashtags or terminal period. Use the concise, truthful creator-ad label `(No Ads Added)` when no creator ads are added, not a guarantee of platform ad absence. **No separate platform-ad monitoring**: owner will report any changes; revise labels if the creator's ad setting changes. Descriptions contain actual frequency information and relevant hashtags only (target 300 characters); #meditation, #trippy, #hypnagogia, applicable #bashar/#tesla/#schumannresonance, and #occultkranti last. No repository links in captions.

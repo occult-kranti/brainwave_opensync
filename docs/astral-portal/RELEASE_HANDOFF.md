@@ -55,3 +55,7 @@ The ten TikTok versions of current dedicated portal Shorts are requested at exac
 - TikTok blue/red/gold Ascend profile image saved and confirmed visible on refreshed profile at 23:18 ET; no further changes required.
 - YouTube Shorts wave 1 10/10 ready, wave 2 9/10 ready (#189 last pending). Advanced feature eligibility was still Pending at 23:11 ET. No new accepted uploads/schedules; no duplicate/cap bypass.
 - Spotify at 23:17 ET: 10 existing Published rows, no new notifications; prior 100Hz Lambda episode still not found by title. No resubmission/format approval inferred.
+
+### Dec25 23:25 ET queue checkpoint
+- Both 10-Short waves now fully QA-ready and archived (20 distinct original-source clips, five 1:11 and five 2:22 per wave). Final Angkor Wat candidate completed, no duplicate submission. None of the new waves has been accepted by YouTube yet; normal upload clearance and ordered scheduling remain the gate.
+- Independent readback confirms all exact encoded component files, AAC masters and archive members for both special 60m videos. Reassembly can stream-copy without re-rendering or generating any additional vocals.

@@ -1,10 +1,10 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-25 21:43 ET. Owner-approved creative direction; current counts belong in RELEASE_HANDOFF.md and must be verified before editing.
+Updated 2026-12-26 00:50 ET. Owner-approved creative direction; current counts belong in RELEASE_HANDOFF.md and must be verified before editing.
 
 ## Release plan
 - Source catalog: 206 built-in sound presets; four infant-targeted presets held, 202 adult-eligible. Each distinct source can have separately authored Cymatics, Astral Portal, and audio-synchronized visuals; do not publish duplicates.
-- English phase: currently 1,579 planned YouTube release jobs, excluding deferred 57-second crossposts and later localizations. Counts are planning targets, not posts.
-- YouTube: alternate ten dedicated Shorts with ten long-form releases. Each Short is exactly 1:11 or 2:22, balanced five/five where feasible. TikTok previews are 57 seconds. Reuse distinct eligible 57-second TikTok previews as a separate Shorts batch at the end.
+- English phase: currently 1,589 planned YouTube release jobs (includes ten new frequency-choice Shorts), excluding deferred 57-second crossposts and later localizations. Counts are planning targets, not posts.
+- YouTube: alternate ten dedicated Shorts with ten long-form releases. Ordinary dedicated Shorts are exactly 1:11 or 2:22, balanced five/five where feasible. TikTok previews are 57 seconds. Reuse distinct eligible 57-second TikTok previews as a separate Shorts batch at the end.
 - Current full-length batch: six 11:11 sand chakra editions (Sacral, Solar, Heart, Throat, Third Eye, Crown), followed by four original portal studies: Tuning Reference 11:11, Monaural Alpha 22:22, Harmonic Ladder 33:33, Isochronic Delta 44:44. These assignments and ten approved thumbnails stay frozen.
 - Later ten-full batches step upward: 55:55, 1:11:11, 2:22:22, 3:33:33, 4:44:44, 5:55:55, 6:06:06, 7:07:07, 8:08:08, 9:09:09, 10:10:10, 11:11:11; then cycle back to 11:11, 22:22, 33:33, 44:44. Keep existing frozen assignments in matching slots, never silently retime a public post. Earlier frozen 11:59:59 standalone cap-safe pilot stays distinct; do not add it to the new cycle without explicit approval.
 - Organize playlists by visual family, frequency/preset family (Bashar-inspired, Schumann-inspired, Tesla/tuning, chakra, brainwave bands), and runtime/format. Localization in Hindi and Chinese only after at least 600 verified English public posts, using meaningful metadata/content changes rather than duplicate spam.
@@ -42,3 +42,9 @@ Updated 2026-12-25 21:43 ET. Owner-approved creative direction; current counts b
 
 ### Owner correction, Dec 25 23:01 ET
 Exactly two one-off, 60:00 guided listening audio/video editions (Cedar and prior Alloy recordings), using original frequency-synced visuals and native binaural audio. After these two, no new generated guided meditation vocals. Existing owner-supplied muffled bookends at 3% linear volume remain a saved private setting; not part of ordinary YouTube/TikTok streams. On voice-generation service limit, reuse existing recorded sections without further generation. Publish these honest long listening editions on YouTube only when the normal upload gate clears; do not distribute primarily tone/music content as podcasts. Keep native masters separate for distributor. Continue the ordinary original-preset queue in batch order.
+
+## New frequency-choice series (owner direction, Dec 26 00:45 ET)
+- Ten original vertical 20-second reels, four frequencies selected from the existing seven chakra sand sources, exactly five seconds per tone. Balance appearances and order across ten unique combinations. First: 396, 528, 741, 963 Hz carriers with actual original stereo differences.
+- Use original modeled grain footage cropped inside the old fixed rim, softly feathered; no permanent plate border. Active panel gains a progressively traced five-second loading spiral and clear contrast. Four panels remain visible, minimal typography, platform-safe placement, measured carrier and beat labels, gentle motion. No added narration or misleading therapeutic claims.
+- Post the ten as both YouTube Shorts and TikTok after the existing thirty planned releases on each platform, subject to ordinary verification and content checks. This 20-second exception does not change the existing dedicated 71/142-second Shorts and 57-second TikTok schedules. Count 10 additional YouTube jobs and 10 separate TikTok candidates; do not count plans as published.
+- Three visually inspected design options delivered; final layout selection pending. No new reels publicly posted. Use native source audio with short within-slot fades and exact 480-frame 24-fps output. Preserve source and checksums.

@@ -1,5 +1,5 @@
 # Astral Portal release handoff
-Last observed: 2026-12-25 21:50 ET. This public-safe handoff contains only intentionally releasable project information and public URLs. Do not infer progress from time.
+Last observed: 2026-12-25 21:58 ET. This public-safe handoff contains only intentionally releasable project information and public URLs. Do not infer progress from time.
 
 ## Current checkpoint
 - YouTube: 15 mapped accepted jobs of 1,579 planned in the English phase; 13 verified as published/processed, 2 older uploads pending verification, 1,564 not accepted. The seven chakra starter Shorts are all public.
@@ -17,3 +17,6 @@ Last observed: 2026-12-25 21:50 ET. This public-safe handoff contains only inten
 3. Continue distinct 57s TikTok releases with standard check outcomes and staggered scheduling. Verify accepted IDs and public status; check muted notices independently.
 4. Review distributor approval/eligible music catalog and actual podcast status. Never equate draft, upload, listing or silence with policy approval.
 5. Reconcile dashboard and update this document hourly from actual observations. See ROADMAP.md for persistent owner-approved constraints. Count accepted/published/processed/scheduled separately.
+
+### 21:56–21:58 ET owner-approved portal revision
+The ten TikTok versions of current dedicated portal Shorts are requested at exact 57s. All unpublished uploads held for new centered smaller/outward label layout; approved source-frame preview shown. Revised render batch running; zero of these ten newly accepted on TikTok yet. Prior three sand schedules unchanged. Eight not-yet-accepted YouTube portal Shorts should receive the same updated typography before upload; already published posts remain untouched. Spotify distributor check at 21:55 redirected to Login; no current approval or new submission verified. Existing ten podcast episodes remain published as of last Creator Studio read.

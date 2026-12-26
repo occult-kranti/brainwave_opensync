@@ -20,3 +20,9 @@ Last observed: 2026-12-25 21:58 ET. This public-safe handoff contains only inten
 
 ### 21:56–21:58 ET owner-approved portal revision
 The ten TikTok versions of current dedicated portal Shorts are requested at exact 57s. All unpublished uploads held for new centered smaller/outward label layout; approved source-frame preview shown. Revised render batch running; zero of these ten newly accepted on TikTok yet. Prior three sand schedules unchanged. Eight not-yet-accepted YouTube portal Shorts should receive the same updated typography before upload; already published posts remain untouched. Spotify distributor check at 21:55 redirected to Login; no current approval or new submission verified. Existing ten podcast episodes remain published as of last Creator Studio read.
+
+### Dec 25, 22:15 ET checkpoint
+- Seven of ten 57-second portal previews have accepted TikTok schedules after both preflight checks cleared; the seventh is https://www.tiktok.com/@binural_astral_yt/video/7723445897291484429 (Dec 26 00:50 ET). Three remain. A music check on the 496 Hz preview did not return a clear result; do not treat it as approved or bypass checks. These seven are schedules, not verified public playback. 
+- Owner approved hiding top/bottom labels by ten seconds on future shorts and TikToks, with center hook already off by four seconds. Revised V3 renders started for the remaining three previews and eight pending YouTube Shorts; no new V3 upload receipt yet. Existing schedules/posts untouched. 
+- Bashar #164: exact 33:33 source excerpt and common 48 kHz stereo AAC verified, all seven frequency stages retained (final stage shortened to fit). Native 35-minute master stays intact. Two distinct frequency-synced visual renders are being prepared; no release yet.
+- Heart 11:11 full landscape single-rim encode has now passed duration/16104-frame/AAC prefix/graphics QA and is archived, not published.

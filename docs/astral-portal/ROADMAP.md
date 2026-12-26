@@ -1,5 +1,5 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-26 08:50 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-26 09:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
 
 ## Release plan
 - Source catalog: 206 built-in sound presets; four infant-targeted presets held, 202 adult-eligible. Each distinct source can have separately authored Cymatics, Astral Portal, and audio-synchronized visuals; do not publish duplicates.
@@ -145,3 +145,10 @@ Storage R&D: bounded offline standard non-fragmented faststart MP4 proof with `c
 - Sparse recovery now preserves exact archived chunk/state proofs without repeatedly downloading all prior video chunks after cloud restarts. Heart 1:11:11: 23/36 exact archived chunks, 2760/4270s (64.6%), next 2760–2880 rendering; Throat 2:22:22: 15/72 exact archived chunks, 1800/8541s (21.1%). The prior Heart/Throat native state and source identities remain pinned. Full visual QA remains a release gate.
 - Third Eye 3:33:33: native 852/860.6 Hz source and all 108 exact simulation checkpoints complete; nine independently verified recovery batches through 12812s. CPU video render admission is being prepared, not yet counted as rendered. The three distinct methods are existing CPU, Three.js-derived EGL point optics, and Blender-calibrated PSF hybrid; no unsupported GPU claims.
 - Maintain 90-long-first, increasing divine-number durations per individual film, 30 sand + 30 Ascend/Blue 100:30 + 30 reverse. No overflow clips while the main queue is not fully cued. Original source audio unchanged; no new vocals. YouTube-only through 15:19 ET; other platforms remain paused. Public status must be verified, not inferred from elapsed time.
+
+### 2026-12-26 09:49 ET — verified hourly release checkpoint
+- YouTube: 49 mapped releases verified Public, 58 accepted (9 nonpublic); 2/90 new long-form cycle Public. Solar Plexus 55:55 remains accepted privately with HD complete; authenticated review verification is pending. Do not infer publication or re-upload it.
+- Heart 1:11:11: 33/36 exact archived chunks, 3960/4270s (92.7%), next 3960–4080 rendering. All 19 earlier missing video archives have been independently recovered byte-exact for final assembly. The audited join-only workflow will verify every source packet, exact logical stereo audio and all frames; final film is not yet complete.
+- Throat 2:22:22: 23/72 exact archived chunks, 2760/8541s (32.3%), next 2760–2880 rendering. Third Eye 3:33:33: 7/107 exact archived chunks, 840/12812s (6.6%), next 840–960 rendering. Native source states and all visual/codec checks passed for verified chunks. Three actual methods remain active: native CPU, Three.js-derived EGL point optics and Blender-calibrated PSF hybrid. This is a software-rendering workflow, not a claimed GPU speedup.
+- The original archive store reached its capacity; new archives use private Drive with ordered 24 MiB slices, independent downloads, full ZIP/member SHA/CRC verification and sealed source-state manifests. No originals or sole archives were removed. Exact temporary split copies alone are reclaimed after verification.
+- Maintain 90-long-first, increasing divine-number durations per individual film, 30 sand + 30 Ascend/Blue 100:30 + 30 reverse. No overflow while primary queue incomplete. Original audio unchanged; no new vocals. YouTube-only through 15:19 ET; no other platform checks/actions. Release counts are actual observations.

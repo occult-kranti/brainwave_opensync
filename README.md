@@ -228,3 +228,5 @@ The original workspace is on `master`. The Sound Observatory redesign, interacti
 
 
 **Owner correction, 03:00 ET:** The heavier-grain preview was rejected. Keep the original sand grain size, texture and existing particle effects/motion unchanged; increase only the slow, smooth pulsation. Do not adopt heavier clumps, new fragmentation or inward gravity changes. Review a fresh short preview before any full render or release using the revised effect. The 90-film order remains unchanged.
+
+**03:01 ET clarification:** Remove the new sand-dripping/feeder effect entirely, including the traveling emitter and added grain stream. Restore the original fine-grained cymatics art and motion; change only the gentle slow pulsation. This supersedes the earlier feeder design and 80–100% fill/recycle instructions. Keep the 90-film order.

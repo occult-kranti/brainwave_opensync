@@ -1,5 +1,5 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-26 11:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-26 12:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
 
 ## Release plan
 - Source catalog: 206 built-in sound presets; four infant-targeted presets held, 202 adult-eligible. Each distinct source can have separately authored Cymatics, Astral Portal, and audio-synchronized visuals; do not publish duplicates.
@@ -168,3 +168,8 @@ Storage R&D: bounded offline standard non-fragmented faststart MP4 proof with `c
 
 ### Owner priority adjustment, 11:46 ET
 While the long-form productions render, release a batch of 30 distinct YouTube Shorts first, using existing verified assets and ordinary upload limits. Do not duplicate accepted or public items. Continue on the 90-long plan in the background; overflow crops remain conditional on primary queue completion. This is a queue priority, not a publication count.
+
+## 2026-12-26 12:47 ET checkpoint
+- YouTube Studio access restored. Heart Chakra 639 / 646.8 Hz stereo, 7.8 Hz binaural difference: full 1:11:11 displayed exactly, HD and initial checks clear, verified Public: https://youtu.be/ZoMzJ4BsLsw. First two new cymatics Shorts are verified Public: https://youtube.com/shorts/h-X568sgZCc and https://youtube.com/shorts/AHDqmzU9PJ8. Latest verified totals 52 Public / 75 accepted / 23 nonpublic. New long cycle 3/90 Public; Solar remains accepted private, not duplicated.
+- Owner priority: finish all 30 current Shorts after Heart, then return to long-form cycle. Sixteen Shorts have been accepted, two verified public, four scheduled, ten private drafts; 17/30 master QA-ready, 13 render pending. Every new Short description uses exactly 300 characters of relevant hashtags, with #occultkranti last, no GitHub links; existing posts unchanged. Schedule at most ten minutes ahead, preferred three-minute spacing, after normal processing/checks. Ordinary supported Studio batch uploads with individually verified file metadata.
+- Throat target 2:22:22 has 46/72 checked and remotely verified chunks, 5,520/8,541s (64.6%); next active. Third Eye 3:33:33 at 21/107, 2,520/12,812s (19.7%) remains held by storage reservation. Original CPU and Blender-calibrated PSF hybrid are distinct; Three.js-derived Heart completed. Crown source is pinned, held. Render work is independent of sign-in; one bounded Short and one Blender chunk are currently active. Only redundant verified transfer/readback copies were reclaimed; original audio, master, exact canonical chunks and durable archives remain. No new voices or other-platform actions, no overflow crops until primary queue is cued.

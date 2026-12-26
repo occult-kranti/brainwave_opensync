@@ -1,0 +1,26 @@
+# Astral Portal publishing roadmap
+Updated 2026-12-25 21:43 ET. Owner-approved creative direction; current counts belong in RELEASE_HANDOFF.md and must be verified before editing.
+
+## Release plan
+- Source catalog: 206 built-in sound presets; four infant-targeted presets held, 202 adult-eligible. Each distinct source can have separately authored Cymatics, Astral Portal, and audio-synchronized visuals; do not publish duplicates.
+- English phase: currently 1,579 planned YouTube release jobs, excluding deferred 57-second crossposts and later localizations. Counts are planning targets, not posts.
+- YouTube: alternate ten dedicated Shorts with ten long-form releases. Each Short is exactly 1:11 or 2:22, balanced five/five where feasible. TikTok previews are 57 seconds. Reuse distinct eligible 57-second TikTok previews as a separate Shorts batch at the end.
+- Current full-length batch: six 11:11 sand chakra editions (Sacral, Solar, Heart, Throat, Third Eye, Crown), followed by four original portal studies: Tuning Reference 11:11, Monaural Alpha 22:22, Harmonic Ladder 33:33, Isochronic Delta 44:44. These assignments and ten approved thumbnails stay frozen.
+- Later ten-full batches step upward: 55:55, 1:11:11, 2:22:22, 3:33:33, 4:44:44, 5:55:55, 6:06:06, 7:07:07, 8:08:08, 9:09:09, 10:10:10, 11:11:11; then cycle back to 11:11, 22:22, 33:33, 44:44. Keep existing frozen assignments in matching slots, never silently retime a public post. Earlier frozen 11:59:59 standalone cap-safe pilot stays distinct; do not add it to the new cycle without explicit approval.
+- Organize playlists by visual family, frequency/preset family (Bashar-inspired, Schumann-inspired, Tesla/tuning, chakra, brainwave bands), and runtime/format. Localization in Hindi and Chinese only after at least 600 verified English public posts, using meaningful metadata/content changes rather than duplicate spam.
+
+## Creative specification
+- Brand: Binural Beats Astral Meditation. Preserve already released titles. Future descriptions use 296–300 characters including accurate carrier, beat/mode, duration, relevant tags; #occultkranti mandatory, #trippy when appropriate. Avoid misleading medical or metaphysical promises.
+- First four seconds of future short-form: 10 ASTRAL PORTAL MEDITATION, 10 BREATHING CHALLENGE, 10 BRAIN RESET; repeat separately per platform. For a breathing challenge include real gentle breath instructions. Use serif typography, contrasting accents, localized shadow, fade at 4s and avoid obstructing art. Persistent top frequency and bottom preset/brand.
+- 1080×1920 vertical and native 1920×1080 landscape; full-size portrait sand circle centered x540, diameter 960 pixels, one smooth antialiased rim, no decorative lines. Native sand simulation, periodically replenished particles, slow rotation and north–south pitch. Keep source physics unaltered where possible.
+- Seven chakra-inspired palettes, 40% reduced background brightness, visually legible foreground. Ascend Portal 100% plus Blue Veil 30% or reverse; Fibonacci 10%; at most three layers. Slow frequency-driven visual phase, no audio-rate strobe. Original sound, no added narration on YouTube; 48 kHz stereo and truthful mode labels.
+- Custom long-form thumbnails: native rendered frame with clear font, measured frequency and duration, 1280×720. Check final thumbnails against actual source/finished encode.
+- Audio release: use appropriate approved music distribution for primarily functional audio. Podcasts must genuinely satisfy platform format requirements. Creative bookends are preserved separately: original preset 100%, supplied intro at +10s, muffled voice around 3% after 5% experiment, shorter outro before final 10s. These are creative preferences, not a method of circumventing moderation.
+
+## Production and QA
+1. Freeze an exact source ID, edition, title, duration, source SHA-256 and allowed publication format. Do not use protected third-party source music.
+2. Render in bounded parallel batches, keep one accountable upload lane and unique job IDs. Verify exact local media duration, stereo waveform, frequencies, clipping, dimensions/frame count, smooth motion, text contrast, actual decoded previews and checksums.
+3. Reconcile preexisting platform IDs, drafts and pending upload receipts before submitting. Record separate states: planned, rendering, QA-ready, upload attempted, accepted, processing, scheduled, published, verified public, blocked. Never promote state based only on elapsed time.
+4. Accept ordinary platform checks and explicit restrictions. API and Studio share YouTube channel upload cap; project quota is distinct. Save transfer offsets/receipts, no duplicate or cap bypass. TikTok keep normal music/content checks; use official support for actual mute. Do not infer muted from missing attribution alone.
+5. Retain source/master/receipt and recreate capability. Delete only redundant generated copies after all intended public uploads have been verified. Do not delete public posts or sole source/master.
+6. Hourly reconciliation: read current handoff/roadmap, live platform receipts and render logs, update only evidence-backed changes; record last-check timestamp even when unchanged. Do not expose secrets, internal filenames, private file links or OAuth tokens. If evidence is missing, mark unknown and verify next check.

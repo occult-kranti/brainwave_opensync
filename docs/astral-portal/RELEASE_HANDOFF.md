@@ -49,3 +49,9 @@ The ten TikTok versions of current dedicated portal Shorts are requested at exac
 - First YouTube wave 10/10 archived and second wave 5/10 archived. Remaining five resumed after correcting a truncated source digest against an independent Library readback. No new upload/schedule accepted.
 - TikTok Breathing Challenge wave 10/10 assets QA-ready: two schedules accepted, one held on ordinary daily content-check limit, seven private. Profile image save accepted by TikTok but old avatar still displayed after refresh, so public appearance pending verification.
 - Original sources and receipts preserved; no duplicate submissions or deletes.
+
+### Dec25 23:22 ET verified checkpoint
+- Both requested one-off guided listening videos rendered exactly 60:00, 1920×1080 at 24fps, 86,400 frames and 48kHz stereo AAC; original audio is preserved from verified final masters by stream copy. Existing narration only; **stop all future guided vocal generation**. Both files are technically QA-ready and compact reproducible media components/receipts have been archived. Neither posted. Honest extended-listening editions, not Spotify podcasts; YouTube queue awaits ordinary channel clearance.
+- TikTok blue/red/gold Ascend profile image saved and confirmed visible on refreshed profile at 23:18 ET; no further changes required.
+- YouTube Shorts wave 1 10/10 ready, wave 2 9/10 ready (#189 last pending). Advanced feature eligibility was still Pending at 23:11 ET. No new accepted uploads/schedules; no duplicate/cap bypass.
+- Spotify at 23:17 ET: 10 existing Published rows, no new notifications; prior 100Hz Lambda episode still not found by title. No resubmission/format approval inferred.

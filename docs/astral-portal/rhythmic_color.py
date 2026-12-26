@@ -20,3 +20,8 @@ def color_phase(t:float,total:float,count:int,period:float=6.)->tuple[int,float]
 
 def smoothstep(u:float)->float:
     return u*u*(3-2*u)
+
+
+def roundtrip_color_phase(t: float, total: float, display_seconds: int, period: float = 6.):
+    """N complete out-and-back cycles; 2N one-way phases; original colors at every full-cycle boundary."""
+    return color_phase(t, total, 2 * color_count(display_seconds), period)

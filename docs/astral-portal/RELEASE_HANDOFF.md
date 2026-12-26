@@ -59,3 +59,8 @@ The ten TikTok versions of current dedicated portal Shorts are requested at exac
 ### Dec25 23:25 ET queue checkpoint
 - Both 10-Short waves now fully QA-ready and archived (20 distinct original-source clips, five 1:11 and five 2:22 per wave). Final Angkor Wat candidate completed, no duplicate submission. None of the new waves has been accepted by YouTube yet; normal upload clearance and ordered scheduling remain the gate.
 - Independent readback confirms all exact encoded component files, AAC masters and archive members for both special 60m videos. Reassembly can stream-copy without re-rendering or generating any additional vocals.
+
+### Dec25 23:37 ET Spotify checkpoint
+- Updated brand account avatar and public podcast cover to the approved blue/red/gold Ascend logo; both visibly verified. Existing show settings unchanged.
+- Creator Studio still lists 10 Published episodes; no new podcast upload or release. Spotify's published policy explicitly warns against submitting music-like content through Creators even when licensed; preserve existing show and original assets, no mass resubmission.
+- 15 additional exact-duration 48kHz/24-bit stereo original-source music candidates QA-ready and archived, unchanged PCM prefix with a final two-second fade. Cumulative 20/202 music candidates prepared; zero submitted, distributor approval unverified. No generated vocals.

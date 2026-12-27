@@ -1,5 +1,14 @@
 # Astral Portal release handoff
-Last observed: 2026-12-27 15:50 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-27 16:53 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-27 16:53 ET — hourly reconciliation; long-form priority restored
+
+- Owner superseded the brief long-form hold at 16:38 ET: release all eight previously ready ordinary long masters first (descending duration), then remaining three Shorts. Existing releases remain unchanged; long Premiere if available, 1–10 minutes ahead only after HD and checks. New long durations remain 2:22:22, 3:33:33, 4:44:44 and 5:55:55, with six deferred cutdowns after ordinary stock, individually verified.
+- Cloud access was intermittent but recovered. Studio content confirms the four earlier long premieres and six earlier Shorts are **Public**. One additional Heart Ascend Short is HD/checks clear and scheduled 16:55 ET. Fresh matrix ledger: **23/70 Public (17 Short, six long), one scheduled**. Do not conflate this with the separate 90-long cycle or extrapolate publication from elapsed time.
+- The first new long in the eight-item queue, Third Eye Ascend 33:33, was recovered from pinned canonical archive, exact master SHA and original native audio checked, and accepted by Studio; upload observed 82%. Crown Blue Drift 33:33 also recovered exact master and cover, next in line. Remaining ordinary verified stock: **10/180 (seven long, three Short)**, separately from 12 ordinary accepted this session. No newly accepted long is counted publicly until verified. All recovery uses source/master hashes rather than rerendering.
+- The 11:11:11 Ascend exact 15.137 GB file remains intact; its same Studio entry still displayed 19% and Pending after recovery, unchanged since 16:04 ET. This suggests the transfer stalled during the cloud outage but does not establish a terminal failure. Do not cancel or duplicate while status remains pending. The 37.346 GB Mandelbrot remains virtual-proof-only, and the sand loop is not a certified full 11-hour master.
+- Loop planner negative control, nominal arithmetic only: 250.60/258.43 Hz Schumann candidate has ideal PCM period 100 seconds; 120 seconds leaves 216° beat phase and fails a phase-locked reuse gate. With a 60-second phase-driven visual cadence the first joint candidate is 300 seconds, or 600 seconds if AAC 1,024-sample packet alignment is required. Continuous original audio removes AAC splice alignment but not visualization phase closure. The arithmetic fixture passed independent calculation; actual source recurrence, independent A/B video and decoder checks still govern. Do not render a long candidate solely for this fixture. Preserve canonical sources, no unnecessary rerendering or duplicate publication.
+
 
 ## 2026-12-27 15:50 ET — hourly reconciliation (last live Studio observation 15:41–15:42 ET)
 

@@ -61,6 +61,9 @@ function makeCertifiedReader(j,proof,source,sha256) {
   // Verification of serialized manifest, provenance and immutable source pins
   // must be provided by a repository-specific implementation (not mere filename).
   const hashes=proof.hashes.slice();
+  // One verified block cache: only the trailing block may overlap the next
+  // unaligned chunk. It is never reused before the pin assertion below.
+  let cachedIndex=-1,cachedBlock=null;
   function assertPinned() { check(source.assertPinned(proof)===true,"SOURCE_PIN_MISMATCH"); }
   return {
     size:j.size,sha256:j.sha256,certificateSha256:j.certificateSha256,
@@ -71,8 +74,14 @@ function makeCertifiedReader(j,proof,source,sha256) {
       const out=new Uint8Array(len);let pos=offset,dest=0;
       while(dest<len){
         const i=Math.floor(pos/B),start=i*B,fullLen=Math.min(B,j.size-start);
-        const block=source.readRaw(start,fullLen);
-        check(block instanceof Uint8Array&&block.length===fullLen&&sha256(block)===hashes[i],"BLOCK_HASH_MISMATCH");
+        let block;
+        if(i===cachedIndex&&cachedBlock)block=cachedBlock;
+        else {
+          block=source.readRaw(start,fullLen);
+          check(block instanceof Uint8Array&&block.length===fullLen&&sha256(block)===hashes[i],"BLOCK_HASH_MISMATCH");
+          // Keep an internal copy: no mutable producer alias crosses ticks.
+          cachedBlock=Uint8Array.from(block);cachedIndex=i;block=cachedBlock;
+        }
         const at=pos-start,count=Math.min(len-dest,fullLen-at);
         out.set(block.subarray(at,at+count),dest);dest+=count;pos+=count;
       }

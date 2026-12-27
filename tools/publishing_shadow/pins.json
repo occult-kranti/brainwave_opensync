@@ -1,0 +1,7 @@
+{
+ "scheduler.py":{"commit":"d164506a6a6709136b9993f2f1884d6f9da6deec","repo_path":"tools/production_scheduler/scheduler.py","sha256":"0b59ee2eb8ba59f42891e21b059a978d914e8890f1b7af8e7bb0dbb8652a0841"},
+ "audit_receipts.py":{"commit":"d164506a6a6709136b9993f2f1884d6f9da6deec","repo_path":"tools/production_scheduler/audit_receipts.py","sha256":"4b4da652845161173f6b014056824fb6dca0db079fb3c452aac02c6cfbd29dbd"},
+ "portrait_excerpt.py":{"commit":"00065e64d3b4a59af7c0f7d453ab9036d28ef857","repo_path":"publishing/portrait_reuse/portrait_excerpt.py","sha256":"c2d0ae11a840c876458c242ab0b513d0a42925d87674b7cd4d7e9fa0c3631cb4"},
+ "resumable_transport_guard.js":{"commit":"c4ede8f5845a4f9b56e045e495b59f778bcc9cc9","repo_path":"tools/astral-publishing/resumable_transport_guard.js","sha256":"ad844d2c251e8cb300428d52c134837368bd6cc24c4f2b4c886a14a5de84968d"},
+ "resumable_transport_guard.test.js":{"commit":"c4ede8f5845a4f9b56e045e495b59f778bcc9cc9","repo_path":"tools/astral-publishing/resumable_transport_guard.test.js","sha256":"93ad76edf2a232e14cf863d9b12eec6139f707e7438155a3b4f84588dcf32c55"}
+}

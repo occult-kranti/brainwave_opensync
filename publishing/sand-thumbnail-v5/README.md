@@ -24,3 +24,7 @@ Run python test_cover_v6.py. Optional authorized real-source and proof fixture e
 ### V7: seamless source-facing feather and continuous backdrop 
 
 `sand_cover_v7.py` retains V6 source validation, sampled hue, dimensional typography, duration pill and output receipt. It shifts the same actual plate crop left, feathers only its text-facing opacity by a continuous cosine ramp, and uses one continuous background; the hard center divider and panel are removed. It checks secondary metadata contrast on the actual backdrop under the text, not an assumed background color. The measured preservation and seam metrics are included in each local JSON receipt. Run the V7 entry point with the same CLI as V6 and `python -m unittest test_cover_v7`. A single still-frame decode is needed; no video render.
+
+### V8: adjacent duration + conditional creator ad badge
+
+`sand_cover_v8.py` places a large divine-duration pill beside the main Hz, with MINS/HOURS inside and responsive frequency type sizing for longer values. A separate badge directly below says NO ADS ADDED only when `--creator-no-ads-evidence` supplies a current creator attestation; absent evidence, the badge is omitted. This is not a statement that the platform serves no ads. The receipt retains the attestation, badge geometry, and an explicit false platform-ads guarantee. Source and color checks remain from V7. Run `python -m unittest test_cover_v8` for layout and evidence gates.

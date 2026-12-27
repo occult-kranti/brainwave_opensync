@@ -1,5 +1,21 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-27 08:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-27 09:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-27 09:47 ET — both full direct-decode proofs complete; actual delivery pending
+
+**Current verified status:** all three earlier ordinary in-flight masters completed; **22/180** ordinary private masters staged (158 remaining). Both 11:11:11 virtual candidates have now passed full offline direct video decoding. The two virtual proofs are distinct from the 22 ordinary ready masters; no actual upload or publication, new frame rendering, new original audio creation or giant full-length file storage.
+
+| Actual full native decode | Frames | Authenticated compressed bytes | Actual direct-decode wall time |
+|---|---:|---:|---:|
+| Sacral Ascend, prior native visual cycle | 966,480 | 15,137,048,855 | 34m 26.6s |
+| 432 Hz Mandelbrot, 71 s native cycle | 966,480 | 37,346,339,532 | 48m 14.9s |
+| Combined | 1,932,960 | 52,483,388,387 | 82m 41.5s (separate jobs) |
+
+- Mandelbrot actual 40,270 s standard nonseekable decode passed every independent Murmur3-128 frame checksum, PTS/DTS/duration and size against 1,944 unique native decoded references. A separate expected checksum sequence iteration matched the full actual decoded sequence. All 4,453 fixed input SHA-256 ranges and exact complete virtual MP4 SHA-256 matched; clean FFmpeg exit, no decoder errors. Actual 333.86 fps, minimum available RAM ~9.29 GB, free disk ~18.08 GB. Sacral passed the analogous full check in the prior checkpoint. These are noncryptographic per-frame recurrence checks plus cryptographic compressed stream integrity, not full repeated per-frame MD5. Exact native audio was already independently fully decoded; not re-decoded in these video-only passes. Both final private proof archives/receipts have verified fresh exact readbacks.
+- The compact source mappings reuse existing audio and unique visuals; **128.278 MB additional raw storage** for the pair, not total storage. All 30 canonical source objects (883,868,073 bytes) and recovery assets remain protected; actual all-source hold and offline cleanup tests passed. No file deletion or repack. Supported authorized transfer remains untested; no claim of actual YouTube receipt, HD processing or scheduled release.
+- Current ordinary YouTube check remains Dec 27 23:52 ET; longest eligible independently verified ordinary master first. Explicit private initial status, no premature schedule, require actual processed/HD/approved cover and restriction review. New scheduling only 1–10 minutes ahead, fresh clock after processing. User-visible public counts unchanged: 17/70 Vision/Ascend, 9/90 prior long cycle, separate 440 Hz Dense 11:11 public. No duplicate or limit workaround.
+- For the first intended authorized long Sacral watch page after HD processing, seek stable opening, midpoint, final fade and back; check actual displayed duration, resolution and approved cover. If an already-authorized stereo loopback exists, compare a short native plateau to actual playback (417 Hz left, 424 Hz right) with a summed mono control and relative leakage; never infer channel isolation from player stats or the equal-channel 432 Hz Mandelbrot. Ordinary speakers can acoustically mix left/right; no device-independent binaural or therapeutic claim. See [YouTube processing](https://support.google.com/youtube/answer/71674), [player debug information](https://support.google.com/youtube/answer/7519898) and [controlled dichotic vs summed audio study](https://doi.org/10.1523/ENEURO.0232-19.2020). No new test post, capture or Roku hardware requirement. This is a future QA checklist, not an observed playback result.
+- All current optimization specialists concluded. Do not rerender giant outputs or repeat completed proof work; resume actual production when the ordinary transfer gate opens or further owner direction arrives. Sand reciprocal 180 s color cadence remains proposed, not an approved final master. Preserve original audio, approved fine-grain visuals, true 1:11/2:22 Shorts, duration in title/actual cover and no retroactive edits.
 
 ## 2026-12-27 08:47 ET — full Ascend offline decode passed; shared-source protection
 

@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-27 13:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-27 15:19 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-27 15:19 ET — resumed delivery and latest owner changes
+
+- Ordinary Studio accepted three exact archived masters today. Sacral Ascend 1:11:11 HD/checks clear, now **Premiering**; Root Ascend 55:55 HD/checks clear, Premiere scheduled; Crown Ascend 44:44 accepted, upload observed 43%. No completed public status inferred from Premiere or upload. Keep distinct IDs and no duplicates. 19 unaccepted verified ordinary masters remain, with three accepted separately and the two 11-hour offline proofs separate.
+- Owner requests longest existing eligible long films first, descending, Premiere where supported and schedule only 1–10 minutes ahead after processing and checks. New long render durations restricted to 2:22:22, 3:33:33, 4:44:44 and 5:55:55. Deferred six shorter editions from each verified 11-hour master: 10:10:10, 9:09:09, 8:08:08, 7:07:07, 6:06:06, 5:55:55 after the ordinary queue, with source-aligned final fades and individual QA. No completed cuts yet; no full 11-hour sand claim.
+- Actual six-second 1080p H.264 sample showed slow CRF20 about 23% smaller, SSIM 0.991454, PSNR 48.44 dB; CRF22 about 42% smaller, SSIM 0.989613, PSNR 47.48 dB. These are non-bit-exact sample measurements, not approval to replace original masters. Fresh worker storage may permit one temporary exact 11-hour file assembled from previously certified ranges (not rendering), under actual reserve check. No complete file or 11-hour platform transfer yet. Continue ordinary uploads in parallel, keep all canonical sources and no limit or approval bypass.
+
 
 ## 2026-12-27 13:47 ET — hourly reconciliation
 

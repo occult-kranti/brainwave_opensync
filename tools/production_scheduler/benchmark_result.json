@@ -1,0 +1,17 @@
+{
+  "synthetic_jobs": 180,
+  "submissions": 720,
+  "baseline_naive_fifo_manifest_rows": 720,
+  "unique_identity_count": 180,
+  "dedupe_rows": 180,
+  "duplicate_submissions_suppressed": 540,
+  "baseline_manifest_only_wall_s": 0.010497183000552468,
+  "scheduler_enqueue_wall_s_8_threads": 0.2869866950004507,
+  "parallel_claim_attempts": 64,
+  "parallel_claim_successes": 2,
+  "parallel_claim_wall_s": 0.06452836900098191,
+  "max_cpu_requested": 4,
+  "lease_expiry_reassignments": 2,
+  "stale_completion_rejections": 2,
+  "scope": "synthetic scheduler workload only; baseline is intentionally naive FIFO, not measured production render speed"
+}

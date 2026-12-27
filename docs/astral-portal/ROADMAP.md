@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-26 20:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-26 21:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-26 21:47 ET — Audio catalog, reverse-duration films and queue correction
+
+- **Verified delivery status:** 14/70 Vision/Ascend videos publicly verified (all Shorts); 4 additional exact archived Shorts ready; 3 accepted long drafts private on the custom-thumbnail hold. Earlier long cycle 9/90 public; earlier Shorts 27/30 public and 3 held. No new public uploads after the actual daily-limit response.
+- **Owner queue correction:** defer Prism Bloom and comparable crystalline/prismatic visuals to the end of both future Short and long-form queues; 12 nonpublic Prism rows tagged, two existing public releases left unchanged. Prioritize non-prismatic work, especially Ascend and approved dense sand. Preserve all existing drafts and releases. The separate 202-audio catalog is unaffected.
+- **Audio-only deliverables:** 12 of 202 eligible named original presets are full-decode-checked and checksum-verified in the private destination (297,559,048 bytes; 22,814 seconds). Rotate 22:22, 33:33, 44:44, 55:55 and 1:11:11 where compatible with preset limits; four infant presets excluded. More source-native files are being prepared, not counted until archived and verified. No new vocals; retain authoritative original source. Mixed-layer exporter passed 64 bit-exact native-engine comparisons and 24 duration tests, with a 71-second full-decode pilot; this is not a complete catalog export.
+- **11:11:11 Ascend feasibility:** actual continuous native stereo audio 40,270 seconds, verified full decode and all 16 recovery ranges reconstructed to identical complete SHA-256. Actual 612-second closed-GOP video proof verified; a standard fast-start MP4 offline prototype retains exact duration, audio priming and final packet duration, with independent full decode verification underway. No full 11-hour MP4 or upload yet.
+- **Dense sand feasibility:** actual 600-second native proof decoded and verified all 14,400 H.264 frames. Source-clock color optimization matched 77 comparison frames (minimum plate SSIM .999562); approved CRF22 quality reduces measured size by 31% over CRF19. Two short concurrent renders achieved measured aggregate 2.19× throughput. Full-size estimate around 16.8GB is not an actual render; hold large assembly pending practical storage and delivery proof.
+- **Release constraints:** normal YouTube custom-thumbnail check December 27 18:55 ET; daily upload hold until normal retry December 27 20:38 ET, no bypass. TikTok next normal check December 27 04:40 ET; no new verified post. Existing Spotify episodes intact; keep audio-only catalog delivery separate from podcast routes. No new public edits or deletions. Preserve exact source, QA and verified recovery assets.
 
 ## 2026-12-26 20:47 ET — Long-form reverse-duration priority and release limits
 

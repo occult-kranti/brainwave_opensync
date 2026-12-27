@@ -1,7 +1,9 @@
 # Astral Portal release handoff
-Last observed: 2026-12-27 12:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-27 13:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
 
-## 2026-12-27 12:47 ET — hourly reconciliation
+## 2026-12-27 13:47 ET — hourly reconciliation
+
+Conditional transfer optimization (not yet exercised): the two certified virtual masters reference 30 input objects totaling approximately 843 MiB; the Ascend delivery plan groups 1,805 output ranges into 5,205 source reads. If an authorized disk-capable transfer worker actually measures source reads as its bottleneck, cache only the intended asset's pinned source files after full-size and SHA-256 validation. Verify every output range and server-confirmed offset as before. This does not reduce outbound upload bytes or prove a speed improvement; no prefetch or live transfer has been performed.
 
 Fresh dashboard and saved production/release checks agree with the 09:47 technical checkpoint: **22/180** ordinary staged masters, two independently verified full 11-hour virtual decode proofs held separately, no new render, upload, publication, deletion or change of source dependencies. Public counts remain 17/70 and 9/90 plus the separate public 440 Hz Dense 11:11. All optimization specialists finished; the 30 shared source inputs remain held. The next normal YouTube gate is 23:52 ET and production follow-up 23:55 ET, not a guarantee that the limit or authorized transfer will be available. Sand color cadence still awaits owner direction. No duplicate computation or premature upload.
 

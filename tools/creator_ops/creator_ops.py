@@ -6,7 +6,7 @@ existing publishing database without a separately reviewed integration.
 """
 from __future__ import annotations
 import argparse, contextlib, datetime as dt, hashlib, json, os, pathlib, re, sqlite3, time, uuid
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,parse_qs
 ALIGN=256*1024
 CHUNK=4*1024*1024
 MAX_SIZE=256*1024**3
@@ -61,6 +61,13 @@ def validate_metadata(m):
 def approval_identity(m,v,c):return digest({"metadata":m,"video_sha256":v["sha256"],"cover_sha256":c["sha256"]})
 class Queue:
     def __init__(self,path):
+        if str(path)!=":memory:":
+            p=pathlib.Path(path)
+            require(p.parent.is_dir() and p.parent.stat().st_uid==os.getuid() and not (p.parent.stat().st_mode&0o077),"database directory must be owner-private (0700)")
+            try:
+                fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600);os.close(fd)
+            except FileExistsError:
+                require(not p.is_symlink() and p.is_file() and p.stat().st_uid==os.getuid() and not(p.stat().st_mode&0o077),"database file must be owner-private (0600)")
         self.c=sqlite3.connect(path,isolation_level=None,timeout=10); self.c.row_factory=sqlite3.Row
         self.c.executescript("""PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON;
         CREATE TABLE IF NOT EXISTS jobs(key TEXT PRIMARY KEY, identity TEXT NOT NULL,meta TEXT NOT NULL,
@@ -104,7 +111,8 @@ class Queue:
             r=self.row(k)
             require(r["state"] in ("DRAFT","READY"),"cannot alter active job")
             require(review.get("video_sha256")==r["video"]["sha256"] and review.get("cover_sha256")==r["cover"]["sha256"] and all(review.get(n) is True for n in ("full_decode_pass","source_verified","cover_visual_review","rights_confirmed","distinct_inventory_verified")),"exact media QA required")
-            self.c.execute("UPDATE jobs SET state='READY',qa=? WHERE key=?",(canonical(review),k))
+            keep=r["approval"] if r["qa"]==review else None
+            self.c.execute("UPDATE jobs SET state='READY',qa=?,approval=? WHERE key=?",(canonical(review),keep,k))
     def approve(self,k,identity):
         with self.atomic():
             r=self.row(k);require(r["state"]=="READY" and identity==r["identity"],"review the exact READY version")
@@ -134,27 +142,36 @@ class Queue:
     def release(self,k,tok):
         with self.atomic():
             self.c.execute("UPDATE jobs SET token=NULL,expires=NULL WHERE key=? AND token=?",(k,tok))
-    def reconcile_resume(self,k,*,worker_stopped,session_exists,owner_approved):
-        """No new insert. Explicit evidence that old worker stopped and same session exists."""
+    def reconcile_resume(self,k,*,worker_stopped,owner_approved,vault,session_receipt,now):
+        """No new insert. Require exact same-session evidence and old worker stopped."""
         with self.atomic():
             r=self.row(k)
-            require(r["state"]=="RECONCILE" and worker_stopped is True and session_exists is True and owner_approved is True and r["remote_id"] is None,"reconciliation proof required")
-            self.c.execute("UPDATE jobs SET state='ACTIVE',reason=NULL,retry_at=0 WHERE key=?",(k,))
+            sess=vault.get(k)
+            require(r["state"] in ("RECONCILE","QUOTA_HOLD","AUTH_HOLD") and worker_stopped is True and owner_approved is True and r["remote_id"] is None and r["approval"]==r["identity"],"reconciliation proof required")
+            require(valid_url(sess) and session_receipt.get("session_sha256")==sha(sess.encode())
+                    and session_receipt.get("job_key")==k and session_receipt.get("identity")==r["identity"]
+                    and session_receipt.get("channel")==r["meta"]["channel"]
+                    and session_receipt.get("actual_session_verified") is True
+                    and type(session_receipt.get("observed_at")) in (int,float) and 0<=now-session_receipt["observed_at"]<=300,
+                    "fresh exact same-session authorization required")
+            require(not self.c.execute("SELECT 1 FROM channel_hold WHERE channel=?",(r["meta"]["channel"],)).fetchone(),"channel held")
+            self.c.execute("UPDATE jobs SET state='ACTIVE',reason=NULL,retry_at=0,retry=0 WHERE key=?",(k,))
     def observe(self,k,result,now):
         with self.atomic():
             r=self.row(k)
             require(not self.c.execute("SELECT 1 FROM channel_hold WHERE channel=?",(r["meta"]["channel"],)).fetchone(),"channel held")
-            require(r["state"] in ("ACCEPTED_PRIVATE","PROCESSING","PROCESSED_PRIVATE","SCHEDULED","PUBLIC_VERIFIED"),"no accepted upload")
+            require(r["state"] in ("ACCEPTED_PRIVATE","PROCESSING","PROCESSED_PRIVATE","SCHEDULED","API_PUBLIC_PROCESSED"),"no accepted upload")
             require(r["observed"] is None or now>=r["observed"],"stale platform observation")
             require(result.get("id")==r["remote_id"] and result.get("snippet",{}).get("channelId")==r["meta"]["channel"] and result.get("snippet",{}).get("title")==r["meta"]["title"],"identity mismatch")
             s=result.get("status",{});p=result.get("processingDetails",{});state="PROCESSING"
             if s.get("uploadStatus") in ("failed","rejected","deleted","terminated") or p.get("processingStatus") in ("failed","terminated"):state="RECONCILE"
             elif s.get("uploadStatus")=="processed" and p.get("processingStatus")=="succeeded":
-                if s.get("privacyStatus")=="public":state="PUBLIC_VERIFIED"
+                if s.get("privacyStatus")=="public":state="API_PUBLIC_PROCESSED"
                 elif s.get("privacyStatus")=="private":
                     state="PROCESSED_PRIVATE"
                     when=s.get("publishAt")
-                    if when and r["meta"]["publish_at"] is not None:
+                    if when:
+                        state="RECONCILE"
                         try:
                             stamp=dt.datetime.fromisoformat(when.replace("Z","+00:00")).timestamp()
                             if stamp==r["meta"]["publish_at"]:state="SCHEDULED"
@@ -177,9 +194,18 @@ class Queue:
         r=self.row(k); m=r["meta"]
         require(r["state"]=="PROCESSED_PRIVATE" and not r["ever_public"] and r["approval"]==r["identity"] and r["observed"] is not None and 0<=now-r["observed"]<=300,"fresh processed private evidence")
         require(m["publish_at"] is not None and 60<=m["publish_at"]-now<=600,"review fresh schedule (1–10min)")
-        require(type(release_check.get("observed_at")) in (int,float) and 0<=now-release_check["observed_at"]<=300 and release_check.get("remote_id")==r["remote_id"] and release_check.get("cover_sha256")==r["cover"]["sha256"] and all(release_check.get(x) is True for x in ("studio_checks_clear","actual_hd","cover_saved")),"release QA missing")
+        require(type(release_check.get("observed_at")) in (int,float) and 0<=now-release_check["observed_at"]<=300 and release_check.get("remote_id")==r["remote_id"] and release_check.get("cover_sha256")==r["cover"]["sha256"] and all(release_check.get(x) is True for x in ("studio_checks_clear","actual_hd","cover_saved","never_public_verified")),"release QA missing")
         timestamp=dt.datetime.fromtimestamp(m["publish_at"],dt.timezone.utc).isoformat().replace("+00:00","Z")
-        return {"method":"PUT","url":STATUS+"?part=status","json":{"id":r["remote_id"],"status":{"privacyStatus":"private","publishAt":timestamp,"selfDeclaredMadeForKids":m["kids"]}}}
+        cover=self.read_raw("cover:"+k,now,r["meta"]["channel"])
+        require(cover and 0<=now-cover["fetched_epoch"]<=300 and cover["response"].get("remote_id")==r["remote_id"] and cover["response"].get("cover_sha256")==r["cover"]["sha256"] and cover["response"].get("actual_saved") is True,"fresh independent saved-cover observation required")
+        stored=self.read_raw("status:"+k,now,r["meta"]["channel"])
+        require(stored and stored["fetched_epoch"]==r["observed"],"exact current status snapshot required")
+        observed=stored["response"]["status"]
+        # Omission of these writable fields resets settings in videos.update.
+        require(observed.get("license") in ("youtube","creativeCommon") and type(observed.get("embeddable")) is bool and type(observed.get("publicStatsViewable")) is bool,"missing writable status snapshot")
+        require(observed.get("selfDeclaredMadeForKids")==m["kids"] and not observed.get("publishAt"),"audience or schedule changed")
+        preserved={f:observed[f] for f in ("license","embeddable","publicStatsViewable","containsSyntheticMedia") if f in observed}
+        return {"method":"PUT","url":STATUS+"?part=status","json":{"id":r["remote_id"],"status":{**preserved,"privacyStatus":"private","publishAt":timestamp,"selfDeclaredMadeForKids":m["kids"]}}}
     def remove_video_api_data(self,channel,video_id):
         """Invoke only after exact deletion confirmation from the authorized API."""
         with self.atomic():
@@ -195,6 +221,10 @@ class Queue:
         self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     def revoke_authorization(self,channel,oauth_adapter,vault):
         """Immediately revoke through injected adapter; purge locally even on revocation error."""
+        # Fence local requests before network token revocation.
+        with self.atomic():
+            self.c.execute("INSERT OR REPLACE INTO channel_hold VALUES(?,?)",(channel,"revoked"))
+            self.c.execute("UPDATE jobs SET token=NULL,expires=NULL,state='RECONCILE',reason='authorization_removed' WHERE json_extract(meta,'$.channel')=?",(channel,))
         try:
             require(oauth_adapter.revoke(channel) is True,"token revocation acknowledgement absent")
         finally:
@@ -209,32 +239,45 @@ class Queue:
         r=self.row(k)
         require(r["state"]=="PROCESSED_PRIVATE" and r["approval"]==r["identity"] and r["observed"] is not None and 0<=now-r["observed"]<=300,"fresh processing and approval required")
         require(fingerprint(r["cp"])==r["cover"],"cover changed")
-        saved=self.read_raw("cover:"+k,now)
+        saved=self.read_raw("cover:"+k,now,r["meta"]["channel"])
         require(saved is None,"exact saved cover already observed; wait propagation, do not resend")
         from PIL import Image
         with Image.open(r["cp"]) as im:
             require(im.format in ("JPEG","PNG"),"JPEG/PNG cover")
             media_type="image/jpeg" if im.format=="JPEG" else "image/png"
         require(r["cover"]["bytes"]<=2*1024**2,"conservative cover budget")
-        return {"method":"POST","url":YT+"/upload/youtube/v3/thumbnails/set?videoId="+r["remote_id"],"file":r["cp"],"sha256":r["cover"]["sha256"],"media_type":media_type}
+        return {"method":"POST","url":YT+"/upload/youtube/v3/thumbnails/set?videoId="+r["remote_id"],"file":r["cp"],"sha256":r["cover"]["sha256"],"media_type":media_type,
+                "requires_byte_bound_read_before_dispatch":True}
+    def read_cover_for_dispatch(self,k,request,now):
+        """Adapter gets checked bytes, not a mutable path; caller must journal/dispatch immediately."""
+        current=self.thumbnail_request(k,now)
+        require(current==request,"cover request changed")
+        r=self.row(k);data=pathlib.Path(r["cp"]).read_bytes()
+        require(sha(data)==r["cover"]["sha256"] and len(data)==r["cover"]["bytes"],"cover changed before dispatch")
+        return data
     def save_raw(self,key,channel,video_id,kind,response,now):
         require(kind in ("analytics_raw","video_status","thumbnail_saved"),"only raw platform data")
+        require(isinstance(response,dict),"raw API object required")
+        if kind=="analytics_raw":
+            require(isinstance(response.get("columnHeaders"),list) and isinstance(response.get("rows",[]),list),"native analytics report shape")
         with self.atomic():
             require(not self.c.execute("SELECT 1 FROM channel_hold WHERE channel=?",(channel,)).fetchone(),"channel held")
+            old=self.c.execute("SELECT channel,video_id,kind,fetched FROM api_data WHERE key=?",(key,)).fetchone()
+            require(not old or (old["channel"],old["video_id"],old["kind"])==(channel,video_id,kind) and now>=old["fetched"],"cross-context or stale API cache update")
             self.c.execute("INSERT OR REPLACE INTO api_data VALUES(?,?,?,?,?,?)",(key,channel,video_id,kind,canonical(response),now))
     def expire_api_data(self,now):
         with self.atomic():
             # Drop remote references and hold for reconciliation; never enable reinsertion.
-            for r in self.c.execute("SELECT key,channel,video_id FROM api_data WHERE fetched<=?",(now-MAX_AGE,)).fetchall():
-                if r["video_id"]:
-                    self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='api_data_expired' WHERE remote_id=?",(r["video_id"],))
+            # A stale analytics report/cover cannot invalidate a newer video status.
+            # Only the job's own exact observation age controls its remote reference.
             self.c.execute("DELETE FROM api_data WHERE fetched<=?",(now-MAX_AGE,))
             self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='api_data_expired' WHERE observed<=?",(now-MAX_AGE,))
         self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-    def read_raw(self,key,now):
+    def read_raw(self,key,now,channel):
         self.expire_api_data(now)
         r=self.c.execute("SELECT * FROM api_data WHERE key=?",(key,)).fetchone()
         if r is None:return None
+        require(r["channel"]==channel,"API cache context mismatch")
         return {"source":"YouTube API raw response","fetched_epoch":r["fetched"],"response":json.loads(r["payload"])}
     def forget_channel(self,channel,vault,reason):
         """Local data deletion only. Caller must revoke OAuth token via Google immediately."""
@@ -245,14 +288,21 @@ class Queue:
             keys=[r[0] for r in self.c.execute("SELECT key FROM jobs WHERE json_extract(meta,'$.channel')=?",(channel,))]
             self.c.execute("DELETE FROM api_data WHERE channel=?",(channel,))
             self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='authorization_removed',approval=NULL,token=NULL,expires=NULL WHERE json_extract(meta,'$.channel')=?",(channel,))
-        for k in keys:vault.delete(k)
-        self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        failed=0
+        try:
+            for k in keys:
+                try:vault.delete(k)
+                except Exception:failed+=1
+        finally:self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        require(not failed,"secret cleanup incomplete; retry local purge before reauthorization")
     def close(self):self.c.close()
 
 def valid_url(url):
     try:
         u=urlsplit(url)
-        return u.scheme=="https" and u.netloc in ("www.googleapis.com","youtube.googleapis.com") and u.path=="/upload/youtube/v3/videos" and not u.fragment and bool(re.search(r"(?:^|&)upload_id=[A-Za-z0-9_%.-]+(?:&|$)",u.query))
+        q=parse_qs(u.query,keep_blank_values=True,strict_parsing=True)
+        ids=q.get("upload_id",[])
+        return u.scheme=="https" and u.netloc in ("www.googleapis.com","youtube.googleapis.com") and u.path=="/upload/youtube/v3/videos" and not u.fragment and len(ids)==1 and bool(re.fullmatch(r"[A-Za-z0-9_.-]+",ids[0])) and not set(q)&{"access_token","refresh_token","key","client_secret"}
     except (ValueError,TypeError):return False
 def hdr(r,n):return next((str(v) for k,v in r.get("headers",{}).items() if k.lower()==n.lower()),None)
 def ack(r,total):
@@ -276,6 +326,7 @@ def classify(r):
     if code in (401,403) and reason not in ("rateLimitExceeded","userRateLimitExceeded"):return "AUTH_HOLD"
     if code in (429,500,502,503,504) or code==403 and reason in ("rateLimitExceeded","userRateLimitExceeded"):return "RETRY"
     return "RECONCILE"
+class BudgetHold(Exception): pass
 def tick(q,k,adapter,vault,clock=time.time,max_chunks=2):
     """Injected adapter only; request(method,url,headers,body), verified_channel(),
     inventory(key) => complete/fresh/no_match, budget_allows(operation).
@@ -293,26 +344,32 @@ def tick(q,k,adapter,vault,clock=time.time,max_chunks=2):
         save(retry=n,retry_at=clock()+retry_delay(res,n,clock()),reason="transient");return r()["state"]
     def call(method,url,headers,body):
         r()
-        require(adapter.budget_allows(method) is True,"budget hold")
+        if adapter.budget_allows(method) is not True:raise BudgetHold("budget hold")
+        r()
         return adapter.request(method,url,headers,body)
     try:
         j=r();m=j["meta"];v=j["video"];total=v["bytes"]
         if adapter.verified_channel()!=m["channel"]:return hold("channel mismatch","AUTH_HOLD")
         # Recheck cover and source stat before making any external request.
-        if fingerprint(j["cp"])!=j["cover"]:return hold("cover changed")
-        try: source_range(j["vp"],v,0,min(total,CHUNK))
-        except ValueError:return hold("source changed")
+        try:
+            if fingerprint(j["cp"])!=j["cover"]:return hold("cover changed")
+            source_range(j["vp"],v,0,min(total,CHUNK))
+        except (ValueError,OSError):return hold("source/cover inaccessible or changed")
         sess=vault.get(k)
         if j["state"]=="READY":
+            if sess is not None:return hold("unexplained existing session; reconcile")
             # One whole-file readback before the first insert; subsequent chunks
             # are individually certified, without repeated whole-file hashing.
-            if fingerprint(j["vp"])!=v:return hold("source changed before insert")
+            try:
+                if fingerprint(j["vp"])!=v:return hold("source changed before insert")
+            except (ValueError,OSError):return hold("source inaccessible")
             evidence=adapter.inventory(k)
             if not all(evidence.get(x) is True for x in ("complete","fresh","no_match")):return hold("inventory incomplete/duplicate")
-            require(adapter.budget_allows("POST") is True,"budget hold")
+            if adapter.budget_allows("POST") is not True:raise BudgetHold("budget hold")
             save(state="STARTING")
             body=canonical({"snippet":{"title":m["title"],"description":m["description"],"tags":m["tags"],"categoryId":m["category"]},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":m["kids"]}}).encode()
             try:res=call("POST",BEGIN+"&notifySubscribers="+str(m["notify"]).lower(),{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(total),"X-Upload-Content-Type":"video/mp4"},body)
+            except BudgetHold:return hold("budget changed before initiation; reconcile")
             except Exception:return hold("ambiguous initiation")
             if res.get("status") not in (200,201):
                 state=classify(res);return hold("initiation failed",state if state!="RETRY" else "RECONCILE")
@@ -330,7 +387,10 @@ def tick(q,k,adapter,vault,clock=time.time,max_chunks=2):
             if st in (200,201):
                 b=res.get("body",{});rid=b.get("id",""); current=r()
                 if current["sent_end"]!=total or not isinstance(rid,str) or not VID.fullmatch(rid) or b.get("snippet",{}).get("channelId")!=m["channel"] or b.get("snippet",{}).get("title")!=m["title"] or b.get("status",{}).get("privacyStatus")!="private":return hold("ambiguous final receipt")
-                save(state="ACCEPTED_PRIVATE",remote_id=rid,confirmed=total,observed=clock(),reason=None,retry=0,retry_at=0);return "ACCEPTED_PRIVATE"
+                save(state="ACCEPTED_PRIVATE",remote_id=rid,confirmed=total,observed=clock(),reason=None,retry=0,retry_at=0)
+                try:vault.delete(k)
+                except Exception:save(reason="accepted_session_cleanup_required")
+                return "ACCEPTED_PRIVATE"
             if st==308:
                 try:n=ack(res,total)
                 except ValueError:return hold("invalid acknowledgement")
@@ -352,15 +412,17 @@ def tick(q,k,adapter,vault,clock=time.time,max_chunks=2):
             if start==total:return retry({})
             n=min(CHUNK,total-start)
             try:payload=source_range(j["vp"],v,start,n)
-            except ValueError:return hold("source block changed")
+            except (ValueError,OSError):return hold("source block changed/inaccessible")
             save(sent_end=max(j["sent_end"],start+n))
             try:res=call("PUT",sess,{"Content-Length":str(n),"Content-Type":"video/mp4","Content-Range":f"bytes {start}-{start+n-1}/{total}"},payload)
             except (OSError,TimeoutError):return retry({})
             end=apply(res)
             if end:return end
+            if r()["confirmed"]==start:return retry(res)
             if r()["retry_at"]>clock():return "ACTIVE"
-            if r()["confirmed"]==start:return retry({})
         return "ACTIVE"
+    except BudgetHold:
+        save(reason="budget paused");return r()["state"]
     finally:q.release(k,tok)
 
 def main():

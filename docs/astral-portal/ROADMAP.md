@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 18:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 18:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 18:49 ET — future cover typography and observed render progress
+
+- Owner's new thumbnail direction is **substantially larger central focal typography, visually offset to preserve the artwork**, adapted independently to each visual family. This is for future covers only; preserve existing, scheduled and currently in-flight artifacts, and do not rerender them for this typography change. Design preview is pending; no approval or rollout is claimed.
+- #154 stationary native portrait: the actual six-second preview passed with exact middle copy `1:11 mins` / `STOP SCROLLING` / `brain reset`, 144 decoded frames, 288 Hz equal-channel source, and measured render time 18.72s. The full portrait render was observed at 241 of 1,680 frames, 39.58s elapsed, with resource guard passing; the prioritized 11:11 landscape is also ongoing. Neither full output has a final QA, transfer or publication receipt. Do not infer completion from progress.
+- Existing #146 long lane: 4,180 seconds verified and the final 90-second source section rendering at this checkpoint; final master/QA unknown. Corrected Callanish was observed scheduled at 18:45 ET with HD processing complete; actual subsequent Public visibility has not been independently rechecked, so do not promote it into the verified Public total. Preserve the last independently verified release counts and status distinctions, the three-lane production order, exact native source/frequency QA, resource guards and existing future-only rules.
+
 
 ## 2026-12-28 18:47 ET — future Shorts duration display correction
 

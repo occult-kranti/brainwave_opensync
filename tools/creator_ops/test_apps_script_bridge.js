@@ -10,7 +10,14 @@ function runBridgeTests(source) {
     const api=(u,o)=>{
       requests.push({u,method:o.method||"get",headers:{...o.headers}});assert(o.followRedirects===false&&o.headers.Authorization==="Bearer mock");
       if(u.includes("/youtube/v3/channels?"))return response(200,{items:[{id:state.wrongChannel?"UC"+"Y".repeat(22):c.channel,contentDetails:{relatedPlaylists:{uploads:"PL123"}}}]});
-      if(u.includes("/youtube/v3/playlistItems?"))return response(200,{items:state.inventory.map(v=>({contentDetails:{videoId:v.id}}))});
+      if(u.includes("/youtube/v3/playlistItems?")){
+        const items=state.inventory.map((v,i)=>({id:"item"+i,contentDetails:{videoId:v.id}}));
+        if(state.repeat)items.push(items[0]);
+        if(state.drift&&state.checked)items.push(items.shift());
+        state.checked=true;
+        if(state.conflict)items[1].id=items[0].id;
+        return response(200,{items,pageInfo:{totalResults:items.length+(state.truncated?1:0)}});
+      }
       if(u.startsWith("https://www.googleapis.com/youtube/v3/videos?"))return response(200,{items:state.inventory});
       if(u.includes("/drive/v3/files/")&&u.includes("fields=")){const id=u.split("/files/")[1].split("?")[0],f=[c.video,c.cover,c.qa].find(f=>f.id===id);return response(200,{id,mimeType:!f?"application/vnd.google-apps.folder":f===c.video?"video/mp4":f===c.cover?"image/jpeg":"application/json",size:f&&String(f.size),sha256Checksum:f&&f.sha256,version:state.v,trashed:false,ownedByMe:true,shared:state.shared,parents:[c.folder],permissions:[{type:"user",role:"owner"}],capabilities:{canDownload:true}});}
       if(u.includes("receiptFileX?alt=media"))return response(200,{schema:"opensync-bridge-qa-v1",pass:!state.badQA,videoSha256:c.video.sha256,coverSha256:c.cover.sha256,sourceSha256:c.sourceHash,editionHash:c.editionHash,kind:c.kind,rendererReceiptSha256:h("f")});
@@ -33,7 +40,17 @@ function runBridgeTests(source) {
     const b=runner({computeDigest:(_,s)=>digest(s),DigestAlgorithm:{SHA_256:"sha"},Charset:{UTF_8:"utf"},formatDate:()=>"2030-01-01"},{AuthMode:{FULL:"full"},requireScopes:(mode,scopes)=>assert(!state.denied&&mode==="full"&&scopes.length===4),getOAuthToken:()=>"mock"},{fetch:api},{getUserProperties:()=>({getProperty:k=>stored[k]||null,setProperty:(k,v)=>{stored[k]=v;},getProperties:()=>({...stored})})},{getScriptLock:()=>({tryLock:()=>!state.locked,releaseLock:()=>{}})},{log:()=>{}},fakeDate,c);
     return {b,c,state,stored,requests,advance:(ms)=>now+=ms};
   };
+  function inventoryFixture(){
+    const f=fixture();
+    f.state.inventory=["abcd1234567","abcd1234568"].map(id=>({id,snippet:{title:"another",channelId:f.c.channel},status:{privacyStatus:"private"}}));
+    f.state.repeat=true;
+    return f;
+  }
   const checks={
+    "stable repeated playlist entries resolve once per video"(){const f=inventoryFixture();f.b.inspect();assert(f.requests.find(r=>r.u.includes("videos?")).u.endsWith("id=abcd1234567,abcd1234568"));},
+    "repeated playlist IDs cannot hide exact matches"(){const f=inventoryFixture();f.state.inventory[0].snippet.title=f.c.metadata.title;expectThrow(f.b.inspect);},
+    "reject changing snapshot, conflicting mapping and incomplete count"(){for(const k of ["drift","conflict","truncated"]){const f=inventoryFixture();f.state[k]=true;expectThrow(f.b.inspect);}},
+
     "deny partial grants before HTTP"(){const f=fixture();f.state.denied=true;expectThrow(f.b.approve);assert(!f.requests.length);},
     "reject configured channel substitution"(){const f=fixture();f.c.channel="UC"+"X".repeat(22);expectThrow(f.b.approve);assert(!f.requests.length);},
     "unknown inventory privacy blocks approval"(){const f=fixture();f.state.inventory=[{id:"abcd1234567",snippet:{channelId:f.c.channel,title:"other"}}];expectThrow(f.b.approve);assert(!f.state.rs);},

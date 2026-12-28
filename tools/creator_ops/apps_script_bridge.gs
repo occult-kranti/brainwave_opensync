@@ -48,18 +48,41 @@ function ocSources(c){
   ocNeed(String(ocMeta(c.qa.id).version)===out.qa,"QA envelope changed during read.");
   return out;
 }
+function ocPlaylistSnapshot(playlist){
+  const entries=[],tokens=new Set();
+  let page="",total;
+  do {
+    ocNeed(tokens.size<OC_MAX_PAGES&&!tokens.has(page),"Inventory incomplete/loop; hold.");
+    tokens.add(page);
+    const q=ocGet("/youtube/v3/playlistItems?part=id,contentDetails&maxResults=50&playlistId="+encodeURIComponent(playlist)+(page?"&pageToken="+encodeURIComponent(page):""));
+    const count=q.pageInfo&&q.pageInfo.totalResults;
+    ocNeed(Array.isArray(q.items)&&Number.isSafeInteger(count)&&count>=0&&(total===undefined||total===count),"Inventory changed or incomplete.");
+    total=count;
+    for(const item of q.items){
+      const id=item.contentDetails&&item.contentDetails.videoId;
+      ocNeed(typeof item.id==="string"&&item.id.length>0&&/^[A-Za-z0-9_-]{11}$/.test(id||""),"Missing inventory ID.");
+      entries.push([item.id,id]);
+    }
+    page=q.nextPageToken||"";
+  }while(page);
+  ocNeed(entries.length===total,"Playlist count mismatch.");
+  return entries;
+}
 function ocInventory(c,playlist){
-  const ids=[],seen=new Set(),tokens=new Set();let p="",pages=0;
-  do{ocNeed(++pages<=OC_MAX_PAGES&&!tokens.has(p),"Inventory incomplete/loop; hold.");tokens.add(p);
-    const q=ocGet("/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId="+encodeURIComponent(playlist)+(p?"&pageToken="+encodeURIComponent(p):""));ocNeed(Array.isArray(q.items),"Invalid inventory.");
-    for(const i of q.items){const id=i.contentDetails&&i.contentDetails.videoId;ocNeed(/^[A-Za-z0-9_-]{11}$/.test(id||"")&&!seen.has(id),"Duplicate/missing upload inventory ID.");seen.add(id);ids.push(id);}p=q.nextPageToken||"";
-  }while(p);
+  const entries=ocPlaylistSnapshot(playlist);
+  const ids=Array.from(new Set(entries.map(e=>e[1])));
+  const itemMap=new Map();
+  for(const [item,id] of entries){
+    ocNeed(!itemMap.has(item)||itemMap.get(item)===id,"Conflicting playlist mapping.");
+    itemMap.set(item,id);
+  }
   const hits=[];
   for(let i=0;i<ids.length;i+=50){const batch=ids.slice(i,i+50);const q=ocGet("/youtube/v3/videos?part=snippet,status&id="+batch.join(","));ocNeed(Array.isArray(q.items)&&q.items.length===batch.length,"Video inventory incomplete.");const got=new Set();
     for(const v of q.items){ocNeed(batch.includes(v.id)&&!got.has(v.id)&&v.snippet&&v.snippet.channelId===c.channel,"Video inventory ownership mismatch.");got.add(v.id);
       ocNeed(v.status&&["public","private","unlisted"].includes(v.status.privacyStatus),"Unknown inventory privacy.");const tags=v.snippet.tags||[];if(tags.includes("oc-a-"+c.video.sha256)||tags.includes("oc-e-"+c.editionHash)||v.snippet.title===c.metadata.title)hits.push(v.id);}
   }
   ocNeed(!hits.length,"A matching video/edition or exact title exists; reconcile manually.");
+  ocNeed(ocStable(ocPlaylistSnapshot(playlist))===ocStable(entries),"Inventory changed during inspection.");
   return ids.length;
 }
 function ocKV(){return PropertiesService.getUserProperties();}

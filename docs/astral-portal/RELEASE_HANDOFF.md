@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last observed: 2026-12-28 00:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-28 01:48 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 01:48 ET — Reconnected; shortest-first release restored
+
+- **Observed delivery:** cloud connection recovered at 01:44 ET after repeated preparation failures. The completed 288 Hz equal-channel Ascend Portal Short (70.000 s, intended 1:11 display) was reverified, accepted by YouTube Studio, and finished HD processing. Actual two-second cover applied. Initial platform checks remain pending; this is a private upload, not yet a public release.
+- **Recovery:** the exact 17,739,352-byte MP4 and 18,990,656-byte recovery archive are backed up privately, with matching SHA-256 and owner-only permissions verified. No existing release or original deleted.
+- **Owner priority:** Shorts plus distinct 1:11:11 and 2:22:22 long-form videos, shortest verified assets first. Parallel ordinary Studio forms only for independently verified ready assets with bandwidth available; never duplicate or bypass limits. The previous eleven-hour draft is deliberately untouched at owner direction.
+- **Next render work:** authenticated native source, frequency-specific loop and visual closure checks, actual-frame cover and media QA. Long candidates are not yet certified ready. Keep one resource-guarded heavy worker, 4 GiB available start / 3 GiB live floor; complete final checks on the uploaded Short first.
+- **Source code:** [verified cymatics production handoff](https://github.com/occult-kranti/brainwave_opensync/tree/feat/cymatics-production-handoff-20261228/publishing/cymatics-production), source-only branch, 35 files checked. Dashboard updated from observed state, no inference from elapsed time.
 
 ## 2026-12-28 00:47 ET — Eleven-hour processing and renewed Shorts queue
 

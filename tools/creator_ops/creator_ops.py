@@ -128,6 +128,8 @@ class Queue:
                 return None
             if r["token"] is not None or r["state"] not in ("READY","ACTIVE","STARTING") or r["retry_at"]>now:return None
             require(r["approval"]==r["identity"] and r["qa"],"approval missing")
+            if self.c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mutation_journal'").fetchone():
+                if self.c.execute("SELECT 1 FROM mutation_journal j JOIN jobs p ON p.key=j.job_key WHERE json_extract(p.meta,'$.channel')=? AND j.phase IN ('STARTED','DISPATCHING','READBACK_REQUIRED','API_ACK_WAIT_STUDIO')",(r["meta"]["channel"],)).fetchone():return None
             other=self.c.execute("SELECT 1 FROM jobs WHERE key!=? AND json_extract(meta,'$.channel')=? AND (token IS NOT NULL OR state IN ('STARTING','ACTIVE','RECONCILE','QUOTA_HOLD','AUTH_HOLD'))",(k,r["meta"]["channel"])).fetchone()
             if other:return None
             tok=uuid.uuid4().hex;self.c.execute("UPDATE jobs SET token=?,expires=? WHERE key=?",(tok,now+ttl,k));return tok
@@ -184,7 +186,7 @@ class Queue:
         """Owner explicitly reviews revised timing for a never-public processed private job."""
         with self.atomic():
             r=self.row(k)
-            require(r["state"]=="PROCESSED_PRIVATE" and not r["ever_public"] and r["token"] is None,"schedule revision unsafe")
+            require(r["state"]=="PROCESSED_PRIVATE" and not r["ever_public"] and r["token"] is None and r["reason"]!="accepted_session_cleanup_required","schedule revision unsafe")
             require(type(new_epoch) is int and 60<=new_epoch-now<=600,"owner timing window")
             m=dict(r["meta"],publish_at=new_epoch); identity=approval_identity(m,r["video"],r["cover"])
             require(identity==exact_identity,"explicit revised timing approval required")
@@ -210,6 +212,8 @@ class Queue:
         """Invoke only after exact deletion confirmation from the authorized API."""
         with self.atomic():
             self.c.execute("DELETE FROM api_data WHERE channel=? AND video_id=?",(channel,video_id))
+            if self.c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mutation_journal'").fetchone():
+                self.c.execute("UPDATE mutation_journal SET remote_id='',payload=NULL,request_digest='',phase='EXPIRED_HOLD' WHERE remote_id=? AND job_key IN (SELECT key FROM jobs WHERE json_extract(meta,'$.channel')=?)",(video_id,channel))
             self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='remote_deleted' WHERE remote_id=? AND json_extract(meta,'$.channel')=?",(video_id,channel))
         self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     def delete_owner_queue(self,channel,vault):
@@ -271,6 +275,8 @@ class Queue:
             # A stale analytics report/cover cannot invalidate a newer video status.
             # Only the job's own exact observation age controls its remote reference.
             self.c.execute("DELETE FROM api_data WHERE fetched<=?",(now-MAX_AGE,))
+            if self.c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mutation_journal'").fetchone():
+                self.c.execute("UPDATE mutation_journal SET remote_id='',payload=NULL,request_digest='',phase='EXPIRED_HOLD' WHERE updated<=? AND phase!='EXPIRED_HOLD'",(now-MAX_AGE,))
             self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='api_data_expired' WHERE observed<=?",(now-MAX_AGE,))
         self.c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     def read_raw(self,key,now,channel):
@@ -287,6 +293,8 @@ class Queue:
             self.c.execute("INSERT OR REPLACE INTO channel_hold VALUES(?,?)",(channel,reason))
             keys=[r[0] for r in self.c.execute("SELECT key FROM jobs WHERE json_extract(meta,'$.channel')=?",(channel,))]
             self.c.execute("DELETE FROM api_data WHERE channel=?",(channel,))
+            if self.c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mutation_journal'").fetchone():
+                self.c.execute("DELETE FROM mutation_journal WHERE job_key IN (SELECT key FROM jobs WHERE json_extract(meta,'$.channel')=?)",(channel,))
             self.c.execute("UPDATE jobs SET remote_id=NULL,observed=NULL,state='RECONCILE',reason='authorization_removed',approval=NULL,token=NULL,expires=NULL WHERE json_extract(meta,'$.channel')=?",(channel,))
         failed=0
         try:

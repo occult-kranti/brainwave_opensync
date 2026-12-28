@@ -28,3 +28,7 @@ Run python test_cover_v6.py. Optional authorized real-source and proof fixture e
 ### V8: adjacent duration + conditional creator ad badge
 
 `sand_cover_v8.py` places a large divine-duration pill beside the main Hz, with MINS/HOURS inside and responsive frequency type sizing for longer values. A separate badge directly below says NO ADS ADDED only when `--creator-no-ads-evidence` supplies a current creator attestation; absent evidence, the badge is omitted. This is not a statement that the platform serves no ads. The receipt retains the attestation, badge geometry, and an explicit false platform-ads guarantee. Source and color checks remain from V7. Run `python -m unittest test_cover_v8` for layout and evidence gates.
+
+### V9: balanced placement and spacing
+
+`sand_cover_v9.py` improves the V8 layout with balanced outer margins, centered original plate placement in the right half, aligned left grid, breathing room between headings/metadata and a compact separately verified duration/ad-badge pair. Keep the preset label distinct from the main Hz headline. Two exact source fixtures, 528 Hz at 22:22 and 136.1 Hz OM at 33:33, have been visually checked at 320 px with source frequency and duration verification. Supply creator no-inserted-ad attestation per item; when absent, leave the badge off. Use `python -m unittest test_cover_v9`.

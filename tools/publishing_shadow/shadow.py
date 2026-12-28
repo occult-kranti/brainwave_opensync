@@ -18,6 +18,7 @@ sys.path.insert(0,str(P/"pinned"))
 from scheduler import Scheduler,Policy,Resources,snapshot,check,hexsha,canonical,digest,validate_spec
 from audit_receipts import audit
 from portrait_excerpt import route as portrait_route
+from heading_slots import HeadingSlots
 
 def receipt(label,**kw):return {"receipt_sha256":digest({"label":label,**kw}),**kw}
 def fixture():

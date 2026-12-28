@@ -9,13 +9,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",required=True);p.add_argument("--job",required=True)
     mode=p.add_mutually_exclusive_group();mode.add_argument("--dry-run",action="store_true");mode.add_argument("--live",action="store_true")
     p.add_argument("--approval");p.add_argument("--config");p.add_argument("--provenance");p.add_argument("--release-check")
-    p.add_argument("--renderer-receipt");p.add_argument("action",choices=["probe","upload","inspect","cover","schedule","reconcile-schedule","reconcile-cover"])
+    p.add_argument("--renderer-receipt");p.add_argument("--technical-only",action="store_true");p.add_argument("action",choices=["probe","upload","inspect","cover","schedule","reconcile-schedule","reconcile-cover"])
     a=p.parse_args();q=Queue(a.db)
     try:
         r=q.row(a.job)
         if a.action=="probe":
             require(a.renderer_receipt,"renderer receipt required")
-            print(json.dumps(probe(r,read(a.renderer_receipt)),indent=2));return
+            print(json.dumps(probe(r,read(a.renderer_receipt),release_evidence=not a.technical_only),indent=2));return
         if not a.live:
             print(json.dumps({"mode":"DRY_RUN_NO_NETWORK_OR_SECRETS","action":a.action,"state":r["state"],"job":r["key"],"exact_identity":r["identity"],"approval_present":r["approval"]==r["identity"]},indent=2));return
         require(a.approval and a.config,"explicit live approval and owner config required")

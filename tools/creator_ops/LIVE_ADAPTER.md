@@ -37,3 +37,7 @@ No actual network invocation is necessary to inspect the queue. Only the owner (
 - [FFprobe documentation](https://ffmpeg.org/ffprobe.html), [FFmpeg command documentation](https://ffmpeg.org/ffmpeg.html), [Python HTTPS client](https://docs.python.org/3/library/http.client.html), [Python keyring](https://keyring.readthedocs.io/en/latest/)
 
 The public vidIQ client was reviewed in phase 1; no proprietary code or hosted backend is used. Preserve raw platform metrics only, no API-derived proprietary scores or volume predictions.
+
+## Owner setup helper checkpoint
+
+[OAUTH_SETUP.md](OAUTH_SETUP.md) provides the exact owner-operated PKCE/loopback consent path. `oauth_setup.py` defaults to explain-only; owner `--live-consent` is separate from an actual uploader invocation. The initial grant requests only read/upload. For a media candidate with technical proof but no confirmed rights/current inventory, use `live_ops.py ... --renderer-receipt receipt.json --technical-only probe`: it performs actual local decode but keeps release evidence false so the queue cannot become READY. No actual account authorization was attempted.

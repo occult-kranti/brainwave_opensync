@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last observed: 2026-12-27 23:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-28 00:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 00:47 ET — Eleven-hour processing and renewed Shorts queue
+
+- **Verified upload milestone:** fresh exact video details at 00:24 ET show “Processing will begin shortly” and SD processing rather than a transfer percentage. The single 15.137 GB upload has reached processing; still a private draft, approved title/description, not-made-for-kids setting and uploaded thumbnail saved. HD, claims/checks and release remain pending. No duplicate upload or cancellation.
+- **Owner 00:45:** resume rendering other videos and posting Shorts while the long video processes. The verified 288 Hz Short is first; another cloud connection attempt failed at 00:50 ET, so no new publication or render is claimed. Retain the approved native master and recovery archive; normal channel limit and release gates apply. Monitor the existing long draft to HD/check clearance and schedule a near-term Premiere only when actually ready. Single-file Drive fallback remains conditional on real terminal upload failure and available storage/authorized transfer.
+- **Production:** 288 Hz native equal-channel Ascend Short remains QA-ready, with actual 70.000s/1,680 distinct frames, 1080×1920/24 fps and exact source comparison; actual cover t2. Future Shorts use permanent main center STOP SCROLLING with separate duration and fade 4–10s. Next unique native source candidates 0.5 Hz difference, 340 Hz and 312 Hz. One heavy worker under unchanged memory/disk gates, V2 renderer verified for this source only; no new vocals or source reconstruction. Keep 10 Shorts priority; 15 long-form plans remain staged pending readiness. Matrix 34/70 Public plus four distinct extra Shorts from the previous batch; no new public count claimed.
 
 ## 2026-12-27 23:47 ET — Sole eleven-hour upload priority
 

@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 02:48 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 03:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 03:47 ET — Dedicated rendering, creator-operations review
+
+- **Release order:** target at least one distinct Short and one long-form release per hour when actual QA, channel availability and limits permit. Use separate eligible upload forms; schedule only 1–10 minutes ahead. No duplicate or cooldown/auth bypass; existing eleven-hour draft remains untouched.
+- **Production separation:** independent native render workspace preflight passed (15.8 GiB available RAM, 29.8 GiB disk, four-core CPU quota). A 44.2 MB portable source/renderer kit passed ZIP integrity, checksum, fresh-extraction setup and 9/9 logic tests. It was delivered, and the worker is active. First is 312 Hz equal-channel 2:22 Short, then 15 priority long editions (0.5 Hz Hollow Coil, 288 Hz Ascend and 340 Hz bright Blue Drift, each 1:11:11 to 5:55:55). Actual source-specific loop and output QA still required; no new READY or Public result asserted.
+- **Sand:** permanent-density feeder source and six synthetic tests are [available on the isolated branch](https://github.com/occult-kranti/brainwave_opensync/tree/feat/cymatics-balanced-feeder-20261228/publishing/cymatics-production/balanced_feeder); incoming fine grains invisibly replace old grains without accumulation. Native visual canary still required. Preserve original approved optical design.
+- **Cleanup:** three recently verified public Shorts remain public. Exact media backups were reclaimed after verification, plus five older verified public long-form local exports (2,961,394,495 bytes). Source audio, loop components, covers, QA, unposted media and retained dependencies remain protected.
+- **Independent creator operations:** documented [vidIQ public client/workflows](https://github.com/vid-io/vidiq-mcp/tree/24d8b0793643a22a384b3acc43c0c4fe53219f9f) inform an original source-only prototype on [creator-ops branch](https://github.com/occult-kranti/brainwave_opensync/tree/feat/opensync-creator-ops-20261228). The proprietary hosted backend is not available. First 22 offline tests passed; five independent critical code-review rounds found actionable queue, transport, publication verification, privacy, analytics and credential-lifecycle defects. Remediation and final regression proof are underway, not live or production-ready. Use official YouTube APIs and raw analytics, not invented third-party scores; no new paid service, no live API upload, no credentials in code.
 
 ## 2026-12-28 02:48 ET — Three Shorts public; measured render performance and cleanup
 

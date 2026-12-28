@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 17:57 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 18:23 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 18:23 ET — verified public 11-hour Sacral release
+
+- **44 ordinary Public (35 HD, 9 SD) plus one separate 11-hour Public HD release: 45 verified Public total (36 HD, 9 SD).** Independent Studio verification for [7 Hz Sacral Ascend — 417/424 Hz, 11:11:11](https://youtu.be/YVV3D_nKofs) confirms actual Public visibility, both SD and HD processing complete, no current notices, the correct cover, and adult-audience setting. Playback was checked at 00:00:04, 05:37:41 and 10:50:45. This supersedes the preceding visibility/processing-pending checkpoint. No independent post-upload stereo capture or remote full-file checksum is claimed.
+- The first actual zero-credit physical 11-hour transfer succeeded through the supported vidIQ local-file private-import workflow after exact local physical master validation: 3,803,951,665 bytes, SHA-256 `be099a23bf3b4950771dca439dae60b825cd55963e99fa54dfe2d943165629e4`, 40,270 encoded seconds, 966,480 decoded video frames; Studio displays 11:11:11. Provider confirmed zero credits. Preserve the release receipt and native source/QA; do not submit a duplicate. Any future deletion of redundant files follows exact dependency checks and the owner's cleanup policy; this checkpoint itself authorizes no deletion.
+- The bounded Gold Coil portrait source-only checkpoint is [fcbdd0d](https://github.com/occult-kranti/brainwave_opensync/blob/fcbdd0d29303e59150060d9973ef705d2d61874d/publishing/bounded-native-portrait/MEASURED_QA.md). Actual #145 native 225 Hz equal-channel 43-second encoded 720×1280/24fps Short passed 1,032-frame decode, five spectral windows, source waveform correlation 0.9999922885 on both channels, and 7/7 media-free tests. Intended 44-second display is not a publication claim. Bounded observed peak Node/FFmpeg RSS 220,200,960/182,915,072 bytes; the unchanged measured RAM floor was maintained. No source media or final MP4 is included in the source-only branch; no live upload or publication was performed by the adapter.
+- Continue distinct long and short rotation: existing 0.5× calibrated sand-plate base long-form and 2× Shorts motion unchanged, future duration and family/color rotation unchanged. Existing disk/RAM guards, native reference frequency/phase QA, no new vocals or spending, distinct-edition checks, and supported authorized transport remain mandatory. Never repost the confirmed 11-hour release or infer platform visibility from transfer acceptance alone.
+
 
 ## 2026-12-28 17:57 ET — physical 11-hour transfer resolved; visibility verification pending
 

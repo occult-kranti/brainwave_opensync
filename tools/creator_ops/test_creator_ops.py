@@ -226,7 +226,7 @@ class Tests(unittest.TestCase):
         a=self.fake();self.assertEqual(tick(self.q,self.k,a,self.vault,self.clock),"RECONCILE");self.assertFalse(a.calls)
     def test_database_permissions(self):
         self.assertEqual(self.db.stat().st_mode&0o777,0o600)
-        p=self.db.parent/"public";p.mkdir(mode=0o755)
+        p=self.db.parent/"public";p.mkdir(mode=0o755);p.chmod(0o755)  # independent of restrictive umask
         with self.assertRaises(ValueError):Queue(p/"bad.sqlite")
     def test_same_session_reconcile_requires_exact_receipt(self):
         self.ready();a=self.fake("partial");tick(self.q,self.k,a,self.vault,self.clock)

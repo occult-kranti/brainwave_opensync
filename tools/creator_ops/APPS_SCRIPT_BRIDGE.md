@@ -7,6 +7,35 @@ The existing saved Apps Script uploader was inspected read-only: it has a fixed 
 
 Apps Script issues an authorization token to the owner-run script itself, using the project's configured scopes. No desktop client JSON or token export is needed. This does not avoid YouTube feature, policy, channel, API or Apps Script quotas. The owner must consent in Google's own interface. No standalone web app, network-facing token proxy, or automatic trigger is included.
 
+## First action only — verify identity without a job
+
+In the existing publishing account open [Apps Script](https://script.google.com/home) and identify the exact owner-only project. Check ownership, editors, source (including top-level initializers), triggers, enabled services and existing scopes before saving or running anything. A shared .gs text file is not a project. Never run the old initializer or queue. Stop if the project cannot be verified.
+
+If the reviewed project already has the YouTube v3 advanced service and youtube.readonly, add only [owner_probe.gs](owner_probe.gs) as a separate file. Select **ocCheckOwnerChannel** explicitly and run once. It uses [channels.list with mine=true](https://developers.google.com/youtube/v3/docs/channels/list) and asks for no Drive, upload or token access. Google consent is project-wide. Decline unexpected grants. Only accept the single result `READ_ONLY_CHANNEL_MATCH UCm0mv4hgDkccJnxmzWqUQPw`. This proves the channel match only.
+
+If legacy code or grants prevent isolation, the owner can instead run this check in a blank private standalone Apps Script project with [the probe-only manifest](owner_probe.manifest.json) as appsscript.json and just the probe file. Never replace a legacy manifest. No deployment or trigger. Adding the [advanced service](https://developers.google.com/apps-script/guides/services/advanced) enables the API automatically on an Apps Script default project. A standard project needs the API enabled already. Stop on policy, access or quota refusal. Consent and quota belong to the selected project. Never rotate projects to bypass restrictions.
+
+## Later queue handoff — only after exclusive release ownership
+
+Use the reviewed owner project with YouTube v3 and Drive v3 enabled and the four explicit scopes below. [Granular consent](https://developers.google.com/apps-script/concepts/scopes) is checked before inspection and transfer. Keep the bridge disabled during other publishing. The probe manifest alone cannot authorize transfer.
+
+For an approved local Creator Ops job use the Python API below instead of hand-editing the job in step 4. It supports private-only category 22, notifications off, with exact provenance tags already approved. Verify source, QA envelope, quota, absence of a pending direct session and exclusive control across Studio, vidIQ, direct and legacy routes before attesting. The queue cannot observe those external routes. Use the actual UTC epoch in milliseconds of reconciliation (within five minutes).
+
+```python
+from bridge_queue import reserve, accept
+from creator_ops import canonical
+
+config = reserve(q, job_key, identity=approved_identity,
+                 drive=private_ids,  # folder, video, cover, qa
+                 envelope=reviewed_envelope_path.read_bytes(),
+                 reconciled_ms=inventory_time_ms, exclusive_clear=owner_confirmed)
+# Privately retain canonical(config) and use that exact JSON as OC_CONFIG.
+# After step 8 and independent owner verification of the exact private video only:
+accept(q, job_key, readback_dict, owner_verified=owner_verified)
+```
+
+Reservation places the row in RECONCILE with its config digest before returning. Direct transfers on that channel remain blocked until matching private readback. Preserve the exact config offline. A lost config, stale reservation, failed upload or ambiguous receipt requires manual reconciliation. Never reset or recreate the row. The editor readback is an owner attestation, not a signed API response. Acceptance records ACCEPTED_PRIVATE only. No public release, processing confirmation or automatic scheduler is included.
+
 ## Owner setup
 1. Open the existing owner-only Apps Script project at [Apps Script](https://script.google.com/home), not a public copy. Ensure project editors and the queue artifact folder are owner-only. Do not modify or start old scheduled releases; confirm old uploader and every other route (Studio/direct adapter/vidIQ) are not uploading this exact edition. If this cannot be proven, stop. Existing project OAuth may still prompt for additional permissions.
 2. Add a separate script file with the contents of `apps_script_bridge.gs`. Keep its `oc*` names independent; do not replace legacy code or manifest. Inspect the existing manifest scopes, preserving required old scopes; the new bridge needs `https://www.googleapis.com/auth/script.external_request`, `https://www.googleapis.com/auth/drive.readonly`, `https://www.googleapis.com/auth/youtube.readonly`, and `https://www.googleapis.com/auth/youtube.upload`. Do not add broad write scopes for the bridge. Existing project service/API authorization and Google-managed project eligibility must be verified in the editor; no new paid service or separate Cloud project is needed for this approach.
@@ -29,7 +58,7 @@ Use actual millisecond UTC epoch for the current completed manually reconciled i
 - UserProperties holds the resumable session server-side, associated with exact job digest; script project access must remain private. Keep session/property exports, configuration, real IDs and media out of Git and logs. On final accepted receipt the session URL is removed. Ambiguous/held sessions are preserved privately for manual reconciliation and are never reused across jobs. No network or API token logs.
 - A 30MB Short can fit in a few invocations. Large long-form products require many owner-driven resumptions and verification of actual Apps Script runtime/quota; the desktop adapter or existing Studio route is preferable. No compression changes or render workaround is claimed. Server transport is not permission bypass. No live cloud/browser deployment was possible for this checkpoint.
 - Exact cross-route identity depends on local inventory and approved provenance; YouTube API tags/title are not a byte digest of historical unmarked videos. Incomplete or uncertain evidence blocks. Project-level quota and channel-level posting limitations apply across routes.
-- Tests in `test_apps_script_bridge.js` execute the real bridge source in isolated JS with fake Apps Script service objects, deterministic fake digest and mock HTTP only. SHA-256 implementation itself is delegated to Apps Script Utilities. Node command: `node tools/creator_ops/test_apps_script_bridge.js`. During this checkpoint hosted V8 ran the same harness because cloud computer attachment failed; no actual Node process or Google service was exercised.
+- Tests in `test_apps_script_bridge.js` execute the real bridge source in isolated JS with fake Apps Script service objects, deterministic fake digest and mock HTTP only. SHA-256 implementation itself is delegated to Apps Script Utilities. Node command: `node tools/creator_ops/test_apps_script_bridge.js`. Run from the repository root under Node with the repository ES module settings. Python queue tests run via `python -m unittest discover -s tools/creator_ops`.
 
 ## Primary documentation
 - [Apps Script OAuth token](https://developers.google.com/apps-script/reference/script/script-app#getOAuthToken())

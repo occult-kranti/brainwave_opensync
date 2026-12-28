@@ -11,7 +11,7 @@ function ocId(x){return /^[A-Za-z0-9_-]{10,128}$/.test(x||"");}
 function ocDigest(s){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,s,Utilities.Charset.UTF_8).map(b=>("0"+((b+256)%256).toString(16)).slice(-2)).join("");}
 function ocStable(x){if(Array.isArray(x))return "["+x.map(ocStable).join(",")+"]"; if(x!==null&&typeof x==="object")return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+ocStable(x[k])).join(",")+"}";return JSON.stringify(x);}
 function ocValidate(c){
-  ocNeed(c&&/^UC[A-Za-z0-9_-]{22}$/.test(c.channel)&&ocId(c.folder)&&ocHex(c.editionHash)&&ocHex(c.sourceHash),"Exact channel/folder/source/edition required.");
+  ocNeed(c&&c.channel==="UCm0mv4hgDkccJnxmzWqUQPw"&&ocId(c.folder)&&ocHex(c.editionHash)&&ocHex(c.sourceHash),"Exact channel/folder/source/edition required.");
   ocNeed(c.reconciled===true&&Number.isSafeInteger(c.reconciledAt)&&Date.now()-c.reconciledAt>=0,"Owner Studio/queue cross-route reconciliation required.");
   ocNeed(c.rightsApproved===true&&c.qaApproved===true,"Owner rights and QA required.");
   for(const k of ["video","cover","qa"]){const f=c[k];ocNeed(f&&ocId(f.id)&&ocHex(f.sha256)&&Number.isSafeInteger(f.size)&&f.size>0,"Exact artifact receipts required.");}
@@ -28,7 +28,7 @@ function ocHeader(r,k){const h=r.getAllHeaders();const names=Object.keys(h).filt
 function ocSession(url){if(typeof url!=="string"||!/^https:\/\/(?:www\.googleapis\.com|youtube\.googleapis\.com)\/upload\/youtube\/v3\/videos\?/.test(url))return false;const q=url.split("?");if(q.length!==2||url.includes("#"))return false;let ids=0;for(const kv of q[1].split("&")){const m=/^(upload_id|uploadType|part)=([A-Za-z0-9_.,%~-]+)$/.exec(kv);if(!m)return false;if(m[1]==="upload_id")ids++;}return ids===1;}
 function ocRequest(path, method, headers, payload, type){
   const u=path.startsWith("/")?OC_API+path:path;
-  ocNeed(/^https:\/\/www\.googleapis\.com\/(?:drive\/v3\/(?:files|about)(?:[/?]|$)|youtube\/v3\/(?:channels|playlistItems|videos)(?:[/?]|$)|upload\/youtube\/v3\/videos\?uploadType=resumable&part=snippet%2Cstatus$)/.test(u)||ocSession(u),"API destination denied.");
+  ocNeed(/^https:\/\/www\.googleapis\.com\/(?:drive\/v3\/(?:files|about)(?:[/?]|$)|youtube\/v3\/(?:channels|playlistItems|videos)(?:[/?]|$)|upload\/youtube\/v3\/videos\?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false$)/.test(u)||ocSession(u),"API destination denied.");
   const o={method:method||"get",headers:Object.assign({},headers||{},{Authorization:"Bearer "+ScriptApp.getOAuthToken()}),muteHttpExceptions:true,followRedirects:false,validateHttpsCertificates:true};
   if(payload!==undefined)o.payload=payload;if(type)o.contentType=type;
   try{return UrlFetchApp.fetch(u,o);}catch(e){ocFail("Transport interrupted; preserve ledger, do not restart.");}
@@ -57,7 +57,7 @@ function ocInventory(c,playlist){
   const hits=[];
   for(let i=0;i<ids.length;i+=50){const batch=ids.slice(i,i+50);const q=ocGet("/youtube/v3/videos?part=snippet,status&id="+batch.join(","));ocNeed(Array.isArray(q.items)&&q.items.length===batch.length,"Video inventory incomplete.");const got=new Set();
     for(const v of q.items){ocNeed(batch.includes(v.id)&&!got.has(v.id)&&v.snippet&&v.snippet.channelId===c.channel,"Video inventory ownership mismatch.");got.add(v.id);
-      const tags=v.snippet.tags||[];if(tags.includes("oc-a-"+c.video.sha256)||tags.includes("oc-e-"+c.editionHash)||v.snippet.title===c.metadata.title)hits.push(v.id);}
+      ocNeed(v.status&&["public","private","unlisted"].includes(v.status.privacyStatus),"Unknown inventory privacy.");const tags=v.snippet.tags||[];if(tags.includes("oc-a-"+c.video.sha256)||tags.includes("oc-e-"+c.editionHash)||v.snippet.title===c.metadata.title)hits.push(v.id);}
   }
   ocNeed(!hits.length,"A matching video/edition or exact title exists; reconcile manually.");
   return ids.length;
@@ -69,7 +69,11 @@ function ocSave(h,s){ocKV().setProperty(ocKey(h),JSON.stringify(s));}
 function ocLocked(fn){const l=LockService.getScriptLock();ocNeed(l.tryLock(1000),"Bridge busy; do not run concurrently.");try{return fn();}finally{l.releaseLock();}}
 function ocNow(){return Date.now();}
 function ocFresh(c){ocNeed(Date.now()-c.reconciledAt<=3600000,"Fresh owner Studio/queue reconciliation required.");}
+function ocRequireScopes(){
+  ScriptApp.requireScopes(ScriptApp.AuthMode.FULL, ["script.external_request","drive.readonly","youtube.readonly","youtube.upload"].map(s=>"https://www.googleapis.com/auth/"+s));
+}
 function ocInspect(c){
+  ocRequireScopes();
   ocFresh(c);const h=ocValidate(c),playlist=ocChannel(c),sources=ocSources(c),count=ocInventory(c,playlist);
   return {h,channel:c.channel,sources,inventoryCount:count,approval:"PRIVATE UPLOAD "+h};
 }
@@ -90,13 +94,13 @@ function ocRunPrivateUpload(){return ocLocked(function(){
   if(s.state==="ACCEPTED"||s.state==="HOLD")return s.state;
   ocNeed(ocNow()-s.at>=0&&ocNow()-s.at<72*3600000,"Approval expired; manual reconciliation required.");
   if(s.retryAt&&ocNow()<s.retryAt)return "RETRY_OWNER_LATER";
-  const playlist=ocChannel(c);ocNeed(ocStable(ocSources(c))===ocStable(s.sources),"Source receipt changed.");
+  ocRequireScopes();const playlist=ocChannel(c);ocNeed(ocStable(ocSources(c))===ocStable(s.sources),"Source receipt changed.");
   if(s.state==="APPROVED"){
      ocFresh(c);ocInventory(c,playlist);ocNeed(!s.session,"Unexpected old session.");
      const day=Utilities.formatDate(new Date(),"America/Los_Angeles","yyyy-MM-dd"),quotaKey="oc.bridge.quota."+day,used=Number(ocKV().getProperty(quotaKey)||"0");ocNeed(Number.isInteger(used)&&used>=0&&used<10,"Local ten-insert daily ceiling reached; no bypass.");ocKV().setProperty(quotaKey,String(used+1));
      // Write intent BEFORE network dispatch. A crash/ambiguous POST never re-inserts.
      s.state="INIT_DISPATCHING";ocSave(h,s);
-     const r=ocRequest("/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus","post",{"X-Upload-Content-Length":String(c.video.size),"X-Upload-Content-Type":"video/mp4"},JSON.stringify({snippet:{title:c.metadata.title,description:c.metadata.description,tags:c.metadata.tags,categoryId:"22"},status:{privacyStatus:"private",selfDeclaredMadeForKids:c.metadata.madeForKids}}),"application/json");
+     const r=ocRequest("/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus&notifySubscribers=false","post",{"X-Upload-Content-Length":String(c.video.size),"X-Upload-Content-Type":"video/mp4"},JSON.stringify({snippet:{title:c.metadata.title,description:c.metadata.description,tags:c.metadata.tags,categoryId:"22"},status:{privacyStatus:"private",selfDeclaredMadeForKids:c.metadata.madeForKids}}),"application/json");
      if(![200,201].includes(r.getResponseCode()))return ocHold(h,s,"INIT_REFUSED_OR_AMBIGUOUS");
      const u=ocHeader(r,"Location");if(!ocSession(u))return ocHold(h,s,"INVALID_SESSION");s.session=u;s.state="ACTIVE";ocSave(h,s);
   }
@@ -114,4 +118,4 @@ function ocRunPrivateUpload(){return ocLocked(function(){
     const status=ocApply(c,h,s,r,end+1,true);if(status!=="ACTIVE")return status;
   }return "ACTIVE_CONTINUE_OWNER";
 });}
-function ocReadback(){const c=OC_CONFIG,h=ocValidate(c),s=ocLoad(h);ocNeed(s&&s.state==="ACCEPTED","No accepted private receipt.");ocChannel(c);const q=ocGet("/youtube/v3/videos?part=snippet,status,processingDetails&id="+s.videoId);ocNeed(q.items&&q.items.length===1&&q.items[0].id===s.videoId&&q.items[0].snippet.channelId===c.channel,"Exact readback unavailable.");const v=q.items[0];return {id:v.id,privacy:v.status.privacyStatus,uploadStatus:v.status.uploadStatus,processing:v.processingDetails&&v.processingDetails.processingStatus,metadataExact:v.snippet.title===c.metadata.title&&v.snippet.description===c.metadata.description&&ocStable((v.snippet.tags||[]).slice().sort())===ocStable(c.metadata.tags.slice().sort())};}
+function ocReadback(){const c=OC_CONFIG,h=ocValidate(c),s=ocLoad(h);ocNeed(s&&s.state==="ACCEPTED","No accepted private receipt.");ocChannel(c);const q=ocGet("/youtube/v3/videos?part=snippet,status,processingDetails&id="+s.videoId);ocNeed(q.items&&q.items.length===1&&q.items[0].id===s.videoId&&q.items[0].snippet.channelId===c.channel,"Exact readback unavailable.");const v=q.items[0];const receipt={digest:h,channel:c.channel,id:v.id,privacy:v.status.privacyStatus,uploadStatus:v.status.uploadStatus,processing:v.processingDetails&&v.processingDetails.processingStatus,metadataExact:!v.status.publishAt&&v.snippet.categoryId==="22"&&v.status.selfDeclaredMadeForKids===c.metadata.madeForKids&&v.snippet.title===c.metadata.title&&v.snippet.description===c.metadata.description&&ocStable((v.snippet.tags||[]).slice().sort())===ocStable(c.metadata.tags.slice().sort())};console.log(JSON.stringify(receipt));return receipt;}

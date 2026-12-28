@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-27 21:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-27 22:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-27 22:47 ET — Owner-approved cancellation pending connection recovery
+
+- **Latest owner decision:** explicitly cancel the pending eleven-hour draft even if the status still says uploading. This supersedes the earlier conditional stop-only instruction for this exact draft. Preserve the original validated master and cover, verify the draft identity and cancellation before any retry, and never delete a published edition or source. If the action cannot be completed, report the blocker; do not circumvent controls.
+- **Observed state:** the cloud recovered at 22:29 ET; at 22:30 the same draft still showed 18% / 24-minute estimate, with no terminal error. A new connection attempt following the owner's approval failed at 22:49 ET. Cancellation is **authorized but not verified**. No new transfer initiated; eight prior Shorts remain the last verified new Public results. Matrix 34/70 (25 Shorts, nine longs), four additional distinct excerpts tracked separately.
+- **Shorts first:** the next ten distinct Shorts precede the isolated eleven-hour reattempt; the fifteen ordinary longs remain deferred. The cloud's initial recovery showed 6.6 GiB available, but the optimized 288 Hz canary's actual launch preflight measured only 3.16 GiB, below the mandatory 4 GiB starting threshold. It exited before materializing media. Maintain the exact 3 GiB runtime floor and 1 GiB single-worker cap and re-evaluate only when stable. No other new ready assets; four native source candidates preserved.
+- **Next:** recover access without overlapping attempts, cancel and verify only the approved unpublished transfer, then render and post the Shorts batch once QA passes. Test the long transfer alone afterward if bandwidth is limiting. Continue native source and exact AV verification, duration-specific opening-frame covers, approved color/visual settings, accurate mode/Hz, no new vocals, no giant staging or unverified cleanup. No platform-limit or authentication bypass.
 
 ## 2026-12-27 21:47 ET — Shorts-first queue and transfer isolation
 

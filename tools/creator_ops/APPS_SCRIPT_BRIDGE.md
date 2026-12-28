@@ -68,3 +68,7 @@ Use actual millisecond UTC epoch for the current completed manually reconciled i
 - [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas)
 - [YouTube video insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
 - [YouTube developer policies](https://developers.google.com/youtube/terms/developer-policies)
+
+### Unconfigured installation check
+
+With OC_CONFIG null and OC_APPROVAL empty run only `ocBridgeReadOnlyCheck`. It checks required scopes, exact channel and empty-job rejection, then reads Drive folder and JSON metadata. Only aggregate owner-private name matches are logged. Filename counts are discovery hints, never proof of approval or a complete job. No file content, session, upload, approval, scheduling or trigger is accessed by this check. For an actual reserved and independently approved config the GET-only entry point is `ocAuthorizeAndInspect`.

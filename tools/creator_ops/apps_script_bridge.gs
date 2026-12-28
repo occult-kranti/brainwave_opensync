@@ -119,3 +119,37 @@ function ocRunPrivateUpload(){return ocLocked(function(){
   }return "ACTIVE_CONTINUE_OWNER";
 });}
 function ocReadback(){const c=OC_CONFIG,h=ocValidate(c),s=ocLoad(h);ocNeed(s&&s.state==="ACCEPTED","No accepted private receipt.");ocChannel(c);const q=ocGet("/youtube/v3/videos?part=snippet,status,processingDetails&id="+s.videoId);ocNeed(q.items&&q.items.length===1&&q.items[0].id===s.videoId&&q.items[0].snippet.channelId===c.channel,"Exact readback unavailable.");const v=q.items[0];const receipt={digest:h,channel:c.channel,id:v.id,privacy:v.status.privacyStatus,uploadStatus:v.status.uploadStatus,processing:v.processingDetails&&v.processingDetails.processingStatus,metadataExact:!v.status.publishAt&&v.snippet.categoryId==="22"&&v.status.selfDeclaredMadeForKids===c.metadata.madeForKids&&v.snippet.title===c.metadata.title&&v.snippet.description===c.metadata.description&&ocStable((v.snippet.tags||[]).slice().sort())===ocStable(c.metadata.tags.slice().sort())};console.log(JSON.stringify(receipt));return receipt;}
+
+// Readiness only. Never infer approval from a filename or access a legacy ledger.
+function ocBridgeReadOnlyCheck(){
+  ocNeed(OC_CONFIG===null && OC_APPROVAL==="","Use only with an unconfigured bridge.");
+  ocRequireScopes();
+  const channel="UCm0mv4hgDkccJnxmzWqUQPw";
+  ocNeed(ocChannel({channel}),"Missing uploads playlist.");
+  let rejected=false;
+  try { ocValidate(OC_CONFIG); } catch(e) { rejected=e.message==="Exact channel/folder/source/edition required."; }
+  ocNeed(rejected,"Empty queue was not rejected.");
+  const counts={channel,emptyQueueRejected:rejected,privateFolders:0,privateQA:0,privateManifests:0};
+  const query="trashed=false and 'me' in owners and (mimeType='application/json' or mimeType='application/vnd.google-apps.folder')";
+  const fields="nextPageToken,incompleteSearch,files(name,mimeType,ownedByMe,shared,trashed,permissions(type,role))";
+  let page="";
+  const seen=new Set();
+  do {
+    ocNeed(seen.size<20&&!seen.has(page),"Drive listing incomplete.");
+    seen.add(page);
+    const reply=ocGet("/drive/v3/files?pageSize=1000&spaces=drive&q="+encodeURIComponent(query)+"&fields="+encodeURIComponent(fields)+(page?"&pageToken="+encodeURIComponent(page):""));
+    ocNeed(!reply.incompleteSearch&&Array.isArray(reply.files),"Drive inventory incomplete.");
+    for(const file of reply.files){
+      if(!ocPrivate(file))continue;
+      if(file.mimeType==="application/vnd.google-apps.folder"){
+        if(/open[ _-]?sync|astral[ _-]?portal|creator[ _-]?ops/i.test(file.name))counts.privateFolders++;
+      } else if(file.mimeType==="application/json"){
+        if(/\bqa\b|_qa|qa_|bridge-qa|quality/i.test(file.name))counts.privateQA++;
+        if(/open[ _-]?sync|creator[ _-]?ops|bridge|astral[ _-]?portal/i.test(file.name)&&/queue|manifest|config/i.test(file.name))counts.privateManifests++;
+      }
+    }
+    page=reply.nextPageToken||"";
+  } while(page);
+  console.log(JSON.stringify(counts));
+  return counts;
+}

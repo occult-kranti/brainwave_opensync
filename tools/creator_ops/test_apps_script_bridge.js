@@ -89,3 +89,22 @@ for (const reply of [{items:[]},{items:[{id:"wrong"}]},{items:[{id},{id}]},{item
 assert.equal(check({items:[{id}]}),id);
 assert.equal(calls,5);
 console.log("PASS owner probe scope, denial, empty, wrong, multiple, paged and exact channel checks");
+const readiness=new Function("ScriptApp","UrlFetchApp","console",source("apps_script_bridge.gs")+"\nreturn ocBridgeReadOnlyCheck();");
+function checkReady(mode){
+  const requests=[];
+  const result=readiness({AuthMode:{FULL:1},requireScopes:(_,s)=>assert.equal(s.length,4),getOAuthToken:()=>"mock"},
+    {fetch:(url,opts)=>{
+      assert.equal(opts.method,"get");
+      requests.push(url);
+      const file={ownedByMe:true,shared:false,trashed:false,permissions:[{type:"user",role:"owner"}],mimeType:"application/json"};
+      const data=url.includes("channels?")?{items:[{id,contentDetails:{relatedPlaylists:{uploads:"PL"}}}]}:
+        url.includes("pageToken=")?{files:[{...file,name:"OpenSync_manifest.json"}]}:
+        {files:[{...file,name:"qa.json"},{...file,name:"qa.json",shared:true},{...file,name:"OpenSync",mimeType:"application/vnd.google-apps.folder"}],nextPageToken:"next",incompleteSearch:mode==="partial"};
+      return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(data)};
+    }},{log:()=>{}});
+  assert.equal(requests.length,3);
+  assert.deepEqual(result,{channel:id,emptyQueueRejected:true,privateFolders:1,privateQA:1,privateManifests:1});
+}
+checkReady();
+assert.throws(()=>checkReady("partial"),/incomplete/);
+console.log("PASS unconfigured bridge GET-only readiness, empty queue, owner privacy and complete pagination");

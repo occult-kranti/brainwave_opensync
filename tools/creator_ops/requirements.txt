@@ -1,1 +1,3 @@
 Pillow>=10,<14
+# Optional live mode; requires a supported OS-backed keyring (no file fallback).
+keyring>=25,<27

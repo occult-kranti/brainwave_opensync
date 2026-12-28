@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 13:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 14:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 14:47 ET — Release reconciliation and Shorts rotation
+
+- Latest verified Studio checkpoint at 14:43 ET: **43 QA-ready masters (10 long-form, 33 Shorts), 25 completed transfers: 15 public HD with no notices, 9 scheduled and 1 private long-form awaiting final checks.** Nine of the new 140 long editions passed full QA. Five untransferred Shorts remain held for material-distinction review. Scheduled or processing items are not counted as public.
+- Owner confirmed forward-looking visual rotation: alternate palettes and visual families across Shorts and Stories (fine-grain sand cymatics, Ascend, Vision, Mandelbrot and approved combinations), avoiding consecutive same-color or same-style releases. Apply during future rendering and selection of ready stock; do not alter past releases or regenerate already-scheduled items solely for rotation. Retain native sound, exact frequency sync, readable actual opening-frame covers and eligibility/deduplication gates.
+- Exact Wavelength Ascent 2:22:22 long master passed full native physical QA: 2,567,563,209 bytes, 204,984 frames, 85 joins; transferred, processing complete, final community check still pending at last observation. Wavelength Descent revised visual sampling passed 33 tested comparisons (maximum 10.91 under threshold 12); separate full guarded render started, not yet QA-ready.
+- At the owner's direction, canceled only the stalled 7 Hz Sacral 11-hour upload attempt (previously 20%); Studio row disappeared. Preserved canonical original files and shared dependencies. A separate Codex task is verifying exact master and supported authorized resumable transport; no replacement transfer or acceptance claimed yet. Continue ordinary eligible long/short releases independently. Respect Studio checks and limits, retain the subscriber notification setting, do not add new vocals or spend funds.
 
 ## 2026-12-28 13:47 ET — Studio access restored and long batch transferring
 

@@ -169,4 +169,13 @@ class Test(unittest.TestCase):
         with self.assertRaises(ValueError):a.request("POST",req["url"],{"Content-Type":req["media_type"],"Content-Length":str(len(data))},data)
         self.assertEqual(sum(m=="POST" and "thumbnails" in p for m,p in h.calls),1)
         self.assertEqual(self.journal.existing(self.k,"cover")["phase"],"DISPATCHING")
+    def test_technical_probe_cannot_mark_ready_without_inventory(self):
+        r=self.q.row(self.k);receipt=dict(self.rec,distinct_inventory_verified=False,rights_confirmed=False)
+        def runner(args,**kwargs):
+            class P:stdout=json.dumps({"streams":[{"codec_type":"video","codec_name":"h264","width":1920,"height":1080},{"codec_type":"audio","codec_name":"aac","sample_rate":"48000","channels":2}],"format":{"duration":"8541.0"}})
+            return P()
+        result=probe(r,receipt,run=runner,release_evidence=False)
+        self.assertFalse(result["release_evidence_gate"])
+        with self.assertRaises(ValueError):self.q.mark_ready(self.k,result)
+        with self.assertRaises(ValueError):probe(r,receipt,run=runner)
 if __name__=="__main__":unittest.main()

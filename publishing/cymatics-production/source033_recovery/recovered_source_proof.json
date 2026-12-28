@@ -1,0 +1,63 @@
+{
+  "provenance": "reconstructed source-only proof, original local V3 bytes unavailable after reset",
+  "original_source_sha256": "60bdbe7b2ec9f10d686dd6e094f01f50ea05e850683e3982a7f4a542013ddbcd",
+  "source": {
+    "original_pcm_sha256": "8d1f2d09c3d8f8407fc00e5090f592990911122048a02a1599370565a8cf26cb",
+    "expanded_1341s_pcm_sha256": "8c5a16834009000d9cbbd9cfa06f263b15ae7ac6da1cfaf3d427514c3e55c6bf",
+    "unit_sha256": "2c19ca6ae29c68f64aa93f28a243025faa56183cde74564dcd3db5733aff300f",
+    "unit_period_samples": 1200,
+    "source_original_s": 1200
+  },
+  "recreated_proof": {
+    "baseline_sha256": "fa94e7600780a1ba5de1fcbc1aa64b07b11f29d19c29e460ea7660215f00213a",
+    "exact_120s_closure": true,
+    "state": {
+      "resident_slots": 24000,
+      "event_count": 1440,
+      "period_frames": 1440,
+      "source_samples_per_frame": 2000,
+      "carrier_cycles_per_period": 26400,
+      "transfer_seconds": 0.65,
+      "nominal_events_per_second": 24,
+      "max_simultaneous_bound": 18,
+      "per_slot_max_weight": 1.0,
+      "no_visible_reset": true,
+      "fixed_ring": true,
+      "id_rule": "stable resident slot; deterministic periodic reservoir exchange ID; inactive reservoir has no optical weight"
+    },
+    "seam_mae": 1.484985050154321,
+    "normal_mae": 1.4956526491769548,
+    "angle_deg_min": 0.12499999999996131,
+    "angle_deg_max": 0.12500000000002587,
+    "source_rms_plateau_max_deviation": 1.2208301036764624e-10,
+    "historical_expected_raw_seam": 1.484985050154321,
+    "historical_expected_raw_adjacent": 1.4956526491769548,
+    "matches_historical_metrics": true
+  },
+  "plan_5h55": {
+    "encoded_s": 21354,
+    "display_s": 21355,
+    "frames": 512496,
+    "native_audio_pairs": 1024992000,
+    "source_insert_seconds": 20154,
+    "source_insert_at_s": 600,
+    "reciprocal_hue_cycles": 4,
+    "hue_legs": 8,
+    "frames_per_leg": 64062,
+    "schedule": {
+      "logical_blocks": 3559,
+      "unique_geometry_gain_blocks": 26,
+      "phase_period_s": 120
+    },
+    "observed_old_2x_rate_proxy_bytes": 12385083326.5,
+    "remaining_growth_budget_bytes": 4297226368,
+    "physical_master_admitted": false,
+    "reason": "Measured old rate exceeds budget; new 0.5x bitrate unmeasured, continuous hue prohibits repeating encoded blocks. Use bounded six-second unique hue blocks with small geometry/position cache; no full render without admission."
+  },
+  "plan_22m22": {
+    "logical_blocks": 224,
+    "unique_geometry_gain_blocks": 26,
+    "phase_period_s": 120
+  },
+  "no_audio_generation_or_video_encode": true
+}

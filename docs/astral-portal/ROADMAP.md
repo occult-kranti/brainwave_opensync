@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 11:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 12:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 12:47 ET — Independent compute lane restored production
+
+- Fresh dashboard readback: **8 long-form masters and 33 Shorts QA-ready privately; 7 of the new 140 long editions verified, zero YouTube transfers/schedules/public releases in the new cohort.** The new 440 Hz Control Ascend 1:11:11 (4,270 encoded seconds, 102,480 frames, 108 joins, 1,939,192,464 bytes) passed full native audio and video QA and exact archive restoration. All ten owner-only archive/cover/QA/receipt/manifest records independently matched. The original recording and 2× visual motion remain intact; distinct long-form companion of the portrait Short, live inventory still pending.
+- The main generic workspace had ample persistent disk but could not prove assigned RAM or access the expected cgroup telemetry. A [source-only persistent guard adapter](../../publishing/portal-production/guarded_persistent_033/README.md) passed 43 rejection checks in its reviewed test environment, but its main-workspace live admission remains held. The older render workspace was ~5.58 GB short; audited safe reproducible caches total less than 2 MB, so no deletion. An existing separate compute workspace instead passed the original guard with measured ~32 GB free disk, ~16.92 GB cgroup RAM headroom and ~3.97 spare cores; it completed the 440 Hz render without relaxed safeguards. No paid service or live publishing occurred.
+- Next 10→9 Hz Alpha Ease Ascend source-specific adapter passed all 34,161 timing points and 15 mocked component routes, including the authored transition at 46:10, native closing, 2× motion and onset/fade checks. Guarded production assigned in the separate workspace; actual admission, physical output, full native video/audio and cover review pending. In parallel, the source-prep lane is building one distinct candidate for another visual family, only from verified originals. Prioritize useful distinct editions rather than mass length-only duplication.
+- Last verified public release remains 340 Hz Blue Drift at 04:57 ET. Studio origin access still requires renewal; no new transfer or bypass route. Existing long draft can resume only through the authorized interface if it offers continuation. All prior masters and QA preserved; requested 30 new Shorts complete.
 
 ## 2026-12-28 11:47 ET — Compact transfer and physical recovery verified
 

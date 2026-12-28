@@ -59,3 +59,7 @@ API_PUBLIC_PROCESSED reports only exact ID/channel/title plus processed and publ
 | Regression | Tests exercise fake bytes/requests, exact media mutation, lease races, ambiguous transfers, state distinctions and deletion | Synthetic test is not a real YouTube upload or real quota validation |
 
 See REVIEW_ROUNDS.md for five actual build/review/fix/test rounds and defects identified by an independent source reviewer. No scraping, paywall bypass, proprietary model reconstruction, derived API metrics, fabricated reports, or access to private third-party code. Original source-only files and synthetic tests may be shared; local DB, receipts, footage, tokens and session URLs must stay private.
+
+## Phase 2 adapter checkpoint
+
+See [LIVE_ADAPTER.md](LIVE_ADAPTER.md) for the separately tested default-disabled owner-invoked official HTTPS adapter, secure keyring/session boundary, local FFprobe QA, complete-inventory evidence gate and mutation journal. The original phase-1 limitations above describe that checkpoint; phase 2 adds executable integration paths but has not authenticated or contacted YouTube. Dry-run is still the default. No existing production publisher integration or deployment has occurred.

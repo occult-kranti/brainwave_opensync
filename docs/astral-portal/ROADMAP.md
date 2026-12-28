@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 10:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 11:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 11:47 ET — Compact transfer and physical recovery verified
+
+- Fresh dashboard readback: **7 long masters and 33 Shorts QA-ready privately; 6 of the new 140 long editions verified, zero YouTube transfers, schedules or public releases in the new cohort.** The new 312 Hz Ascend 1:11:11 master is 1,682,555,278 bytes and 102,480 frames; full native audio/video and archive restore checks passed, four owner-only handoff objects verified. It is a longer landscape companion of the earlier portrait Short, not a new audio recording.
+- New 180→220 Hz Back to the Room Ascend 1:11:11: 4,270 encoded seconds, 102,480 video frames, 45 verified joins and 204,960,000 logical stereo sample pairs. Original 180 Hz stage and authored 220 Hz last 120 seconds preserved. Full virtual direct decoding and exact compressed archive round trip passed in 33m 20s. The 120,269,399-byte archive was then restored in the separate main workspace to an exact 1,279,970,328-byte MP4; whole SHA-256 matched, all 18 physical frame probes and the full logical AAC decode digest matched. Actual-frame cover, physical QA and final restore manifest verified owner-only. The source workspace initially lacked space for physical restoration; the main workspace had over 62 GB free after recovery. Preserve originals and use fresh per-job reserve checks; compact handoffs permit production and physical restoration to proceed separately rather than re-render the whole timeline.
+- Five bounded AAC tail fixtures covered 256/384/512/640/768 logical sample-pair residues. Fast-start passed. The actual candidate has valid per-track edits, and ignoring them shifts AAC presentation by 1,024 samples; external padding remains outside the logical duration. Edits retained; no assertion regarding Studio ingestion or any earlier upload stall. Distinguish direct local proof from authorized platform acceptance.
+- The next distinct native long candidate's portable source/dependency handoff is underway; no current full-render claim. Last verified public release remains the 340 Hz Blue Drift long at 04:57 ET. Studio origin access still needs renewal; no retry/bypass, no new transfer. Existing 11-hour draft can resume only when the authorized interface offers it. No additional Shorts needed for the completed cohort.
 
 ## 2026-12-28 10:47 ET — Dense-sand long verified and archived
 

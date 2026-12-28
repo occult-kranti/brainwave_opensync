@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last observed: 2026-12-28 09:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-28 10:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 10:47 ET — Dense-sand long verified and archived
+
+- Fresh dashboard reconciled: **33 private QA-ready Shorts and five private QA-ready long masters; four of the new 140 long editions QA-ready, zero transferred, scheduled or public in that cohort.** The requested 30 new 2× Shorts are complete. The 340 Hz dense-sand 1:11:11 edition is 5,084,360,397 bytes (4,270 encoded seconds, 102,480 native 1080p24 frames, 200,158 AAC packets); full native A/V checks, 142 geometry wraps and five color transitions passed without failed seam neighborhoods. All 58 archive parts, cover and QA receipt were independently reconciled by size, checksum and private visibility. Guarded RAM-backed assembly preserved all originals; zero reclaimed bytes. This is not a YouTube release.
+- The sand edition has exactly the same audio and duration as published Blue Drift, with distinct modeled balanced-feeder visuals; treat it as a visual companion requiring fresh release differentiation and deduplication. Actual render records show 720-frame geometry reuse, six absolute-time color legs of 17,080 frames, and no encoded-frame reuse. Next duration must independently confirm its active color clock; cache duration-independent geometry only, key final color/encoded data to full-duration frame count, source, phase and recipe, reject incorrect-duration hits, verify actual tail/frame joins. At the observed byte rate later rungs imply approximately 10.16–25.4 GB final payload before staging, not guaranteed output sizes; measure each job's resource reserve independently.
+- Next distinct eligible long source is undergoing guarded production/preflight. Keep exact inputs, QA and unpublished masters. No additional Shorts required for the completed cohort. Last verified public release remains 340 Hz Blue Drift at 04:57 ET. Studio origin access remains pending renewal; no new transfer or alternate bypass. No duplicate/new 11-hour render; resume the existing draft only if the authorized interface offers it.
 
 ## 2026-12-28 09:47 ET — Hourly release reconciliation
 

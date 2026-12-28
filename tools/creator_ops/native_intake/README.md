@@ -51,7 +51,7 @@ Create metadata.json with these exact fields. This example is illustrative. The 
 - Choose Ascend, Astral Vision, Dense Sand or Mandelbrot only when the receipt agrees. A historical Ascend Portal digest and its canonical Ascend digest refer to the same edition.
 - Each channel can stage one job per source, family, kind and duration. A second export is held for reconciliation even when its file bytes or recipe change. Local slot matching does not establish a complete channel inventory.
 - The native project uses 70 or 141 encoded seconds for Shorts, and 4270, 8541, 12812, 17083 or 21354 seconds for the five long durations. A 70-second file has the creator's intended 1:11 label. Only the platform can confirm actual displayed time.
-- The current intake supports stationary equal-channel and binaural labels, including the approved stable source windows. A new frequency program or missing evidence requires a separate reviewed adaptation. No source audio, motion, captions or audience flags are changed by ingest.
+- The current intake supports stationary equal-channel and binaural labels. For a two-stage equal-channel Short with distinct tones, label the frequency as the opening value. The title must begin with the measured opening frequency followed by Opening Tone. The first description line must show both measured frequencies in order, for example “237 Hz → 183.5 Hz · equal channels”. The original caption and decoded windows must support this change across the whole duration. Other changing programs need separate review. No source audio, motion, captions or audience flags are changed by ingest.
 
 ## Verify and review
 

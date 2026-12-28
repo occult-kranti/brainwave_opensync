@@ -40,6 +40,39 @@ def editions(proof):
     return result
 
 
+def _opening_tone(raw, stages, meta, tones):
+    """Check the extra labeling and timing obligations for a two-tone Short."""
+    require(len(stages) == 2 and raw["source_mode"] == "equal-channel pure tone",
+            "only two equal-channel stages support an opening tone")
+    # inspect_bound already verifies each window against its containing stage.
+    # For a change, require explicit endpoints and complete decoded coverage.
+    end = 0
+    for window in raw["frequency_windows"]:
+        left, right = window["peaks_hz"]
+        require(left == right and window["start_s"] == end and
+                type(window.get("end_s")) in (float, int) and window["end_s"] > end,
+                "expected contiguous equal-channel decoded windows")
+        end = window["end_s"]
+    require(end == meta["duration"], "decoded windows do not cover the entire Short")
+
+    opening, closing = (f"{tone:g} Hz" for tone in tones)
+    require(opening != closing and meta["frequency"] == opening,
+            "metadata must identify the distinct opening frequency")
+    caption = raw.get("caption")
+    require(isinstance(caption, list) and len(caption) == 3 and
+            caption[:2] == [opening, "EQUAL-CHANNEL PURE TONE"] and
+            isinstance(caption[2], str) and re.search(r"\bOPENING TONE$", caption[2]),
+            "receipt must label the opening tone")
+    prefix = opening + " Opening Tone"
+    title = meta["title"]
+    require(title.startswith(prefix) and title[len(prefix):].startswith(" ") and
+            not re.search(r"\d\s*Hz\b|\b(?:constant|static|continuous|pure tone)\b",
+                          title[len(prefix):], re.I), "title must identify the opening tone")
+    lines = meta["description"].splitlines()
+    require(lines and lines[0] == f"{opening} → {closing} · equal channels",
+            "description must start with both measured tones in order")
+
+
 def prepare(receipt, video, cover, meta):
     """Read each master once when staging. Reverification happens at separate gates."""
     proof, raw, (v, c) = inspect_bound(receipt, video, cover)
@@ -62,9 +95,15 @@ def prepare(receipt, video, cover, meta):
     require(mode == meta["mode"], "metadata channel mode disagrees with source")
     frequency = re.fullmatch(r"(\d+(?:\.\d+)?)\s*Hz", meta["frequency"], re.I)
     require(frequency and float(frequency[1]) > 0, "frequency must be in Hz")
-    for left, right in pairs:
-        actual = left if mode == "equal-channel" else abs(left - right)
-        require(abs(actual - float(frequency[1])) < .01, "frequency differs from measured source")
+    # Match the renderer's four-decimal precision for measured stage peaks.
+    # Equal tones may differ by floating-point noise between source windows.
+    tones = [round(left, 4) for left, _ in pairs]
+    if proof["kind"] == "short" and mode == "equal-channel" and len(set(tones)) > 1:
+        _opening_tone(raw, stages, meta, tones)
+    else:
+        for left, right in pairs:
+            actual = left if mode == "equal-channel" else abs(left - right)
+            require(abs(actual - float(frequency[1])) < .01, "frequency differs from measured source")
     require(re.search(r"(?<![\d.])" + re.escape(frequency[1]) + r"\s*Hz\b", meta["title"], re.I),
             "frequency missing from title")
     require(mode != "equal-channel" or not re.search(r"\bbinaural\b", meta["title"], re.I),

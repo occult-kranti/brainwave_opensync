@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last observed: 2026-12-28 08:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-28 09:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 09:47 ET — Hourly release reconciliation
+
+- Fresh dashboard readback: 140 planned long editions (seven per duration and family), three independently QA-ready, zero transferred/scheduled/public in this new cohort. Total private stock remains 33 QA-ready Shorts and four long masters, including the prior-duration companion. All 30 requested new 2× Shorts are finished. Nine native sources underpin the matrix; each sibling needs a truthful viewer-facing differentiation and release check.
+- Dense sand long remains in progress, not READY: the last measured opening and first native audio join passed at a recent 27.5 fps; full encoded-frame, capacity, and QA receipt requested, not yet returned. Keep canonical sources and unpublished assets; no restart of healthy work or reduction of resource guards. Proceed with additional distinct long candidates only within measured capacity.
+- Last verified public release remains the 340 Hz 1:11:11 long at 04:57 ET. Studio permission remains pending renewal; no new upload or platform-state change verified, and no alternate route to circumvent that access gate. Existing 11-hour draft may only resume if the authorized interface offers continuation; no duplicate or new 11-hour render.
 
 ## 2026-12-28 08:47 ET — Requested 30-Short motion cohort complete; sand long rendering
 

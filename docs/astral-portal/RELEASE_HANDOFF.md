@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last observed: 2026-12-27 22:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last observed: 2026-12-27 23:47 ET. Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-27 23:47 ET — Sole eleven-hour upload priority
+
+- **Owner direction:** pause all other rendering and publishing. Retry the exact eleven-hour Sacral Ascend video by itself and wait for actual completion. If direct upload cannot complete, the requested fallback is a single complete MP4 in private Drive, not split clips or a reconstruction-only kit. No simultaneous large transfer, source deletion, spending or service-limit circumvention.
+- **Verified:** the old pending draft was cancelled at 22:58 ET with fresh Studio row count 46→45 and exact draft absence confirmed. The original 15,137,048,855-byte master was preserved. At 23:29 ET a new single upload was accepted and showing 3%, with an estimated 28 minutes of transfer remaining, approved metadata and thumbnail attached. The upload dialog was left open. The 23:35–40 reconnect attempt failed; latest status is unknown, not an established upload failure. Preserve the active session and do not duplicate/cancel/reload merely because the connection is unavailable. HD, actual processing/checks and release verification remain pending.
+- **Drive fallback:** the verified compact recovery package is already private in Drive and can reproduce the exact master, but the full single MP4 is not verified in Drive. Google supports 5 TB per file subject to available account space; use supported [resumable uploads](https://developers.google.com/workspace/drive/api/guides/manage-uploads) only after verified quota and authorization. No second large upload attempted.
+- **Shorts held:** 288 Hz native equal-channel Ascend Portal Short is complete and QA-ready, not published: actual 70 seconds, 1,680 distinct decoded 1080×1920 frames at 24 fps, full source and audio timing verification, measured 288 Hz both channels, correlation 0.999993942, local exact recovery archive. Memory-optimized V2 passed full render in 269.313s with peak worker RSS 697 MB; maintain resource guards. Owner made **STOP SCROLLING** permanent as the center hook in all future Shorts, separate duration label, gradual common fade from 4–10s. This completed Short already conforms. Do not post it or start other production until owner resumes. Previous eight new Shorts remain Public; matrix 34/70 plus four distinct extras.
 
 ## 2026-12-27 22:47 ET — Owner-approved cancellation pending connection recovery
 

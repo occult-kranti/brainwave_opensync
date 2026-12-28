@@ -1,0 +1,41 @@
+{
+  "mode": "simulated, no network",
+  "results": [
+    {
+      "chunks_per_tick": 1,
+      "ticks": 8,
+      "channel_checks": 8,
+      "session_probes": 8,
+      "data_chunks": 8,
+      "inserts": 1,
+      "confirmed_bytes": 33554432,
+      "local_seconds": [
+        0.277,
+        0.313,
+        0.431,
+        0.388,
+        0.311,
+        0.3
+      ],
+      "median_seconds": 0.312
+    },
+    {
+      "chunks_per_tick": 8,
+      "ticks": 1,
+      "channel_checks": 1,
+      "session_probes": 1,
+      "data_chunks": 8,
+      "inserts": 1,
+      "confirmed_bytes": 33554432,
+      "local_seconds": [
+        0.177,
+        0.144,
+        0.267,
+        0.238,
+        0.209,
+        0.16
+      ],
+      "median_seconds": 0.193
+    }
+  ]
+}

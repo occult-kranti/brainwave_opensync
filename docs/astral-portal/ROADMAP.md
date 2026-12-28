@@ -1,5 +1,10 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 18:46 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 18:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 18:47 ET — future Shorts duration display correction
+
+The first of the exact three center lines must retain the original display units: `11 seconds`, `22 seconds`, `33 seconds`, `44 seconds`, or `55 seconds` for these short durations; exactly `1:11 mins` or `2:22 mins` for the minute-duration Shorts. Never convert the latter to 71 or 142 seconds in the center hook. This supersedes only the preceding whole-seconds first-line rule. The second line remains dominant `STOP SCROLLING`, the third remains lowercase `brain reset`; no additional center text. Top/bottom text, smooth 2–6-second all-text fade, actual t=2-second cover, and future-only application remain unchanged. Do not edit previously posted or scheduled videos.
+
 
 ## 2026-12-28 18:46 ET — optical feeder-only correction and the new exact Shorts hook
 

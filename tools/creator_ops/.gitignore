@@ -1,0 +1,10 @@
+__pycache__/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+*.mp4
+*.wav
+*.flac
+preview.png

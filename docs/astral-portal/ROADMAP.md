@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 01:48 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 02:48 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 02:48 ET — Three Shorts public; measured render performance and cleanup
+
+- **Verified delivery:** 288 Hz Ascend, 0.5 Hz Phase Drift Hollow Coil and 340 Hz bright Blue Drift each completed HD processing, cleared platform checks, and were observed Public at their intended 1:11 displayed duration. No existing published video changed. The existing eleven-hour draft remains untouched at owner direction.
+- **Measured 70-second render/QA:** Hollow Coil 106.46s / 128.42s, Ascend 269.31s / 290.07s, bright Blue Drift 385.44s / 408.60s. All actual 1080×1920/24fps exports passed full native-audio/visual QA. Hollow Coil used 105 unique source-clock phases versus 192 in the other two; do not generalize a single preset measurement to all frequencies.
+- **Owner cleanup:** after exact verified Public mapping, deleted only posted local video copies and video-containing recovery archive (548,672,413 bytes), and moved 79,504,585 bytes of owner-only Drive video backups to recoverable Trash. Native source, code, actual covers and QA-only compact receipts retained; unpublished files preserved.
+- **Next production:** 312 Hz Ascend Short (141s target) code preflight passed, actual rendering held by memory availability. Third Eye Ascend 4270s and Crown Blue Drift 8541s target-specific compact visual assembly plans remain priority, alongside Shorts in separate ordinary upload forms. Third Eye's separate streaming metadata/QA candidate passes ten bounded tests; synthetic heap improvement is not a real renderer-memory benchmark. Original 5.5 GiB long-form guard unchanged until native canary and full target QA.
+- **New cymatics direction (owner 02:48):** never accumulate clumps; incoming fine grain should transfer into the existing pattern and matched resident grains invisibly recycle to the outer reservoir, with bounded density, slower long-form/faster Shorts and seamless continuous replay. Implementation and tests assigned; not yet deployed or verified in actual renders.
+- Dashboard reconciled with current observations, no duplicate uploads or quota/auth circumvention.
 
 ## 2026-12-28 01:48 ET — Reconnected; shortest-first release restored
 

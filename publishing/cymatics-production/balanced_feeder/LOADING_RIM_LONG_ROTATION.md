@@ -1,5 +1,7 @@
 # Future loading-rim indicator and long-only inner rotation
 
+> On the stronger-head review branch, see THICKER_LOADING_HEAD.md for the superseding local rim-head width/emission constants and measured contrast. The earlier head metrics below are historical; the long/Short rotation, source clock, mass and birth-placement logic remain current.
+
 Supersedes the earlier stationary-only review for LONG FORM ONLY. SHORTS retain stationary inner geometry. This is future-render opt-in code; no previous master, title/thumbnail, public upload, or sound file changed. Parent source branch pin: 774164bf7a5cb5a86b93ea95a491815cbc3d28ec, with earlier 30% soft ambient/contrasting color branch af9a360a6cc5ae1a268cbafdfa49551433a81b64.
 
 ## One integrated moving feeder source

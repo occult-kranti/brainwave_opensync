@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-29 04:47 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-29 05:47 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-29 05:47 ET — Independent queue growth and Rave transition hardening
+
+- Public count remains **246/1,200** (954 remaining) with no new Studio publication verified during the sustained cloud connectivity issue. Three black-screen private drafts retain their native-preview release exception; other long drafts require the finalized cover. Continue independent rendering without guessing processing status or duplicating pending files.
+- Added two exact compact black-screen masters (Matched Steps Night Practice and Wavelength Ascent Night Listening, both 1:11:11 display targets) and two distinct native portrait Shorts (Tempered Steps Nova, 22-second target, and Ratio Steps Solar Coil, 33-second target). Both long editions decoded all 102,480 frames as black, preserved native stereo stages and closing fades, and recovered exact master bytes from lossless archives. Both Shorts passed all inward-motion and six-second text-clear tests. These are private QA-ready assets, not publications.
+- The optional Rave overlay now clears only Rave-bearing cached outgoing frames when disabled, motion preference changes, intensity reaches zero, or a destination mode does not support it; ordinary transitions remain intact. Twenty independent and repository control/regression tests passed, both actual OpenGL ES shaders compiled/linked and six previous capture comparisons were pixel-identical. Real browser layout and touch remain unverified; existing Site has not been changed. Preserve the current Site source and audience and integrate only the validated patch.
+- Platform publisher remains temporarily blocked; retry normally, not by circumventing authentication, platform limits or privacy. Keep source audio, support, and the entire TikTok-first cohort until their required platform proofs. 
 
 ## 2026-12-29 04:47 ET — Black-screen release exception, verified native masters and laser preview
 

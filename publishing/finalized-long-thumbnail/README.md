@@ -12,5 +12,8 @@ Root cause: two incompatible worker thumbnail generators passed asset-level QA b
 
 Run python -m unittest -v on the verified renderer environment. Fonts come from the existing licensed local package; exact hashes are in the code. Do not download arbitrary same-named fonts. PASS is not proof of publication: Studio save, processing, checks, and actual visibility still need separate evidence.
 
-Current approved source SHA-256 (pin externally, not by trusting the worker's receipt): 81b5602bd01455320eb2097fe68bc921b8f9a55c5a2d7a96e72aa3a584de42cf.
+Current approved source SHA-256 (pin externally, not by trusting the worker's receipt): 807d417106517508426564d9f960af58cc385aa354674f2fa2e9470169320ec8.
 The publisher must pass its separately recorded release slot and this pinned digest to release_gate(), and use the same verified master for Studio. The root independently reviews 320×180 output. The source hash and user-private media are never committed.
+
+## v1.1 full-plate sand cover guard
+Actual mobile preflight exposed the portal feather mask cutting the left rim of a centered sand plate. Sand now uses a separate aspect-preserving square crop with an opaque 590×590 interior, feathered on the outer 20 pixels only, with the entire rim inside safe negative-space bounds. The 21st regression test checks all four colored-ring quadrants for both text sides. Portal template and typography remain unchanged. Prior accepted v1 portal releases remain valid; v1.1 is required for all future covers.

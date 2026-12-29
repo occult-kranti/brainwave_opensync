@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-29 14:50 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-29 15:17 ET (latest source and release checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-29 15:17 ET — Kundalini Mandelbrot production recipe
+
+- Next new Mandelbrot render editions use the native Kundalini twin journey, with four deterministic dice-inspired draws per edition, static bounded motion/depth/warp/phase variation, and inward-only continuous camera motion. Rotate seven contrasting native studio palettes globally across short and long formats: Garnet, Cyber Ion, Solar plexus, Citron Ultraviolet, Heart, Crimson Electric, Crown. Preserve actual audio; no extra translucent layers or reset between draws.
+- Source adapter, seven regression cases and documentation are committed in [astral-portal contrast branch](https://github.com/occult-kranti/astral-portal/tree/60a454651432e6f6ae694a279d88bcf4ddbde977/studio). Exact three-file readback verified. Python/native rendering tests still pending cloud recovery; candidate is not production-certified or published. Existing videos and live interactive Site unchanged. Next step: actual tests, native frame/seam/motion QA, then integrate the approved candidate into render rotation.
+- Public YouTube count remains 264 / 1,200 at last verified observation. Keep existing release eligibility and normal platform limits; no new upload claimed.
 
 ## 2026-12-29 14:50 ET — Short release and exact existing-episode visual recovery
 

@@ -104,6 +104,85 @@ def vframes(path,indices,w=1920,h=1080):
     arr=np.frombuffer(raw,np.uint8).reshape(-1,h,w,3)
     if len(arr)!=len(indices):raise RuntimeError('frame extraction mismatch')
     return arr
+
+def motion_receipt(frames, expected_frames=LOOP_FRAMES, fps=FPS):
+    """Inspect one decoded encoded period. Heuristic QC, not flash-safety certification.
+    Only the previous small RGB frame and O(period_frames) scalar metrics are retained.
+    Holds for static, long interior freeze or conspicuous adjacent transitions.
+    """
+    import numpy as np
+    if expected_frames<3 or fps<1:raise ValueError('invalid motion gate settings')
+    prev=None;adj=[];luma=[];fraction=[];n=0
+    for f in frames:
+        f=np.asarray(f)
+        if f.dtype!=np.uint8 or f.ndim!=3 or f.shape[-1]!=3 or not all(f.shape):
+            raise ValueError('invalid decoded RGB frame')
+        if prev is not None:
+            if f.shape!=prev.shape:raise ValueError('decoded frame dimensions changed')
+            d=f.astype(np.int16)-prev.astype(np.int16)
+            mag=np.abs(d)
+            adj.append(float(mag.mean()))
+            # Signed whole-frame luma delta, not averaged pixel magnitudes.
+            luma.append(abs(float(np.dot(d.mean(axis=(0,1)),[.2126,.7152,.0722]))))
+            fraction.append(float((mag.max(axis=2)>30).mean()))
+        n+=1
+        if n>expected_frames:raise ValueError('extra encoded-period decoded frame')
+        prev=f.copy()
+    if n!=expected_frames:raise ValueError('encoded-period decoded frame count mismatch')
+    a=np.asarray(adj);l=np.asarray(luma);p=np.asarray(fraction)
+    med=float(np.median(a));mad=float(np.median(np.abs(a-med)))
+    lm=float(np.median(l));ld=float(np.median(np.abs(l-lm)))
+    # Absolute floor prevents normal slow near-black fluctuations from
+    # being flagged solely because relative background differences are tiny.
+    change_limit=max(12.,med+8*max(.25,1.4826*mad))
+    luma_limit=max(12.,lm+8*max(.25,1.4826*ld))
+    abrupt=np.flatnonzero(((a>change_limit)&(p>.20))|(l>luma_limit))
+    moving=a>.08
+    active=float(moving.mean())
+    longest=cur=0
+    for x in moving:
+        cur=0 if x else cur+1
+        longest=max(longest,cur)
+    flags=[]
+    if active<.05:flags.append('STATIC_PERIOD')
+    elif longest>=fps:flags.append('INTERIOR_FREEZE')
+    if len(abrupt):flags.append('ABRUPT_INTERIOR_CHANGE')
+    candidates=[{'from_frame':int(i),'to_frame':int(i+1),'mean_abs_rgb':float(a[i]),
+                 'absolute_mean_luma_delta':float(l[i]),'fraction_pixels_channel_delta_gt30':float(p[i])}
+                for i in abrupt[:32]]
+    return {'status':'VISUAL_INTERIOR_REVIEW_REQUIRED' if flags else 'INTERIOR_MOTION_QA_PASS',
+            'decoded_frames':n,'fps':fps,'active_adjacent_fraction':active,
+            'longest_near_identical_adjacent_run':longest,
+            'adjacent_median_rgb':med,'adjacent_p95_rgb':float(np.quantile(a,.95)),
+            'adjacent_max_rgb':float(a.max()),'whole_frame_luma_max_delta':float(l.max()),
+            'cut_mean_rgb_threshold':change_limit,'cut_luma_threshold':luma_limit,
+            'flagged_transition_count':int(len(abrupt)),'candidate_transitions':candidates,
+            'flags':flags,'method':'one encoded period, low-resolution RGB motion/cut heuristic; not photosensitivity certification'}
+def encoded_period_motion(kernel,d):
+    """Read only one encoded period, one 160x90 RGB frame at a time."""
+    import numpy as np
+    guard(d);w,h=160,90;size=w*h*3
+    p=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-threads','1','-i',str(kernel),
+       '-an','-frames:v',str(LOOP_FRAMES+1),'-vf','scale=160:90:flags=area',
+       '-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','-'],stdout=subprocess.PIPE)
+    def frames():
+        count=0
+        while True:
+            b=p.stdout.read(size)
+            if not b:break
+            if len(b)!=size:raise RuntimeError('truncated encoded-period RGB frame')
+            count+=1
+            if count%FPS==0:guard(d)
+            yield np.frombuffer(b,np.uint8).reshape(h,w,3)
+    try:
+        result=motion_receipt(frames())
+        if p.wait()!=0:raise RuntimeError('encoded-period interior decode failed')
+        guard(d)
+        return result
+    finally:
+        p.stdout.close()
+        if p.poll() is None:p.kill();p.wait()
+
 def seam_receipt(kernel,d):
     import numpy as np
     guard(d)
@@ -114,9 +193,11 @@ def seam_receipt(kernel,d):
         a=np.abs(x.astype(np.int16)-y.astype(np.int16));return float(a.mean()),float((a>30).mean())
     seam=met(f[3],f[0]);adj=[met(f[0],f[1]),met(f[2],f[3])]
     if seam[0]>max(.5,2*max(x[0] for x in adj)) or seam[1]>.005:raise RuntimeError(f'FULL RES SEAM HOLD: {seam} vs {adj}')
+    interior=encoded_period_motion(kernel,d)
+    if interior['flags']:raise RuntimeError('ENCODED INTERIOR REVIEW HOLD: '+json.dumps(interior,sort_keys=True))
     rows=list(stream_packets(kernel,'v:0'))
     if len(rows)!=600 or 'K' not in rows[0]['flags'] or any(int(x['pts'])!=i*1000 or int(x['dts'])!=i*1000 or int(x['duration'])!=1000 for i,x in enumerate(rows)):raise RuntimeError('kernel packet timing/closed GOP gate')
-    return {'seam':seam,'adjacent':adj,'video_packets':rows,'kernel_sha256':sha(kernel),'geometry':[1920,1080,24],'period_frames':600}
+    return {'seam':seam,'adjacent':adj,'video_packets':rows,'kernel_sha256':sha(kernel),'geometry':[1920,1080,24],'period_frames':600,'encoded_period_motion':interior}
 def verify_video_rows(rows,template,count):
     n=0
     for row in rows:

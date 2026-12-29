@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-28 21:03 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-28 21:10 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 21:10 ET — verified release checkpoint and future long frequency-sync badge
+
+- **68 unique ordinary QA editions (16 long,52 Shorts), 51 ordinary confirmed Public (40 HD,11 SD), three scheduled, ten held and four ready.** Including the separately verified 11-hour HD release, **52 confirmed Public total (41 HD,11 SD)**. #146 replacement is now independently observed Public HD at 1:11:11 after the owner-approved removal of its stalled *private* predecessor; no further duplicate upload. Corrected #33 11-second Short is verified Public HD. The three scheduled editions are #9 22-second Short at 21:12, Emerald 1:11:11 at 21:13, and #7 33-second Short at 21:16; actual future Public visibility not yet inferred.
+- Four READY or local-QA-ready editions: #151 long; #139 stationary sand 44-second Short; #52 Amber Hollow Coil 44-second `Just breathe` Short with verified owner-only archive; #143 Amber Prism 55-second `Just breathe` Short with local QA passed, remote packaging still pending. Keep Prism at end of queue. Exactly **2/30 unique newly rendered Just breathe cohort editions** have been verified centrally; this counts completed unique renders, not published videos, and is not per-worker. No count increment on retries or duplicates. Preserve previous in-flight/finished work and correct draft holds.
+- Owner's 21:06 future long-cover direction: prominent highlighted **FREQUENCY-SYNCED PORTAL**, **FREQUENCY-SYNCED SAND** or **FREQUENCY-SYNCED FRACTAL** badge appropriate to the actual art family, exclusively when native audio-to-visual mapping is verified. Keep large clear frequency (Hz), duration and existing approved composition/LEFT-RIGHT ledger. Existing future long hook cycle (BRAIN RESET / CHAKRA TUNING / HEALING FREQUENCY) remains as art/meditation-theme labels only, no medical or therapeutic claims. No retroactive edit to previous releases or already transferred media. Exact current Shorts hook and hashtags remain unchanged.
+- Existing confirmed redundant local cleanup is approximately 9.689 GB. Additional exact posted-file cleanup remains in progress and is **not** counted until a verified receipt; preserve native sources, QA/code, recovery, active assets and all unresolved dependencies. Ordinary supported release checks and resource floors remain; no paid service, newly generated vocals, infant editions, or duplicate/limit-bypassing submissions.
+
 
 ## 2026-12-28 21:03 ET — 30-edition Shorts hook cohorts and latest observed release state
 

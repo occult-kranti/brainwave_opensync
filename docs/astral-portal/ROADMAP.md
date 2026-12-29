@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 01:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 02:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 02:47 ET — 1,200-public target and separate creator queues
+
+- Revised channel target: **1,200 unique public YouTube videos total**, not an additional 1,200. Rolling verified 244 (last full count 235 plus seven Shorts and two longs); 956 remaining, full recount pending. Eight of ten latest portrait Mandelbrot releases are Public; two remain private pending approved text covers. Two historical native long editions are Public with temporary actual-frame thumbnails; retain their canonical covers for ordinary quota reset, not re-render or duplicate.
+- Independent release lanes: continue eligible long-form/Shorts alongside a fresh 30-video, 57-second TikTok cohort. Rotate actual approved visual families, colors, deep fractal views and opening hooks; preserve native audio. Release the exact same 30 files to YouTube only after all 30 have verified Public TikTok receipts. Do not count submissions, checks or drafts as public. No quota or eligibility bypass.
+- Spotify audio-first: save eligible existing original audio episodes only as private drafts for owner review; never publish or schedule on the owner's behalf. Twelve audio saves were verified, two later personally published by the owner; three separately requested video drafts verified. Prepare corresponding video only for actual owner-published audio, using varied approved seamless visual kernels and exact original audio. No automatic replacement of public episodes.
+- Reusable source-linked video-loop engine: [creator loop implementation](https://github.com/occult-kranti/brainwave_opensync/tree/c5218360502124679b882f2a07c0d17707e2cb93/publishing/spotify_exact_loop), seven tests and exact AAC packet evidence. Actual render admission remains guarded by resource availability; no claim of completed production video before full QA.
+- Storage-first release preserved: only reclaim exact authorized published/generated recovery copies after required proof and support preservation; retain source, active cross-platform masters, canonical covers and audit evidence. No public-video removal, permanent purge or paid tooling. Continue actual studio deep-zoom variants, native fullscreen aspect, contrasting color rotation, fine sand feeder, and truthful metadata, without guaranteed outcomes or platform-ad claims.
 
 ## 2026-12-29 01:47 ET — Storage-first release, compact long-form recovery
 

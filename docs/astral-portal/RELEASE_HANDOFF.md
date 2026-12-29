@@ -1,5 +1,14 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-29 07:47 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-29 08:52 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-29 08:52 ET — Publishing restored; platform daily limit respected
+
+- **262/1,200 unique Public YouTube videos** (938 remaining; rolling verified count). A previously uploaded 288 Hz black-screen long (3:33:33 display) and a distinct 183 Hz Root Fire Short (33-second display) each passed all Studio checks, received publication confirmation, and appeared as Public. An additional 1:11:11 Tempered Steps black-screen long transferred completely, was saved as a private draft, finished processing and was still checking at the last observation.
+- YouTube explicitly reported **Daily upload limit reached** on the next verified Crown Short. Keep that exact file and the other ready masters queued; do not attempt to bypass the daily restriction with alternative interfaces, accounts or duplicate uploads. Only the already-accepted draft may advance after actual checks. Custom thumbnail cooldown is separate; black-screen covers are evidence-bound, reviewed and applied only on the same existing videos after the normal limit resets. Existing artwork drafts remain subject to the finalized cover gate.
+- Additional native QA-ready editions include Great Pyramid-inspired fine sand (300 Hz equal-channel audio, 33-second display) and Breath Pacer black-screen listening (0.1 Hz binaural, 1:11:11 display). Independent lanes continue within measured resource floors. The large Heart Reef master remains capacity-held.
+- TikTok-first cohort: **4/30 Public**, one additional exact 57-second fine-sand video submitted and under review, one distinct Star Door 57-second transfer awaiting content checks. Preserve each exact original through both platforms; no early crossposting.
+- Spotify: **23 verified new audio saves**, 18 private audio drafts and five owner-published, plus two private video drafts and one owner-published video. El Castillo and Teotihuacan inspired studies were saved as private audio drafts with exact 3:45 display and honest synthesized-tone descriptions. No assistant publication or scheduling. Forty-one additional eligible-source candidates remain.
+- Exact public Short raw cleanup reclaimed another 57.0 MB of local allocated storage and 57.0 MB of separately recoverable Drive Trash. Cumulative local cleanup about 7.397 GB and Drive Trash about 0.789 GB; prior Library Trash 13.82 GB. No account quota claim, no deletion of original audio, support or active cross-platform files. The newly public black-screen long remains raw-held until complete cover evidence review.
 
 ## 2026-12-29 07:47 ET — Verified release count, protected cover backfill and independent queue
 

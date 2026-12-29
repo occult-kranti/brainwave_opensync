@@ -1,5 +1,10 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-29 15:17 ET (latest source and release checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-29 15:32 ET (latest release policy and source checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-29 15:32 ET — Release sequence and prepared fractal context
+
+- Continue eligible Shorts with rotating visual colors and native cover frames. New long-form uploads stay private drafts until approved custom covers can be saved. After the normal thumbnail allowance returns, backfill missing or unapproved long-form covers without rerendering or changing existing public visibility. Schedule eligible verified private longs 1–30 minutes ahead; this supersedes the earlier 1–10-minute window. Current verified public total 264 / 1,200; no new upload claimed.
+- [Kundalini source optimization](https://github.com/occult-kranti/astral-portal/tree/bfaf76aedb5911623f9ff4976d429a5ec6fc22c2/studio) prepares immutable native catalog and RGB values once per edition, preventing per-frame reparse and drift. Ten written regression cases are pending real execution and actual decoded native canary; throughput and visual quality not yet certified. Check actual last Public palette before release, hold/reorder eligible candidates if repeated, never reseed a completed edition. All previous media and live Site unchanged.
 
 ## 2026-12-29 15:17 ET — Kundalini Mandelbrot production recipe
 

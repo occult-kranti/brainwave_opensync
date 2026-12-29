@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 09:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 12:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 12:47 ET — Encoded visual-period continuity qualification
+
+- Added a separate [Spotify exact-loop interior-motion QA prototype](https://github.com/occult-kranti/brainwave_opensync/tree/feat/spotify-encoded-interior-qa-20261229/publishing/spotify_exact_loop) at commit `646b5608238ddad80ac79de85a5a5ec5f4b7ee49`. Actual Python source tests passed **13/13** (seven existing plus six new).
+- A correct seam and repeated packet sequence alone cannot detect a static period or abrupt interior frame. The isolated prototype now incrementally decodes the single 25-second encoded period (600 frames, 160×90 RGB), holds on static motion, a prolonged near-identical run or conspicuous internal RGB/luminance transitions, and retains the original full-resolution seam and exact native AAC/packet timing gates. A normal moving fixture passes; static, one-frame outlier, freezing, truncation and mux-hold cases are covered. This is a conservative review heuristic, not photosensitivity certification. Real encoded production-kernel testing remains pending; no production deployment, merge or rerender of any delivered master. Existing Spotify matches are not presumed defective and remain private for the owner.
+- Both independent worker placement preflights for the compact Breath Pacer Ascend master confirmed insufficient protected working disk: the originating worker was 707,841,836 bytes short, and the alternate was 791,344,918 bytes short including the archive. Preserve the exact recovery and existing files; no restore or deletion was performed. Reassess only when actual headroom changes.
+- Release totals remain last verified **263/1,200 Public YouTube** (937 remaining), **7/30 TikTok Public**, one TikTok reviewing and next exact video ready, 25 Spotify audio saves (20 private drafts and five owner-published), two private video drafts and one owner-published. The 57-second TikTok-first cohort remains separate from ordinary YouTube releases; retain exact cross-platform files. No additional publication or transfer was verified during the repeated cloud connection failures. Normal cloud reconnect is scheduled for 13:30 ET; daily YouTube and thumbnail cooldown checks remain separate. No bypasses or duplicate attempts.
 
 ## 2026-12-29 09:47 ET — Verified release checkpoint and compact visual recovery
 

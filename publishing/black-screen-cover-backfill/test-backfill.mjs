@@ -63,4 +63,22 @@ mutate(full,'original_probe',x=>x.source_qa_sha256=full.pins.source);
 assert.equal(run(full).status,'COVER_BACKFILL_QA_PASS');n++;
 fail(f=>mutate(f,'cover_candidate',x=>x.status='PASS'),/candidate must remain review-only/);
 fail(f=>mutate(f,'studio',x=>x.duration='1:11:12'),/current Studio mismatch duration/);
+
+function nested(){
+ const f=fixture();f.expected.cover_labels={hook1:'QUIET',hook2:'EVENING',details:'4 TONES · BOTH CHANNELS'};
+ const q=JSON.parse(f.raw.cover);
+ q.labels=[{role:'frequency',text:f.expected.hz,bounds:[10,10,140,26]},{role:'preset',text:f.expected.preset.toUpperCase(),bounds:[10,33,140,43]},{role:'hook1',text:'QUIET',bounds:[10,50,140,64]},{role:'hook2',text:'EVENING',bounds:[10,71,140,85]},{role:'duration',text:f.expected.duration,bounds:[10,92,140,106]},{role:'screen',text:f.expected.mode,bounds:[10,113,140,123]},{role:'details',text:'4 TONES · BOTH CHANNELS',bounds:[10,130,140,140]}];
+ const c={proof:{video_sha256:f.expected.master_sha256},candidates:{LEFT:{cover:{sha256:q.cover_sha256},mobile:{sha256:q.mobile_sha256},receipt:{status:'REVIEW_ONLY',publisher_must_reverify:true,spec:{side:'LEFT'},proof:{edition_id:f.expected.edition_id,source_video_sha256:f.expected.master_sha256,qa_sha256:f.pins.source_evidence},adapter_sha256:f.expected.cover_renderer_sha256,cover_sha256:q.cover_sha256,preview_sha256:q.mobile_sha256,layout:q.labels.map(l=>({role:l.role,text:l.text,mobile_bounds:l.bounds}))}}}};
+ f.raw.cover_candidate=text(c);f.pins.cover_candidate=hash(f.raw.cover_candidate);q.candidate_sha256=f.pins.cover_candidate;f.raw.cover=text(q);f.pins.cover=hash(f.raw.cover);return f;
+}
+function syncNested(f){let c=JSON.parse(f.raw.cover_candidate),q=JSON.parse(f.raw.cover);q.candidate_sha256=hash(text(c));f.raw.cover=text(q);f.pins.cover=hash(f.raw.cover);return f}
+assert.equal(run(nested()).status,'COVER_BACKFILL_QA_PASS');n++;
+let f2=nested();mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.status='PASS');assert.throws(()=>run(syncNested(f2)),/candidate must remain review-only/);n++;
+f2=nested();mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.publisher_must_reverify=false);assert.throws(()=>run(syncNested(f2)),/independent review/);n++;
+f2=nested();mutate(f2,'cover',x=>x.labels[5].bounds=[10,113,140,122]);assert.throws(()=>run(f2),/bounds mismatch/);n++;
+f2=nested();mutate(f2,'cover',x=>x.labels[5].bounds=[10,113,140,121]);mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.layout[5].mobile_bounds=[10,113,140,121]);assert.throws(()=>run(syncNested(f2)),/mobile label too small/);n++;
+f2=nested();mutate(f2,'cover',x=>x.labels[6].bounds=[10,130,140,138]);mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.layout[6].mobile_bounds=[10,130,140,138]);assert.throws(()=>run(syncNested(f2)),/mobile label too small/);n++;
+f2=nested();mutate(f2,'cover',x=>x.labels[6].text='NO ADS');mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.layout[6].text='NO ADS');assert.throws(()=>run(syncNested(f2)),/wrong label|misleading/);n++;
+f2=nested();mutate(f2,'cover_candidate',x=>x.candidates.LEFT.receipt.proof.qa_sha256=hash('wrong receipt'));assert.throws(()=>run(syncNested(f2)),/native QA lineage/);n++;
+f2=nested();mutate(f2,'cover_candidate',x=>x.candidates.LEFT.cover.sha256=hash('wrong image'));assert.throws(()=>run(syncNested(f2)),/candidate cover mismatch/);n++;
 console.log(n+' backfill fixtures PASS; no Studio or network actions');

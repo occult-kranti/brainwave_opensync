@@ -64,7 +64,35 @@ function verifySource(q,e){
    require(rel.some(x=>x<=.10)&&rel.some(x=>x>=.40&&x<=.60)&&rel.some(x=>x>=.90),'black sample coverage incomplete');
  }
 }
-function verifyMobile(q,e){
+function verifyCandidate(candidate,e,q,pins){
+ if(!candidate.candidates){eq(candidate.status,'REVIEW_ONLY','candidate must remain review-only');return null}
+ require(candidate.status===undefined||candidate.status==='REVIEW_ONLY','ambiguous candidate status');
+ const c=candidate.candidates[e.side];
+ require(c&&c.receipt&&c.cover&&c.mobile,'selected side candidate absent');
+ const r=c.receipt;
+ eq(r.status,'REVIEW_ONLY','candidate must remain review-only');
+ eq(r.publisher_must_reverify,true,'candidate requires independent review');
+ eq(r.spec?.side,e.side,'candidate side mismatch');
+ eq(r.proof?.edition_id,e.edition_id,'candidate edition mismatch');
+ eq(r.proof?.source_video_sha256,e.master_sha256,'candidate master mismatch');
+ eq(candidate.proof?.video_sha256,e.master_sha256,'candidate frame master mismatch');
+ eq(r.proof?.qa_sha256,pins.source_evidence,'candidate native QA lineage mismatch');
+ eq(r.adapter_sha256,e.cover_renderer_sha256,'candidate renderer mismatch');
+ eq(c.cover.sha256,q.cover_sha256,'candidate cover mismatch');
+ eq(c.mobile.sha256,q.mobile_sha256,'candidate mobile mismatch');
+ eq(r.cover_sha256,q.cover_sha256,'candidate receipt cover mismatch');
+ eq(r.preview_sha256,q.mobile_sha256,'candidate receipt mobile mismatch');
+ require(Array.isArray(r.layout)&&r.layout.length===7,'candidate seven-label layout required');
+ require(Array.isArray(q.labels)&&q.labels.length===7,'independent seven-label review required');
+ for(const l of r.layout){
+   const ql=q.labels.find(x=>x.role===l.role);
+   require(ql,'candidate label missing from independent review');
+   eq(ql.text,l.text,'candidate reviewed text mismatch');
+   eq(JSON.stringify(ql.bounds),JSON.stringify(l.mobile_bounds),'candidate reviewed bounds mismatch');
+ }
+ return r;
+}
+function verifyMobile(q,e,nested){
  eq(q.schema,'opensync.black-cover-qa.v1','cover QA schema');
  identity(q,e);
  eq(q.side,e.side,'wrong side');
@@ -77,8 +105,9 @@ function verifyMobile(q,e){
  require(q.cover_decoded&&q.cover_decoded.width===1280&&q.cover_decoded.height===720,'wrong decoded cover size');
  require(q.preview_decoded&&q.preview_decoded.width===320&&q.preview_decoded.height===180,'wrong decoded mobile size');
  eq(q.mobile_source_cover_sha256,q.cover_sha256,'mobile derivative mismatch');
- const roles={frequency:e.hz,preset:e.preset.toUpperCase(),duration:e.duration,mode:e.mode};
- require(Array.isArray(q.labels)&&q.labels.length===4,'missing or unapproved visible labels');
+ const roles=nested?{frequency:e.hz,preset:e.preset.toUpperCase(),duration:e.duration,screen:e.mode,hook1:e.cover_labels?.hook1,hook2:e.cover_labels?.hook2,details:e.cover_labels?.details}:{frequency:e.hz,preset:e.preset.toUpperCase(),duration:e.duration,mode:e.mode};
+ if(nested)for(const k of ['hook1','hook2','details'])safeText(roles[k]);
+ require(Array.isArray(q.labels)&&q.labels.length===Object.keys(roles).length,'missing or unapproved visible labels');
  const seen=new Set();
  for(const x of q.labels){
    require(Object.hasOwn(roles,x.role)&&!seen.has(x.role),'unknown/duplicate visible label');seen.add(x.role);
@@ -127,10 +156,10 @@ export function backfillGate({expected:e,raw,pins,coverBytes,mobileBytes,stage,n
  proofClock(current.observed_at_ms,now);
  require(current.processing==='COMPLETE'&&current.checks==='CLEAR','unsettled Studio processing/checks');
  const candidate=verifiedJSON(raw.cover_candidate,pins.cover_candidate,digest,decode,'original cover candidate');
- eq(candidate.status,'REVIEW_ONLY','candidate must remain review-only');
  const qa=verifiedJSON(raw.cover,pins.cover,digest,decode,'cover QA');
+ const chosen=verifyCandidate(candidate,e,qa,pins);
  eq(qa.candidate_sha256,pins.cover_candidate,'cover candidate lineage mismatch');
- verifyMobile(qa,e);
+ verifyMobile(qa,e,!!chosen);
  require(coverBytes instanceof Uint8Array&&mobileBytes instanceof Uint8Array,'actual cover/mobile bytes required');
  require(coverBytes.length>0&&coverBytes.length<2_000_000&&mobileBytes.length>0&&mobileBytes.length<2_000_000,'cover byte limits');
  eq(digest(coverBytes),qa.cover_sha256,'cover bytes mismatch');

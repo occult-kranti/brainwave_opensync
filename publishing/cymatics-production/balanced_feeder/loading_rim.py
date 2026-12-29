@@ -11,11 +11,11 @@ from stationary_flow import StationaryFlowCadence
 from outer_rim_width25 import NEW_INNER,NATIVE_OUTER
 
 # Total compact support = 3% circumference; raised-cosine luminous core is
-# narrower. Maximum local inward redistribution = .006 of plate radius.
+# narrower. Maximum local inward redistribution = .024 of plate radius.
 SUPPORT_FRACTION=.03
-LOCAL_INWARD=.006
-MAX_EXCESS_GAIN=1.10
-PIXEL_HEADROOM_CAP=.22
+LOCAL_INWARD=.024
+MAX_EXCESS_GAIN=4.5
+PIXEL_HEADROOM_CAP=.55
 SOURCE_SPREAD=.03  # radians, within the visible feeder core
 
 def _phase(source_frame,cadence,angle_fn):

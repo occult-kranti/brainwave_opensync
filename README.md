@@ -9,6 +9,13 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-29 18:47 ET — Shorts discovery bundle and existing episode visuals
+
+- Future Shorts use five generic discovery/format hashtags together: `#fyp #shortsfeed #shortvideo #youtubeshorts #shortsvideo`, alongside the accurate permanent and visual/preset tags. Deduplicate, preserve the verified audio and title, and avoid unrelated topic tags, false popularity claims or retroactive edits. Long-form packaging is unchanged.
+- Treat the next ten distinct Shorts as a five-tag bundle rollout, not an isolated hashtag trial. Compare 24-hour and seven-day results with historical Shorts matched by visual family, hook, duration and posting window, where available. Log exact tags and actual public timestamp, Shorts Feed and Search traffic separately, engaged views and retention metrics when available. If no matched history exists, report a descriptive baseline. A [December 2026 observational study](https://faceless3d.com/research/youtube-shorts-hashtags) did not establish a clear lift from generic reach tags; this rollout is not a performance guarantee. Follow [YouTube hashtag guidance](https://support.google.com/youtube/answer/6390658).
+- Extend matching visual upgrades only to additional already-published Spotify episodes explicitly requested by the owner. Verify exact original audio, duration, current episode state and unique identity; preserve the existing episode and publication state. Other eligible Spotify episodes remain private drafts, not scheduled or published. Four prior existing-episode video upgrades verified; new episode inventory pending connection recovery.
+- YouTube public total remains 264/1,200 last verified. Three processed private Shorts require exact source and Studio checks before release. New long-form uploads remain private drafts, TikTok remains paused. No new render, upload or platform mutation claimed in this checkpoint.
+
 ## 2026-12-29 17:47 ET — Draft-first long-form releases and prioritization
 
 - **Current release direction supersedes earlier scheduling plans:** eligible YouTube Shorts remain public with native preview covers permitted; new long-form videos stay private drafts even after their independently checked finalized covers are saved, ready for owner-directed release. Previously published long-form covers may be repaired without changing visibility or rerendering. Rotate distinct visuals and colors, keep the finalized source-based cover gate, and respect separate upload and custom-thumbnail limits. Last verified YouTube public total remains 264/1,200; no new public release claimed.

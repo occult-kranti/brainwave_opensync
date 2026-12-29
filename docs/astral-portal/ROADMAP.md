@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 20:43 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 20:45 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 20:45 ET — authoritative #146 transfer correction and approved sand default
+
+- Reopening the same existing #146 private draft at 20:45 ET shows an **81% uploading** indication conflicting with the server list's pending-processing state. Last confirmed private transfer is 81%; actual transfer completion is **not verified**. Current independent Studio verification is required; monitor the same draft and never create a duplicate. This supersedes the previous wording that represented pending processing as a definite advance. #010 remains fully transferred with HD processed and checks pending; no Public claim.
+- Owner expressly approved the final sand design at 20:44 ET. Pin its verified source as the future default: the approved stationary outer rail/feeder, fine fixed-mass grains, and long inner rotation rules recorded in the preceding native rail-flow handoff. Preserve finished/current media and exact per-preset native QA requirements.
+
 
 ## 2026-12-28 20:43 ET — latest long cover hook correction
 

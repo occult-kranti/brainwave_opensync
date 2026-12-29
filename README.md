@@ -9,6 +9,12 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-29 15:17 ET — Kundalini Mandelbrot production recipe
+
+- Next new Mandelbrot render editions use the native Kundalini twin journey, with four deterministic dice-inspired draws per edition, static bounded motion/depth/warp/phase variation, and inward-only continuous camera motion. Rotate seven contrasting native studio palettes globally across short and long formats: Garnet, Cyber Ion, Solar plexus, Citron Ultraviolet, Heart, Crimson Electric, Crown. Preserve actual audio; no extra translucent layers or reset between draws.
+- Source adapter, seven regression cases and documentation are committed in [astral-portal contrast branch](https://github.com/occult-kranti/astral-portal/tree/60a454651432e6f6ae694a279d88bcf4ddbde977/studio). Exact three-file readback verified. Python/native rendering tests still pending cloud recovery; candidate is not production-certified or published. Existing videos and live interactive Site unchanged. Next step: actual tests, native frame/seam/motion QA, then integrate the approved candidate into render rotation.
+- Public YouTube count remains 264 / 1,200 at last verified observation. Keep existing release eligibility and normal platform limits; no new upload claimed.
+
 ## 2026-12-29 14:50 ET — Short release and exact existing-episode visual recovery
 
 - YouTube rolling verified public total is **264 / 1,200**, with 936 remaining. The existing 432 Hz Evening Unwind Crimson Hollow Coil 44-second Short was released after upload, processing and checks completed. This was a previously transferred eligible draft, not a new upload. New uploads remain held pending the ordinary channel limit reset; native Short covers are acceptable and the separate custom-thumbnail limit remains respected.

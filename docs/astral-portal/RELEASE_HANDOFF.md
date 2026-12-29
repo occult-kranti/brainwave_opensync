@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-28 21:46 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-28 21:52 ET (latest verified release and transfer checkpoint). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-28 21:52 ET — hourly release and render-stock checkpoint
+
+- Latest verified dashboard: **79 ordinary QA (19 long,60 Shorts), 59 ordinary Public (48 HD,11 SD), one scheduled, ten held and nine ready (three long,six Shorts)**. Including the separate 11-hour Public HD release = **60 confirmed Public total (49 HD,11 SD)**. #151 Violet Star Door 1:11 is now independently verified Public HD. #146 Indigo was last observed scheduled for 21:52; do not infer Public visibility from the scheduled time. Preserve exact release identity and distinct state counters.
+- #139 Emerald Ascend 11:11 has been archived with separate QA. New #143 Blue Drift 22:22 long and #139 Crimson Ascend 11-second Type A Short have passed local QA; archive pending. #154 restoration retry is ongoing under strict resource guards, not complete. Central Just breathe cohort **10/30 unique new renders**, not published count; preserve existing typography, hook, frequency-sync badge and future-only design rules without retroactive edits.
+- Current-session Drive recoverable Trash remains **26 exact final-only objects, 1,975,485,389 bytes (about 1.975 GB)**; no quota claim. Latest root local redundant staging cleanup gained an additional verified approximately 7.67 GB, separate from Drive accounting. Preserve all native sources, code, covers, QA, manifests, active/reverse-dependent and unresolved assets; no permanent deletion, published-media removal, duplicate upload, new paid work or weakened guards.
+
 
 ## 2026-12-28 21:46 ET — verified Public HD releases, source-only typography integration and exact archive cleanup
 

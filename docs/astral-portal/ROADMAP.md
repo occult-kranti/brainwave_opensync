@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 21:10 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 21:22 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 21:22 ET — verified releases, archive cleanup, and frequency-sync evidence gate
+
+- Latest reconciled dashboard: **71 ordinary QA (17 long,54 Shorts), 54 ordinary Public (43 HD,11 SD), two private checking, ten held, five ready (two long,three Shorts)**. Including separate verified 11-hour HD release = **55 confirmed Public total (44 HD,11 SD)**. #143 Emerald Ascend 1:11:11, #9 Sapphire 22-second Short and #7 Crimson 33-second Short are independently verified Public. #139 and #52 exact 44-second Shorts have completed transfer and await checks; not Public. New #145 Emerald 55-second Short owner-only archived; #151 Violet Door 1:11 Short and #154 sand 22:22 long have local QA passed but archive pending; #151 2:22:22 guarded restoration remains active. Maintain distinct ready, checking, processing and independently observed Public states; never resubmit an existing exact edition.
+- Centrally **4/30 unique Just breathe cohort renders** verified; this is new-render count, not publication count. Finish the first 30 and then alternate the two approved hook variants individually. Preserve exact edition uniqueness and existing future-only text, hashtags, palette, cover-side and long-theme rules.
+- Future `FREQUENCY-SYNCED PORTAL/SAND/FRACTAL` badge is evidence-gated: record the actual verified native audio input/carrier/beat/modulation as applicable, the explicit mapped slow visual parameter and conversion relation, and a sampled native canary response showing the mapping. Identify fixed rail/plate rhythms separately rather than portraying them as measured audio-driven values. Only claim synchronization of the actual mapped parameters; preserve original source and QA. No implication of medical efficacy or arbitrary choice presented as measured sync.
+- User-authorized recoverable Drive cleanup: 20 exact, owner-only, final-video-only archive objects from verified Public HD with no notices or current dependencies moved to Trash, **1,465,948,528 bytes (about 1.466 GB)**. Individual operation receipts and complete fresh parent listings confirmed absence; native sources, covers, manifests, QA, supporting media and mixed-content Short archives retained. No permanent deletion, online post removal or quota reclamation claim. Verified root plus earlier worker redundant local staging cleanup approximately **13.504 GB**; other cleanup awaits exact reconciliation and is not counted. Continue under existing resource floors, no duplicate release, paid service, new vocals, infant editions or platform-limit bypass.
+
 
 ## 2026-12-28 21:10 ET — verified release checkpoint and future long frequency-sync badge
 

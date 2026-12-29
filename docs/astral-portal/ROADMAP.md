@@ -1,7 +1,7 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 20:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 20:43 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
 
-## 2026-12-28 20:47 ET — hourly verified release, new Shorts hook, rail flow and source-only performance improvements
+## 2026-12-28 20:43 ET — hourly verified release, new Shorts hook, rail flow and source-only performance improvements
 
 - Latest independently verified dashboard: **65 ordinary QA editions (16 long,49 Shorts), 48 ordinary Public (37 HD,11 SD), zero scheduled, 13 held including three design-hold Shorts, two transferred private longs awaiting checks/processing, and two exact ready long masters.** Three of the 49 Shorts passed A/V QA but remain on cosmetic release HOLD. Including the separate 11:11:11 Sacral Public HD release, **49 confirmed Public total (38 HD,11 SD)**. #154 stationary sand 11:11 is confirmed Public HD, no notices and RIGHT cover; the sole publication-order cover ledger now records next LEFT. Preserve this global ledger; Shorts, retries, prior repairs and the special 11-hour retrofit are excluded. Do not advance the count or side upon mere transfer.
 - Active long transfer reconciliation: #146 Wavelength Descent 1:11:11 has advanced to server-pending processing, not a stale client percentage. #010 432 Hz Evening Unwind 1:11:11 completed full transfer and HD processing but checks remain pending. Both are private, not Public and not to be resubmitted. #151 2:22:22 and #143 Emerald Ascend 340 Hz 1:11:11 have exact owner-only ready masters, no uploads yet. Three 11/22/33-second Shorts have completed transfer to PRIVATE, but their prior visual hooks omitted top/bottom text; hold for regeneration/reconciliation and prevent duplicate publication. No speculative Public or processing claims.

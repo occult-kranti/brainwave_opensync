@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-28 21:22 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-28 21:46 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-28 21:46 ET — verified Public HD releases, source-only typography integration and exact archive cleanup
+
+- Latest observed dashboard: **77 ordinary QA (18 long,59 Shorts), 58 ordinary Public (47 HD,11 SD), two scheduled, ten held and seven ready (two long,five Shorts).** Including the separately verified 11-hour Public HD release = **59 confirmed Public total (48 HD,11 SD)**. New #151 312 Hz Blue Drift 2:22:22 and #52 Amber Hollow Coil 44-second Short are verified Public HD. #151 Violet Door and #146 Indigo are scheduled at 21:48 and 21:52 respectively; neither is counted as Public until a fresh observation. Maintain exact release identity and the existing shared cover-side ledger; no duplicate or retroactive media edits.
+- Central **9/30 unique Just breathe newly rendered editions** verified, not publication count. Owner-approved typography Option A is the future default; exact native source integration at [96dc089](https://github.com/occult-kranti/brainwave_opensync/commit/96dc089188283bd91877fcb790f72bc1da625e07), including native portrait overlay/fade verification. #33 Sapphire and #146 Crimson are the first two A renders. Preserve source-specific top/bottom text, central three-line hook and exact original duration units, actual t=2 cover, 2–6-second fade, and cohort rules. The source checkpoint is not a deployment or release claim for every asset.
+- #154 long partial restoration stopped under its resource guard; retry only after current cleanup and fresh resource admission, no lowering the guard or speculative completion. Protect all ready, private, held and active source/QA assets.
+- #151 2:22:22 exact published master cleanup: full local SHA check confirmed before removal. Six separately verified owner-only final-video-only compressed archive objects, **509,536,861 bytes**, moved to recoverable Trash; all six individual operations succeeded and complete original-folder readback confirmed absence. Ten retained support objects include both cover variants, QA, original t=2 cover, proof/code and checksum/restore manifests; native audio and source handoff retained. Combined current-session Drive cleanup **26 objects, 1,975,485,389 bytes (about 1.975 GB)** in recoverable Trash, not reclaimed quota. Never permanently delete or remove YouTube publications, and retain mixed-content archives with unique support. Existing authorized cleanup, native-source integrity and no-paid/new-vocals/infant/limit-bypass rules unchanged.
+
 
 ## 2026-12-28 21:22 ET — verified releases, archive cleanup, and frequency-sync evidence gate
 

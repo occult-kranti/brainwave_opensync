@@ -9,6 +9,11 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-29 15:32 ET — Release sequence and prepared fractal context
+
+- Continue eligible Shorts with rotating visual colors and native cover frames. New long-form uploads stay private drafts until approved custom covers can be saved. After the normal thumbnail allowance returns, backfill missing or unapproved long-form covers without rerendering or changing existing public visibility. Schedule eligible verified private longs 1–30 minutes ahead; this supersedes the earlier 1–10-minute window. Current verified public total 264 / 1,200; no new upload claimed.
+- [Kundalini source optimization](https://github.com/occult-kranti/astral-portal/tree/bfaf76aedb5911623f9ff4976d429a5ec6fc22c2/studio) prepares immutable native catalog and RGB values once per edition, preventing per-frame reparse and drift. Ten written regression cases are pending real execution and actual decoded native canary; throughput and visual quality not yet certified. Check actual last Public palette before release, hold/reorder eligible candidates if repeated, never reseed a completed edition. All previous media and live Site unchanged.
+
 ## 2026-12-29 15:17 ET — Kundalini Mandelbrot production recipe
 
 - Next new Mandelbrot render editions use the native Kundalini twin journey, with four deterministic dice-inspired draws per edition, static bounded motion/depth/warp/phase variation, and inward-only continuous camera motion. Rotate seven contrasting native studio palettes globally across short and long formats: Garnet, Cyber Ion, Solar plexus, Citron Ultraviolet, Heart, Crimson Electric, Crown. Preserve actual audio; no extra translucent layers or reset between draws.

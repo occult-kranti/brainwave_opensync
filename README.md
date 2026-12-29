@@ -9,6 +9,12 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-29 16:40 ET — Future long-cover search theme rotation
+
+- Owner requested one relevant search theme in the empty opposite-side space of future long thumbnails, rotating across actual releases. Maintain finalized large Hz, audio preset, duration, actual artwork, truthful frequency-sync labels and left/right balance. Search phrases inform contextual labels such as Violet Flame Meditation, Astral Meditation, Spiritual Path, Brainwave Listening, Spiral Focus Meditation and Relaxing Tunnel Visuals. No misleading treatment, entrainment efficacy or unrelated guidance/astrology claims. The twelve exact source search phrases and eligibility mapping are documented in the new variant. Existing releases and approved historical cover backfill remain unchanged.
+- [Future-only opposite-side template](https://github.com/occult-kranti/brainwave_opensync/tree/775d2d041ce619babbc9aabbe0ec79b0cfb178fa/publishing/finalized-long-thumbnail) is source-committed, exact three-file readback verified, with six written but unexecuted regression cases. Canonical renderer unchanged; validate actual full/mobile thumbnail, safe background/contrast, exact source and non-collision before deployment. Cloud connection unavailable; no new render or platform action claimed.
+- Shorts remain priority; last verified YouTube 264/1,200 Public, TikTok 8/30 Public. Existing eligible drafts can proceed within supported checks; new transfers and custom covers remain subject to normal separate platform limits. New long drafts remain private until finalized cover is verified, then schedule 1–30 minutes ahead using fresh actual Studio clock/date/time zone. No duplicate upload or prior-public rescheduling.
+
 ## 2026-12-29 15:32 ET — Release sequence and prepared fractal context
 
 - Continue eligible Shorts with rotating visual colors and native cover frames. New long-form uploads stay private drafts until approved custom covers can be saved. After the normal thumbnail allowance returns, backfill missing or unapproved long-form covers without rerendering or changing existing public visibility. Schedule eligible verified private longs 1–30 minutes ahead; this supersedes the earlier 1–10-minute window. Current verified public total 264 / 1,200; no new upload claimed.

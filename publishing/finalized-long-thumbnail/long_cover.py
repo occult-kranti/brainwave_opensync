@@ -9,7 +9,7 @@ import hashlib, io, json, re, os, stat
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
-VERSION="long-cover-final-a-v1"
+VERSION="long-cover-final-a-v1.1"
 FONT_HASHES={"Inter_700Bold.ttf":"fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e",
              "Inter_400Regular.ttf":"a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"}
 THEMES={"BRAIN RESET":("BRAIN","RESET"), "CHAKRA TUNING":("CHAKRA","TUNING"), "HEALING FREQUENCY":("HEALING","FREQUENCY")}
@@ -75,12 +75,27 @@ def render(frame, spec:Spec, font_dir):
     # at focal region. Input must be a clean frame from the exact selected master.
     canvas=Image.new("RGB",(1280,720),spec.background)
     xx=np.arange(1000,dtype=np.float32)
-    if spec.side=="LEFT":
-        crop=raw.crop((0,0,1000,720));q=smooth((xx-155)/280);offset=(280,0);x=312
+    if spec.family=="SAND":
+        # Centered native circular plate must not be cut by the portal fade.
+        # Preserve the whole circular plate using a square, aspect-preserving
+        # crop, then blend only the surrounding 20px perimeter, outside the plate.
+        crop=raw.crop((280,0,1000,720)).resize((630,630),Image.Resampling.LANCZOS)
+        gy,gx=np.ogrid[:630,:630]
+        edge=np.minimum(np.minimum(gx,629-gx),np.minimum(gy,629-gy))
+        mask_array=(smooth(edge/20)*255).astype("uint8")
+        # The native centered plate, 0.89 of square height at most, fits
+        # into the fully opaque 590px inner zone. No painting over its ring.
+        require(np.all(mask_array[20:610,20:610]==255),"sand plate safe zone faded")
+        offset=(635,45) if spec.side=="LEFT" else (15,45)
+        x=312 if spec.side=="LEFT" else 953
+        canvas.paste(crop,offset,Image.fromarray(mask_array))
     else:
-        crop=raw.crop((280,0,1280,720));q=(1-smooth((xx-540)/215))*smooth((xx-216)/100);offset=(0,0);x=953
-    mask=Image.fromarray(np.broadcast_to((q*255).astype("uint8"),(720,1000)).copy())
-    canvas.paste(crop,offset,mask)
+        if spec.side=="LEFT":
+            crop=raw.crop((0,0,1000,720));q=smooth((xx-155)/280);offset=(280,0);x=312
+        else:
+            crop=raw.crop((280,0,1280,720));q=(1-smooth((xx-540)/215))*smooth((xx-216)/100);offset=(0,0);x=953
+        mask=Image.fromarray(np.broadcast_to((q*255).astype("uint8"),(720,1000)).copy())
+        canvas.paste(crop,offset,mask)
     d=ImageDraw.Draw(canvas); layout=[]; ivory="#F4FAFF";gold="#F4D9A2";muted="#C9DDE9"
     def t(role,txt,y,n,max_width,col,bold=True,stroke=1,min_size=20):
         f=ImageFont.truetype(str(B if bold else R),n)

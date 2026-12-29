@@ -9,6 +9,13 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-29 14:50 ET — Short release and exact existing-episode visual recovery
+
+- YouTube rolling verified public total is **264 / 1,200**, with 936 remaining. The existing 432 Hz Evening Unwind Crimson Hollow Coil 44-second Short was released after upload, processing and checks completed. This was a previously transferred eligible draft, not a new upload. New uploads remain held pending the ordinary channel limit reset; native Short covers are acceptable and the separate custom-thumbnail limit remains respected.
+- TikTok-first 57-second cohort: **8 / 30** verified public. Keep exact masters for both platforms; crosspost only after the entire TikTok cohort is confirmed. The next transferred clip has not been posted.
+- Recovered five pre-existing exact visual masters from compact archives: the restored files retained their original checksums and native audio packet timing. Four existing podcast episodes were verified in Creator Studio as video with their original episode identity and durations, after the owner authorized existing-episode visual updates. One pending episode requires identity/status verification after browser interruption; no duplicate or speculative retry. Private draft publication remains owner-only.
+- Continue title-only metadata updates with accurate acoustic versus spoken-guidance classification, exact episode identity, and unchanged media/status. Shared browser resource pressure interrupted some transfers; serialize heavy video attachment when necessary. No new rendering or paid service was used for the five recovered masters.
+
 ## 2026-12-29 12:47 ET — Encoded visual-period continuity qualification
 
 - Added a separate [Spotify exact-loop interior-motion QA prototype](https://github.com/occult-kranti/brainwave_opensync/tree/feat/spotify-encoded-interior-qa-20261229/publishing/spotify_exact_loop) at commit `646b5608238ddad80ac79de85a5a5ec5f4b7ee49`. Actual Python source tests passed **13/13** (seven existing plus six new).

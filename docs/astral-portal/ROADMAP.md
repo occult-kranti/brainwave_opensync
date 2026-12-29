@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 16:40 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 17:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 17:47 ET — Draft-first long-form releases and prioritization
+
+- **Current release direction supersedes earlier scheduling plans:** eligible YouTube Shorts remain public with native preview covers permitted; new long-form videos stay private drafts even after their independently checked finalized covers are saved, ready for owner-directed release. Previously published long-form covers may be repaired without changing visibility or rerendering. Rotate distinct visuals and colors, keep the finalized source-based cover gate, and respect separate upload and custom-thumbnail limits. Last verified YouTube public total remains 264/1,200; no new public release claimed.
+- TikTok posting is paused until the owner resumes it. Preserve the existing cohort; do not generate or upload additional TikTok-only assets or crosspost the incomplete cohort. Spotify remains eligible private drafts only, not scheduled or newly published by the pipeline. Existing episode corrections preserve identity and truthful audio classification.
+- Prioritize genuinely distinct native audio and visual sessions over interchangeable mass-produced variants. YouTube's [announced February 1, 2027 eligibility changes](https://support.google.com/youtube/answer/12843009) raise the full ads/Premium threshold to 1,000 subscribers plus 8,000 qualifying long-form watch hours in 365 days or 20 million qualifying Shorts views in 90 days. Earlier access criteria remain separate; threshold attainment does not guarantee approval. Follow the [channel monetization policies](https://support.google.com/youtube/answer/1311392).
+- No new render or platform upload verified since the previous checkpoint; connection recovery and actual native output tests remain pending. Source recipes and original assets are preserved.
 
 ## 2026-12-29 16:40 ET — Future long-cover search theme rotation
 

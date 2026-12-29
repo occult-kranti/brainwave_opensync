@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 03:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 04:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 04:47 ET — Black-screen release exception, verified native masters and laser preview
+
+- Rolling verified channel count remains **246 of 1,200 unique Public**, 954 remaining (last complete inventory 235 plus nine Shorts and two long releases). All ten recent portrait Mandelbrot Shorts are Public. No new platform publication was verified during this checkpoint.
+- Owner approved an exception for eligible genuine black-screen long editions: release with their native preview after exact processing/checks, then replace the thumbnail after the ordinary cooldown. Other longs remain private drafts until finalized custom covers are accepted. Three existing black-screen drafts await current status verification; the non-black Sapphire Star Door draft retains both approved canonical cover orientations.
+- Three additional independent black-screen masters passed complete frame/audio QA and exact private recovery: Wavelength Descent 2:22:22, Octave Return 1:11:11, and Simple Ratio Steps 2:22:22. Two non-retired, distinct portrait editions also passed native-audio and decoded-motion QA (Matched Steps and Wavelength Ascent). Only a verified physical master and supported publishing flow count as ready; a larger virtual Heart Reef remains capacity-held.
+- First full checkpointed 57-second native deep-fractal render passed 1,368 decoded frames and all ten segment joins, a continuous native stereo excerpt with correlation above 0.99999, five deep-chart crossings, no failed inward-motion windows or freezes, and caption clearing by six seconds. This is a TikTok-first candidate, not a publication. One of the 30 TikTok cohort is verified Public; no early YouTube crosspost. Spotify remains draft-only: 18 audio saves, 16 audio drafts plus three video drafts; two personally published by the owner.
+- Experimental optional Rave Laser overlay passed isolated source testing and offscreen OpenGL ES 3.2 shader compilation; disabled mode matched baseline pixel-for-pixel in 16 portrait/landscape cases, intensity monotonic and sampled motion non-strobing. Live site unchanged, responsive browser QA and source integration pending; previews are explicitly silent and experimental.
+- Managed publishing computer failed repeated normal reconnects. Independent production and strict resource-guarded validation continue; do not infer platform checks or completion from elapsed time, duplicate pending uploads or circumvent limits. Preserve exact native audio, protected cross-platform masters, and non-video support, and retain thumbnail assets until replacements are complete.
 
 ## 2026-12-29 03:47 ET — Native Short release, draft-first longs, resumable rendering
 

@@ -1,7 +1,7 @@
 import tempfile, unittest, json
 from pathlib import Path
 from dataclasses import replace
-from PIL import Image
+from PIL import Image, ImageDraw
 from long_cover import Spec, write, verify, file_sha
 FONTS="/usr/share/fonts/truetype/artifacts/inter"
 class Gate(unittest.TestCase):
@@ -56,6 +56,18 @@ class Gate(unittest.TestCase):
  def test_left(self):
   s=replace(self.s,side="LEFT",family="SAND",theme="BRAIN RESET",hz="288 Hz",duration="22:22",preset="ALIAS PROXY",details="MODELED SAND · EQUAL-CHANNEL PURE TONE")
   write(self.frame,s,FONTS,self.cover);self.assertEqual(self.check(s,side="LEFT")["status"],"PASS")
+ def test_sand_full_circle_both_sides(self):
+  # Ring at the native nine-tenths safe height, verify all four quadrants.
+  art=Image.new("RGB",(1280,720),"#080810");draw=ImageDraw.Draw(art)
+  draw.ellipse((320,40,960,680),outline="#fa55ed",width=10);art.save(self.frame,quality=100,subsampling=0)
+  for side,cx in (("RIGHT",330),("LEFT",950)):
+   s=replace(self.s,side=side,family="SAND",theme="BRAIN RESET",hz="312 Hz",duration="11:11",preset="PHASE REFERENCE",details="MODELED SAND · EQUAL-CHANNEL PURE TONE",source_sha256=file_sha(self.frame))
+   write(self.frame,s,FONTS,self.cover);self.assertEqual(self.check(s,side=side)["status"],"PASS")
+   im=Image.open(self.cover).convert("RGB")
+   for x,y in ((cx,84),(cx,636),(cx-276,360),(cx+276,360)):
+    # Each expected ring quadrant remains saturated magenta after JPEG.
+    pixels=[im.getpixel((i,j)) for i in range(x-5,x+6) for j in range(y-5,y+6)]
+    self.assertTrue(any(r>180 and b>150 and g<120 for r,g,b in pixels),(side,x,y))
  def test_wrong_font(self):
   f=self.p/"fonts";f.mkdir();(f/"Inter_700Bold.ttf").write_bytes(b"fake");(f/"Inter_400Regular.ttf").write_bytes(b"fake")
   with self.assertRaises(ValueError):verify(self.frame,self.s,f,self.cover,self.mobile,self.receipt,"RIGHT")

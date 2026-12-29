@@ -1,6 +1,11 @@
 # Astral Portal publishing roadmap
 Updated 2026-12-28 20:43 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
 
+## 2026-12-28 20:43 ET — latest long cover hook correction
+
+Owner's future **not-yet-uploaded LONG** thumbnail hook cycles in order: `BRAIN RESET` / `CHAKRA TUNING` / `HEALING FREQUENCY`. These are art/meditation-theme labels, not medical, therapeutic or effectiveness claims. They replace `STOP SCROLLING` on those future long covers only. Preserve the global LEFT/RIGHT publication-order side ledger and approved composition; do not change previously published or already transferred videos/covers. Shorts retain their new three-line `STOP SCROLLING` / duration / `CHALLENGE YOURSELF` center rule. #143 exact root restoration was measured at 29.2 seconds; no upload inferred. Prior #154 root duplicate cleanup remains verified.
+
+
 ## 2026-12-28 20:43 ET — hourly verified release, new Shorts hook, rail flow and source-only performance improvements
 
 - Latest independently verified dashboard: **65 ordinary QA editions (16 long,49 Shorts), 48 ordinary Public (37 HD,11 SD), zero scheduled, 13 held including three design-hold Shorts, two transferred private longs awaiting checks/processing, and two exact ready long masters.** Three of the 49 Shorts passed A/V QA but remain on cosmetic release HOLD. Including the separate 11:11:11 Sacral Public HD release, **49 confirmed Public total (38 HD,11 SD)**. #154 stationary sand 11:11 is confirmed Public HD, no notices and RIGHT cover; the sole publication-order cover ledger now records next LEFT. Preserve this global ledger; Shorts, retries, prior repairs and the special 11-hour retrofit are excluded. Do not advance the count or side upon mere transfer.

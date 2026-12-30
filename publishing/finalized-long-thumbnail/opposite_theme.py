@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw,ImageFont
 import numpy as np
 import long_cover as base
 
-VERSION='opposite-search-theme-v1'
+VERSION='opposite-search-theme-v1.1'
 BASE_SHA='807d417106517508426564d9f960af58cc385aa354674f2fa2e9470169320ec8'
 # Each row: exact owner search, truthful cover label, required independently
 # attested contextual tag, whether verified actual binaural audio is required.
@@ -79,14 +79,15 @@ def place_theme(im,spec,selection,font_dir,layout):
     lo,hi=(680,1254) if opposite=='RIGHT' else (24,590)
     mid=(lo+hi)//2
     color='#F4FAFF';fg=_lum([244,250,255])
-    background=np.array([int(spec.background[i:i+2],16) for i in (1,3,5)],dtype=np.int16)
-    # Try edge bands only, never the art's center. Top/bottom corners and
-    # centered edge strip are considered in deterministic priority order.
+    # Try bounded edge bands only, never the art's center. A dark, flat
+    # local patch need not exactly match the main typography substrate.
+    # Keep the original center first; move slightly toward the outer edge.
+    centers=tuple(dict.fromkeys([mid,mid+(24 if opposite=='RIGHT' else -24),mid+(-24 if opposite=='RIGHT' else 24),mid+(48 if opposite=='RIGHT' else -48)]))
     for font_px in range(48,35,-1):
         font=ImageFont.truetype(str(bold),font_px)
         if d.textlength(selection['label'],font=font)>hi-lo-12:continue
-        for y in (49,670,88,635):
-            box=list(d.textbbox((mid,y),selection['label'],font=font,anchor='mm',stroke_width=1))
+        for center,y in ((x,y) for y in (49,88,125,165,670,635) for x in centers):
+            box=list(d.textbbox((center,y),selection['label'],font=font,anchor='mm',stroke_width=1))
             if not (lo<=box[0]<box[2]<=hi and 24<=box[1]<box[3]<=696):continue
             mobile=[box[0]//4,box[1]//4,(box[2]+3)//4,(box[3]+3)//4]
             if mobile[3]-mobile[1]<9:continue
@@ -94,22 +95,27 @@ def place_theme(im,spec,selection,font_dir,layout):
             if any(_overlap(roi,row['bounds']) for row in layout):continue
             patch=rgb[roi[1]:roi[3],roi[0]:roi[2]]
             if not patch.size:continue
-            # An empty space must match the canonical negative-space substrate
-            # on >=90% of its pixels, not merely have low average brightness.
-            delta=np.abs(patch.astype(np.int16)-background).max(axis=2)
+            # Near-uniform dark local colors are valid negative space even
+            # if the art background uses a different shade than the backdrop.
+            # Use robust median RGB; additionally require absolute darkness
+            # and reject even sparse bright contours.
+            median=np.median(patch.reshape(-1,3),axis=0)
+            delta=np.abs(patch.astype(np.int16)-median).max(axis=2)
             clear=float((delta<=14).mean())
             lum=_lum(patch)
+            dark95=float(np.percentile(lum,95));dark99=float(np.percentile(lum,99))
             contrast=float(np.percentile((fg+.05)/(lum+.05),5))
             # Reject art contours/bright details even if the rest is dark.
             edge=max(float(np.percentile(np.abs(np.diff(lum,axis=0)),95)),
                      float(np.percentile(np.abs(np.diff(lum,axis=1)),95)))
-            if clear<.90 or contrast<4.5 or edge>.035:continue
+            quiet=clear>=.90 or (clear>=.85 and dark95<=.008 and dark99<=.020 and edge<=.008)
+            if not quiet or dark95>.025 or dark99>.06 or contrast<4.5 or edge>.035:continue
             out=im.copy();pen=ImageDraw.Draw(out)
-            pen.text((mid,y),selection['label'],font=font,anchor='mm',fill=color,stroke_width=1,stroke_fill=spec.background)
+            pen.text((center,y),selection['label'],font=font,anchor='mm',fill=color,stroke_width=1,stroke_fill=spec.background)
             a=np.asarray(out);outside=np.ones((H,W),dtype=bool);outside[roi[1]:roi[3],roi[0]:roi[2]]=False
             require(np.array_equal(a[outside],rgb[outside]),'unexpected pixels outside text footprint')
             return out,{'role':'opposite-theme','side':opposite,'text':selection['label'],'font_px':font_px,'bounds':box,
-                        'mobile_bounds':mobile,'contrast_p5':contrast,'quiet_background_fraction':clear,'edge_p95':edge,'exclusive_roi':list(roi)}
+                        'mobile_bounds':mobile,'contrast_p5':contrast,'quiet_background_fraction':clear,'local_median_rgb':median.tolist(),'darkness_p95':dark95,'darkness_p99':dark99,'edge_p95':edge,'exclusive_roi':list(roi)}
     raise ValueError('HOLD: no visually quiet, legible opposite-side space')
 def render(frame,spec,font_dir,ctx):
     require(base.file_sha(base.__file__)==BASE_SHA,'legacy renderer source pin mismatch')

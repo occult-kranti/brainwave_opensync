@@ -1,5 +1,10 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 16:22 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 16:55 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 16:55 ET — Release and no-rerender timing update
+
+- Continue archive native H.264 stream-copy cuts only; preserve unchanged original masters. Six original/cut editions from the previous cohort now verified public. Two distinct more archive source pairs passed full decode, native frame/thumbnail, exact compressed-video prefix, audio FFT, and clean audio-tail tests. A third source pair passed media QA but was held when live title search found previously published matching 8.6 Hz/852 Hz Ascend-related sessions; do not multiply near duplicates.
+- Glass Torus complete 20-minute and actual 11:11 player-calibrated edition, plus the complete eight-minute Bluejay Band synthetic pulse study, have verified Premiere receipts. The shorter Bluejay cut displayed 5:54 instead of 5:55; keep private pending a truthful duration correction or explicitly approved alternative, not a repeated transfer. Four distinct V4 wider-feeder Shorts passed platform checks and were published with titles not claiming an exact divine duration due to one-second display mismatch. No visual rerender or duplicate transfer. Continue eligible distinctive sources and genuine useful alternate lengths with a per-file live duration check.
 
 ## 2026-12-30 16:22 ET — Original plus shorter listening editions
 

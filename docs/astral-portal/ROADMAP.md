@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 23:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-30 01:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-30 01:49 ET — Production pause and existing release queue
+
+- New long-form rendering and delegated production jobs are paused until the owner explicitly resumes them. Existing render lanes are idle. Only the central operator may generate new Shorts, using approved native original presets, distinct visual/caption/palette rotation, complete QA and measured memory/disk safeguards. Do not restart existing long projects or generate extra delivery copies.
+- Existing eligible long-form masters may be uploaded as private drafts only; publish eligible verified Shorts after live deduplication and ordinary platform checks. TikTok remains paused and Spotify new episodes remain private drafts only. Six previously approved existing episode visual replacements were verified in Creator Studio; the seventh remains unconfirmed. Preserve all active masters, audio sources and proof files.
+- Last verified meditation channel count remains **264/1,200** public; seven distinct new-caption Shorts are privately QA-ready, not transferred. The central computer could not start on the 01:44 ET retry, so custom-thumbnail access and the current live queue remain unverified. No new publication, cover change or upload is inferred. Continue supported access recovery and ordinary cooldown checks without duplicate transfers or bypassing quotas.
 
 ## 2026-12-29 23:47 ET — Canonical future badge and verified cache cleanup
 

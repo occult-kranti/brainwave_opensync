@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 18:38 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 18:55 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 18:55 ET — Full-plate thumbnails and additional Premieres
+
+- Wave16 both verified Studio Public/Premiered. Today 71 long-form meditation videos and 20 Shorts public verified. Wave17 [40 Hz AM, 400 Hz carrier](https://youtu.be/Vc61Cpz-Y4c) 19:01 and [Smithy-inspired tone study](https://youtu.be/ecFrQ62B4vI) 19:04 ET native Premiere receipts. Confirm after playback.
+- Modeled circular plates now receive the whole-plate, perimeter-only fade crop used for sand, not the portal crop. Two real original frames and mobile previews separately inspected; source-frame identity, audio and full decode passed. Reusable tested renderer saved at `publishing/finalized-long-thumbnail/long_cover.py` commit `d66e6fdf7e856bc2b4f543489700242b3be41427`, independent SHA256 pin `9a9f7c484a929db75ae9f0d54894444cc08a1cc545c7d00f65a941e0bf1738fd`; no visual rerender or old thumbnail changes.
+- L02 72% remains pending. Cloud scratch reset and removed transient copies without manual deletion; durable original recovery kit remains protected. Restore exact master and compact delivery only as needed after owner approval/confirmed failure; no duplicate upload.
+
 
 ## 2026-12-30 18:38 ET — Two additional premieres scheduled
 

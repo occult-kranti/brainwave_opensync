@@ -1,5 +1,10 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 02:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-30 03:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-30 03:47 ET — Three existing Shorts staged
+
+- Two additional existing Shorts were restored byte-for-byte from their verified private archives and independently passed full audiovisual decode. Emerald Ascend, 440 Hz pure tone: 70.000 seconds physical duration, 1:11 display target, 1,680 frames. Third Eye Mandelbrot, 15 Hz binaural difference (200/215 Hz): 10.000 seconds physical duration, 11-second display target, 240 frames. Both are native 1080×1920, 24 fps, stereo 48 kHz audio, approved actual-frame cover and source QA preserved. Metadata must describe the actual encoded duration accurately.
+- Three of seven previously QA-ready Shorts are locally staged for ordinary upload and live deduplication. No new rendering, publication, transfer or cover change; the browser remained unavailable at the last completed check. Last verified meditation channel count remains 264/1,200 public. Existing long-form uploads remain private drafts; new longs, delegated render jobs and TikTok remain paused. No additional delivery exports, quota bypass or duplicate publishing.
 
 ## 2026-12-30 02:49 ET — First queued Short restored for release
 

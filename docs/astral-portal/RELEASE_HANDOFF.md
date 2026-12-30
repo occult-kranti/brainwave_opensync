@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 15:50 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 16:22 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 16:22 ET — Platform duration calibration and first paired cohort
+
+- First original/4:44 pair both verified Public/Premiered. Three more distinct archived acoustic studies (16 Hz AM on 400 Hz carrier, 0.5 Hz stereo 240/240.5 Hz, 0.75 Hz stereo 340/340.75 Hz) transferred as six independently validated original/cut editions. Each original native 1080p24 file matched its source SHA, and each cut preserved 6,791 H.264 packets byte-for-byte. Native frame 288/thumbnail gate, full decode, independent audio frequency FFT and near-zero audio ending passed. Every cut's actual Studio player showed 4:44 before scheduling, every complete original 5:01. All six obtained native scheduled Premiere receipts, last at 4:26 PM ET, with completed checks and reopened correct custom covers. Prior original/cut public count: 53 meditation longs/16 Shorts; at last fresh Studio check two additional archive releases actually public and three still Premiering or scheduled; final cut scheduled but not counted public. Sixty archive candidates remain unreviewed; not all eligible or distinct. Do not repeat transfers, do not publish the private failed timing test. A draft badge may show a different rounded second from the Studio player; verify the actual public badge once released.
+- Owner reconfirmed original/cut workflow and no visual rerenders. Duration QA from the native calibrated 282.958333s cut proved Studio 4:44, with only audio tail fade. The selected-edition quality and platform policy gate remains required; previous limited pilot remains intact. TikTok two submissions remain unconfirmed, no duplicate retry.
+
 
 ## 2026-12-30 15:50 ET — Verified publication and duration canary
 

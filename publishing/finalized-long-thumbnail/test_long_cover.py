@@ -5,6 +5,30 @@ from PIL import Image, ImageDraw
 from long_cover import Spec, write, verify, file_sha
 FONTS="/usr/share/fonts/truetype/artifacts/inter"
 class Gate(unittest.TestCase):
+ def confirmed(self):
+  return replace(self.s,creator_no_ads_for=(self.s.edition_id,self.s.source_video_sha256,self.s.schedule_slot))
+ def test_no_claim_by_default(self):
+  self.assertNotIn("NO ADS",self.receipt.read_text())
+ def test_badge_all_sides_and_families(self):
+  from long_cover import FAMILIES
+  for side in ("LEFT","RIGHT"):
+   for family in FAMILIES:
+    s=replace(self.confirmed(),side=side,family=family)
+    r=write(self.frame,s,FONTS,self.cover)
+    badge=r["layout"][-1]
+    self.assertEqual(badge["text"],"NO ADS ADDED")
+    self.assertGreaterEqual(badge["contrast"],12)
+    self.assertLess(badge["border"][2],1100)
+    self.assertGreater(r["layout"][4]["font_px"],badge["font_px"])
+    self.assertEqual(self.check(s,side)["status"],"PASS")
+ def test_unconfirmed_badge_rejected(self):
+  write(self.frame,self.confirmed(),FONTS,self.cover)
+  with self.assertRaises(ValueError): self.check()
+ def test_confirmation_bound_to_release(self):
+  for kw in [dict(edition_id="other"),dict(schedule_slot="later"),dict(source_video_sha256="c"*64),dict(creator_no_ads_for=True)]:
+   with self.assertRaises(ValueError):replace(self.confirmed(),**kw).validate()
+ def test_no_free_text_badge(self):
+  with self.assertRaises(ValueError): replace(self.confirmed(),preset="NO ADS ADDED").validate()
  def setUp(self):
   self.t=tempfile.TemporaryDirectory();self.p=Path(self.t.name)
   self.frame=self.p/"frame.jpg";Image.new("RGB",(1280,720),"#224940").save(self.frame)

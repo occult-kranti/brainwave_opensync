@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 18:23 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 18:38 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 18:38 ET — Two additional premieres scheduled
+
+- Wave15 all three now Studio Public/Premiered. Today 69 long-form meditation videos and 20 Shorts verified public (not whole-channel count).
+- Two additional distinct originals passed checksum, full decode, audio/visual provenance, cover and Studio checks: [2 Hz Two-Pulse Texture](https://youtu.be/C0VjiYG3hYg) Premiere 18:42 ET; [Stonehenge-inspired study](https://youtu.be/BblF0Z1FQw4) Premiere 18:45 ET. Verify both after playback; do not repeat or count prematurely.
+- L02 still 72% pending. Preserve original and compact delivery; explicit restart approval or confirmed transfer failure remains required. Exact source plus 52% smaller delivery retained. Continue genuinely distinct archive originals, checking the native catalog before transfer; previous comparable sources held. No new visual rerenders or duplicate uploads.
+
 
 ## 2026-12-30 18:23 ET — Long-transfer recovery and archive releases
 

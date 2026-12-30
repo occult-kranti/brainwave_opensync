@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 15:50 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 16:22 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 16:22 ET — Original plus shorter listening editions
+
+- Owner confirmed both eligible complete versions and divine-number cuts, with no visual rerendering of archived masters. Preserve originals, use H.264 stream copy and, if required, a short audio-only fade. Native platform timing calibration is mandatory: for the tested 24 fps archive source, 282.958333-second video/container and 282.850000-second audio displayed exactly 4:44, whereas 283.958333 seconds displayed 4:45 in the Studio player. Check actual Studio duration and approved matching custom cover before each release; never assume the same rounding for every codec.
+- Respect [YouTube's spam policy](https://support.google.com/youtube/answer/2801973?hl=en) and [channel monetization criteria](https://support.google.com/youtube/answer/1311392?hl=en): publish truly distinctive original material and selected genuinely useful shorter editions, not a mechanical multiplier of nearly identical clips. For a 20-minute coherent source, an approximately 11:11 edition can serve a substantially shorter session; for a 5-minute source, consider 3:33 if coherent rather than shaving a few seconds across the archive. Preserve full multi-phase sequences where cutting would misrepresent them. No visual rerender; no identical reposts or platform limit workarounds. Prior limited pilot remains intact.
+
 
 ## 2026-12-30 15:50 ET — Divine-number timing and archive trim gate
 

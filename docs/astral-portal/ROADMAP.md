@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 18:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 19:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 19:47 ET — Verified visual upgrades and renderer QA
+
+- Six of seven additional owner-requested existing Spotify episode visual replacements were verified in Creator Studio, preserving episode identity, date and duration. The seventh preview remains unconfirmed; do not duplicate it. Seven matching video candidates were prepared using existing approved motion-only visual streams (810 MB total), with exact video packet-prefix checks, native AAC packet identity where available and stereo waveform correlation above 0.99999 for converted WAV sources. Decoded first/end samples were reviewed; independent listener playback remains unverified. No new Spotify episodes were published or scheduled; other eligible episodes remain private drafts.
+- The Kundalini native-preset adapter passed all ten unit tests, including four reproducible seeded draws, palette alternation, bounded parameters and prepared uniform equivalence. Native shader/decoded artifact canary remains required before production promotion.
+- The opposite-side long-thumbnail text placement adapter v1.1 passed seven tests and both isolated actual Sapphire Star Door frame previews, using a bounded dark-space median and contrast/collision gate. The canonical design remains unchanged; require full current source, text, duration, visual identity and alternating slot verification for release. No prior cover was replaced and no release slot committed by this preview.
+- YouTube last verified public count remains **264/1,200** (936 remaining). Three processed older private Shorts remain subject to exact source, nonduplicate, visual eligibility and Studio checks. Continue eligible Shorts with all five approved generic discovery tags and accurate core tags; keep new long-form uploads private, and TikTok paused. A later computer connection attempt failed; no additional publication, production deployment, full render or cleanup is claimed. Preserve the verified queue and resume via the normal supported connection and quota-reset workflow.
 
 ## 2026-12-29 18:47 ET — Shorts discovery bundle and existing episode visuals
 

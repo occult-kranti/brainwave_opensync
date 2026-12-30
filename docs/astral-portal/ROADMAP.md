@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 04:50 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-30 12:15 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-30 12:15 ET — Restored publishing and TikTok reach/monetization mix
+
+- Seven existing original Shorts and four original long-form meditation videos are verified public after Studio access recovered. Long-form custom thumbnails were approved and persisted after full transfer; all four passed processing and checks and were scheduled for standard public publication 1–10 minutes ahead. No new long-form render or delegated render dispatch. Two additional exact archived long-form masters (400 Hz pure tone Astral Vortex and 40 Hz shared-channel AM on a 500 Hz carrier, modeled cymatics) have transferred and passed processing/thumbnail checks; do not count them public until verified.
+- Continue eligible archived long-form masters in batch forms; 109 remaining archive candidates require identity/deduplication/quality checks before transfer, not 109 publication-ready assets. Hold duplicates and retired visuals, preserve source audio and exact duration, avoid misleading frequency or clinical claims. Approved custom thumbnail and completed platform checks are required before scheduling. Shorts need no separate custom cover edits.
+- Resume TikTok with eligible existing original under-one-minute Shorts (11/22/33/44/55/57 seconds) for reach. Rotate distinct visual families and palettes; do not repeat previously posted editions. Retain 1:11 and 2:22 as longer original-content experiments, not automatic monetization qualification. Measure audience retention and unique views by duration and creative version, not posting count alone.
+- Creator Rewards: personal account in good standing, age/eligible region, 10,000 followers, 100,000 recent 30-day views, original high-quality video lasting at least one minute. Repetitive loops or still-art clips may not qualify solely on length; avoid claiming eligibility or revenue until TikTok Studio confirms. Originality, watch duration, search relevance and engagement matter. [TikTok Creator Rewards official guidance](https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program?lang=en).
+- TikTok posting pause is superseded by the owner's explicit resume request. Verify actual platform account, normal rate limits, and post status. Coordinate two upload forms without duplicate submission or competing uncontrolled transfers; retain masters needed by other platform queues before cleanup.
 
 ## 2026-12-30 04:50 ET — Existing seven-Short queue fully staged
 

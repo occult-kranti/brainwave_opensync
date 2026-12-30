@@ -9,6 +9,11 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-30 04:50 ET — Existing seven-Short queue fully staged
+
+- All seven previously QA-ready new-caption Shorts are now byte-exact locally restored, with source QA and approved actual-frame covers preserved. The four additional restored editions are 10 Hz Alpha Ease Teal/Gold Star Door (32 seconds physical, 33-second display target), 158 Hz Gold Leaf Star Door (22 seconds), 7.83 Hz Ultraviolet Ascend (10 seconds physical, 11-second display target), and 500 Hz Violet/Lime sand (11 seconds). Every existing MP4 passed independent complete audiovisual decode: native 1080×1920 at 24 fps and stereo 48 kHz audio. Original audio unchanged. Total restored video bytes: 146,835,139; matching covers: 10,443,748 bytes. No new rendering or delivery exports.
+- Seven verified original assets remain staged, not transferred. Live platform deduplication, accurate physical durations in metadata, distinct visual/palette release sequence and normal upload limits remain mandatory. The 04:45 ET cloud startup failed; custom-thumbnail access and actual current Studio state remain unverified. Last verified public count 264/1,200. Existing long-form uploads are private drafts only; new long rendering and delegated production remain paused, TikTok paused. No new public transfer or publication is inferred.
+
 ## 2026-12-30 03:47 ET — Three existing Shorts staged
 
 - Two additional existing Shorts were restored byte-for-byte from their verified private archives and independently passed full audiovisual decode. Emerald Ascend, 440 Hz pure tone: 70.000 seconds physical duration, 1:11 display target, 1,680 frames. Third Eye Mandelbrot, 15 Hz binaural difference (200/215 Hz): 10.000 seconds physical duration, 11-second display target, 240 frames. Both are native 1080×1920, 24 fps, stereo 48 kHz audio, approved actual-frame cover and source QA preserved. Metadata must describe the actual encoded duration accurately.

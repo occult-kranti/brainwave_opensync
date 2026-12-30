@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 14:09 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 14:48 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 14:48 ET — V4 wider-aperture cymatics approved
+
+- The owner accepted the V4 wider, shallow-spray feeder after rejecting the V3 elongated visible falling line. Use the larger aperture and shorter 0.34–0.46-second grain transit, not a longer stream. Preserve 54 grains per second, 50,712 total grains, six-second clockwise/counterclockwise motion, one plate rotation per 60 seconds in long form, approved shape/depth/rim/glow, no clumps and invisible recycling. The twelve-second preview passed 288-frame verification and the separate 60-second plate seam passed. Original 440 Hz audio remained unchanged; future editions use actual corresponding authorized original sources.
+- First release subset: 20 new-style long-form and 20 new-style Shorts, within the previous 20-long/30-short production plan; remaining 10 Shorts remain planned. This sits inside the 100+100 expansion toward 1,400 cumulative public releases, with original sand, portals and fractals in rotation. V3 clean outputs held from release; rerender with the approved V4. Use small batches and a single gated new long-form canary with certified loop and precise source audio; do not exhaust storage or manufacture redundant nearly identical uploads.
+- Preserve the previous archive-first release priority, viewer-relevant variation, original audio, accurate frequency labels, user-approved title/caption and cover placement. Public status is confirmed only through actual channel rows and not assumed from scheduled times.
+- Official February 1, 2027 ads/Premium entry update: 1,000 subscribers plus 8,000 qualifying public watch hours over 365 days or 20 million qualifying Shorts views in 90 days. Earlier fan-funding entry remains 500 subscribers with the applicable 3,000-hour or 3-million-view threshold. Use Earn counters, not gross Analytics, and avoid promises of earnings. [Official policy update](https://support.google.com/youtube/answer/12843009).
 
 ## 2026-12-30 14:09 ET — Varied original content and 1,400 cumulative public target
 

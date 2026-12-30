@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 16:55 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 17:36 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 17:36 ET — Queue reconciliation and new long-form transfer
+
+- The four wave12 premieres are confirmed public. Next archive wave passed five media checks, but title/frequency/length matching found all three complete masters already published (Cyclic Sigh Pacer, Octave Tone Study, and 180 Hz Brown Texture); hold the originals and corresponding shorter variants. Check the live inventory before restoring large files. There are 54 remaining unreviewed candidates, not 54 confirmed upload-ready titles.
+- Prioritize the original V4 widened feeder, 440 Hz Gold Ring & Axis 2:22:22 target, exact 1080p source transfer. Studio reported 72% pending with custom thumbnail persisted. Reconcile the existing draft, then verify final processing, checks, duration, and approved artwork before scheduling a Premiere. Do not restart merely because a browser session disconnects. No visual rerender; retain exact recovery materials.
+- Keep native duration verification at final processed state; one earlier title/player read 11:11 while the later public list showed 11:10. Do not multiply uploads or claim a universal rounding rule.
 
 ## 2026-12-30 16:55 ET — Release and no-rerender timing update
 

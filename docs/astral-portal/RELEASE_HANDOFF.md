@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 16:55 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 17:36 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 17:36 ET — Native release reconciliation
+
+- Verified today: 63 meditation long-form and 20 Shorts public. Wave12 four public/premiered releases: [Glass Torus full](https://youtu.be/rPaHTnHZ_OU), [short listening edition](https://youtu.be/OfSuGdiIZcU), [Bluejay Band full](https://youtu.be/eVZkeWjK13Q), [short listening edition](https://youtu.be/uK50qYaPqfU). Bluejay shorter edition title and cover corrected to actual 5:54 before release; Glass Torus short was 11:11 in initial Studio player but subsequent list read 11:10. No repeat transfer, no visual rerender.
+- New 440 Hz V4 Gold Ring & Axis long source: exact reconstructed 3,414,603,409-byte original master, 8541s both streams, 1920x1080/24 fps, original frame and packet integrity verified. Native transfer advanced from 9% to 72%; same existing private draft, custom thumbnail persisted, not made for kids. Upload/HD/check completion and public Premiere are not yet verified. Cloud workspace reset; authorized recovery components retained. Never treat reconnect as upload success or failure without native reconciliation.
+- Five wave13 editions passed media QA before duplicate checks showed three original sources already public. Hold all five; 54 archive sources remain unreviewed. No further TikTok or Spotify changes verified.
 
 ## 2026-12-30 16:55 ET — Verified current release status
 

@@ -45,3 +45,5 @@ Tests: default environment is **node**; a UI suite opts into the DOM with `// @v
 - Public assets must go through `assetUrl()` (root-absolute paths 404 on GitHub Pages). The router basename follows `import.meta.env.BASE_URL`.
 - Every claim in copy carries an A–D grade and a citation; "documented" is never "validated"; never use the banned vocabulary.
 - Comments citing `design.md §…`, `safety.md`, `S30.2`, `W-A`, `P0-4` etc. refer to the pre-release planning corpus that is not in this repo — provenance, not links.
+
+@AGENTS.md

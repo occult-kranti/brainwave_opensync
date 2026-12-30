@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-29 21:47 ET (first verified caption rotation). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-29 23:47 ET (canonical future badge and verified cache cleanup). Latest dated checkpoint below is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-29 23:47 ET — Canonical future badge and verified cache cleanup
+
+- New meditation long-form thumbnails use the shared v1.2 canonical renderer: bold 40 px Inter text, dark navy badge, gold outline and a restrained glow around **NO ADS ADDED**. The source is pinned to `29c1abda41b285074ecffad3c88458f090e41924`; all three render lanes acknowledged this standard, and the native worker verified the renderer/font fingerprints and five eligibility checks. The badge is permitted only when creator-side ad settings are independently verified and bound to the exact edition, source master and release assignment; it does not promise that a platform will never serve ads. Preserve the prior approved typography, actual-image frame, frequency/duration accuracy, and left/right alternation. No retroactive edits or new cover publication.
+- A bounded cleanup rehashed and removed 72 local video chunks belonging to two previously verified public HD releases, preserving required support and active audio/visual assets. Three separate worker checks also removed 15 exact redundant local files. Measured combined net space reclaimed: 6.75 GB across separate workspaces, not a cloud Library quota change. No platform video or active source deletion.
+- Last verified meditation channel count remains **264/1,200** public. Seven new-caption private masters remain QA-ready and untransferred. The central computer terminal recovered but the browser runtime has not; neither custom-thumbnail access nor new transfers have been verified. Continue long-form private drafts only, eligible Shorts when normal upload access returns, and Spotify private drafts only; six existing owner-requested visual replacements last verified and the seventh still pending. TikTok remains paused. Respect ordinary upload/thumbnail limits, exact dedupe and truthful disclosure. Separate original music publishing is outside this release count.
 
 ## 2026-12-29 21:47 ET — Complete first caption rotation, release queue held
 

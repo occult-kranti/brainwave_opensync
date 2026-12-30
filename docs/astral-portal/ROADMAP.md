@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-29 20:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+Updated 2026-12-29 21:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified counts in RELEASE_HANDOFF.md.
+
+## 2026-12-29 21:47 ET — Complete first caption rotation, release queue held
+
+- All six approved new headline variants plus one next-cycle STOP SCROLLING master have passed worker full AV decode, native audio checks, readable actual-frame typography and fade-by-six-seconds checks. Seven distinct private assets now cover the reserved ordinals 0 through 6. The latest four added masters are 440 Hz Emerald Ascend (1:11 display target), 158 Hz Gold Leaf Star Door (22 seconds), 7.83 Hz Ultraviolet Ascend (11 seconds) and 15 Hz Third Eye Mandelbrot (11 seconds). The last two additional visual families and duration targets follow the shared reservation system. Exact owner-only archive metadata was independently verified; the private release ledger records each as QA-ready, not transferred. Do not substitute titles or durations for live source/dedup checks.
+- New Shorts retain the permanent “Please breathe” line and all five generic discovery hashtags alongside accurate tags. Preserve native art and audio; do not rerender the two distinct STOP SCROLLING masters, which belong to separate headline cycles. Release planning must interleave distinct visual families and palettes rather than publish adjacent repeated artwork. No new render assignment that fails the measured disk or RAM guard.
+- YouTube last verified **264/1,200** public by a fresh read-only connected check. Studio browser connection repeatedly failed before startup; therefore custom-thumbnail access is unconfirmed. Retry the normal custom-thumbnail window and daily upload limit independently. New long-form uploads remain private drafts with verified finalized covers, and no automatic public release; TikTok remains paused. Six existing Spotify replacements remain last verified; seventh pending. No new transfer, publication, deletion or production promotion claimed. Separate original-music work is not part of this meditation count.
 
 ## 2026-12-29 20:47 ET — Six-hook Shorts rotation and first verified renders
 

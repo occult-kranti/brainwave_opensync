@@ -9,6 +9,11 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-30 02:49 ET — First queued Short restored for release
+
+- The first existing new-caption Short (450 Hz pure tone, Crimson Star Door) was restored byte-for-byte from its verified private archive. Independent full audiovisual decode passed: 1080×1920, 24 fps, 1,032 video frames, 43.000 seconds physical duration; preserve the approved 44-second display target while labeling the actual encoded duration accurately in metadata. Original audio and approved actual-frame cover are unchanged. No new render or platform transfer.
+- The central terminal attached, but the managed browser runtime remains unavailable. Custom-thumbnail access is still unverified; last verified public count remains 264/1,200. Seven private QA-ready Shorts are preserved, one locally staged for the next supported upload. Existing long-form private drafts only; new long-form rendering and delegated production remain paused. No duplicate transfers or quota bypass.
+
 ## 2026-12-30 01:49 ET — Production pause and existing release queue
 
 - New long-form rendering and delegated production jobs are paused until the owner explicitly resumes them. Existing render lanes are idle. Only the central operator may generate new Shorts, using approved native original presets, distinct visual/caption/palette rotation, complete QA and measured memory/disk safeguards. Do not restart existing long projects or generate extra delivery copies.

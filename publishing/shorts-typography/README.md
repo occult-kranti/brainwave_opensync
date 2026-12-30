@@ -2,24 +2,28 @@
 
 This source-only layout specification describes the owner-approved newer font styling. Apply it **only to future newly rendered Shorts**; do not modify old, already rendered, transferred, or published masters. The comparison was made on an actual clean Amber Hollow Coil frame (at 6.5s of the verified original), not a fake newly generated cover.
 
+## 2026-12-29 future-only caption rotation
+
+Rotate `STOP SCROLLING`, `CAN YOU STOP SCROLLING`, `ASTRAL MEDITATION`, `BRAIN RESET`, `TAKE A MOMENT`, `RESET YOUR FOCUS`. A new Short job must persist its zero-based unique rotation ordinal and pass `hook=hook_for_index(ordinal)` to `layout`. The keyword-only default preserves the older approved specimen layout for compatibility. The third line is always `Please breathe`. Preserve the accurate duration and frequency labels; keep numeric duration dominant, and fade all text and shadow fully by 6 seconds. Existing media, in-flight work, and long-form covers are unchanged. The new rotation tests and all 126 hook/duration/size combinations require actual execution with licensed fonts before promotion. The previous five-test result below is historical, not proof of the new cases.
+
 ## Font stack and licenses
 
 Provide the following local SIL Open Font License 1.1 fonts with their original license files; the code checks each license and the Inter tabular-numeral feature. Set `OPENSYNC_FONT_DIR` to the root of this directory layout.
 
 - `barlow-condensed/BarlowCondensed_700Bold.ttf`: all-caps one-line question, Barlow Project Authors, OFL 1.1.
 - `inter/Inter_700Bold.ttf`: frequency and larger duration numeral with OpenType `tnum` enabled; Inter Authors, OFL 1.1.
-- `dm-sans/DMSans_400Regular.ttf`: softer Just breathe line and lower brand detail; `DMSans_700Bold.ttf`: preset and primary brand line, DM Sans Authors, OFL 1.1.
+- `dm-sans/DMSans_400Regular.ttf`: softer Please breathe line and lower brand detail; `DMSans_700Bold.ttf`: preset and primary brand line, DM Sans Authors, OFL 1.1.
 
 Fonts are not distributed here. Preserve original license files if a renderer bundles font assets separately. Dependencies: Pillow with RAQM and fonttools.
 
 ## Reference layout (1080×1920)
 
-Use native portrait artwork, not a stretched landscape crop. Center x=530 (slight left offset). Keep measured text bounds between x90–980. Scale proportionally to 720×1280 or 540×960; use exact shaped text widths, not character count. Existing wording and vertical layout remain unchanged:
+Use native portrait artwork, not a stretched landscape crop. Center x=530 (slight left offset). Keep measured text bounds between x90–980. Scale proportionally to 720×1280 or 540×960; use exact shaped text widths, not character count. Vertical layout remains unchanged; only the approved center wording rotates:
 
 - Frequency y239, Inter bold82px; preset y315, DM Sans bold48px.
-- CAN YOU STOP SCROLLING y805, Barlow bold89px, fit to 850px max width; preserve one line.
+- Selected headline y805, Barlow bold89px, fit to 850px max width; preserve one line.
 - Duration and unit share baseline y1004. Numeric hero starts at 174px Inter bold tabular digits, unit123px, gap22px; auto-fit both to 850px. Use the actual intended display duration label. Numeric must remain largest.
-- Just breathe y1080, DM Sans regular78px, calmer than the hook.
+- Please breathe y1080, DM Sans regular78px, calmer than the hook.
 - BINURAL BEATS y1492, DM Sans bold60px; ASTRAL MEDITATION y1558, DM Sans regular49px.
 - Keep approved title/frequency/preset factual even where sound is a pure tone; do not infer medical benefit.
 

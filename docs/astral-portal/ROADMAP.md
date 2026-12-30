@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 17:36 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 18:23 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 18:23 ET — Long-transfer recovery and archive releases
+
+- Three wave14 originals are verified public; three additional wave15 originals cleared media, custom-cover and platform checks and have Premiere receipts for 18:25, 18:28 and 18:30 ET. Review after playback. Live inventory was fully paginated (151 titles before wave14); continue genuinely distinct original source selection and hold exact/near duplicates.
+- Original V4 Gold Ring & Axis transfer stalled at 72% with no explicit failure. Preserve the existing draft and original 3.41 GB source; wait for explicit restart approval. For an ended interruption, [YouTube's supported same-file continuation](https://support.google.com/youtube/answer/4525858) may resume within 24 hours; reconcile the exact draft before attempting. Never launch a parallel duplicate.
+- Built a 1.65 GB 1080p H.264 compact transport version by compressing only the existing 60-second encoded cycle then packet looping, no particle re-render. All 204,984 video packet clocks and 400,361 original AAC packet hashes/timestamps verified, duration 8541s; 1440-frame luma SSIM mean .9740/min .9574, native 12-second bright detail correlation .981 and contrast retention .998. Original retained. Derived native frame custom-cover gate passed. A smaller delivery copy is not a publication receipt.
 
 ## 2026-12-30 17:36 ET — Queue reconciliation and new long-form transfer
 

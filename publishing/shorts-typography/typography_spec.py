@@ -15,9 +15,17 @@ FONTS={
     'body':('dm-sans','DMSans_400Regular.ttf'),
     'body_bold':('dm-sans','DMSans_700Bold.ttf'),
 }
-HOOK='CAN YOU STOP SCROLLING'
-TAIL='Just breathe'
+HOOKS=('STOP SCROLLING','CAN YOU STOP SCROLLING','ASTRAL MEDITATION','BRAIN RESET','TAKE A MOMENT','RESET YOUR FOCUS')
+# Keep the approved legacy specimen as the default for existing callers; new jobs pass hook_for_index(ordinal).
+HOOK=HOOKS[1]
+TAIL='Please breathe'
 APPROVED_BADGES=('11 seconds','22 seconds','33 seconds','44 seconds','55 seconds','1:11 mins','2:22 mins')
+
+
+def hook_for_index(ordinal):
+    """Stable zero-based order for new jobs; persist the ordinal before rendering."""
+    if type(ordinal) is not int or ordinal < 0:raise ValueError('nonnegative integer ordinal required')
+    return HOOKS[ordinal % len(HOOKS)]
 
 
 def check_fonts(root):
@@ -38,7 +46,8 @@ def alpha_at(seconds):
     return max(0.0,min(1.0,(6.0-seconds)/4.0))
 
 
-def layout(font_root,frequency,preset,duration,width=1080,height=1920):
+def layout(font_root,frequency,preset,duration,width=1080,height=1920,*,hook=HOOK):
+    if hook not in HOOKS:raise ValueError('unsupported hook')
     if width*16!=height*9:raise ValueError('native 9:16 adaptation required')
     if width<540:raise ValueError('too small for verified design')
     if duration not in APPROVED_BADGES:raise ValueError('unsupported duration badge')
@@ -58,7 +67,7 @@ def layout(font_root,frequency,preset,duration,width=1080,height=1920):
         zones.append({'text':value,'xy':xy,'anchor':'mm','role':role,'font_px':f.size,'box':box,'features':opts})
     text(frequency,239,'numeric',82,840,48,['tnum'])
     text(preset,315,'body_bold',48,840,34)
-    text(HOOK,805,'hook',89,850,62)
+    text(hook,805,'hook',89,850,62)
     n,unit=duration.split(' ',1);ns=174;us=123;gap=22*scale
     while True:
         nf=font('numeric',ns);uf=font('numeric',us)

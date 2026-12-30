@@ -69,4 +69,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(base.file_sha(base.__file__),m.BASE_SHA)
         self.assertLess(len(final),2_000_000)
         self.assertTrue(r['no_title_change'])
+    def test_dark_local_shade_and_sparse_bright_art_safety(self):
+        s,_=spec('LEFT')
+        theme=m.select_theme(context(('astral-meditation',)))
+        dark=Image.new('RGB',(1280,720),'#010203')
+        out,r=m.place_theme(dark,s,theme,FONTS,[])
+        self.assertLess(r['darkness_p95'],.008)
+        self.assertGreaterEqual(r['contrast_p5'],4.5)
+        bright=dark.copy();ImageDraw.Draw(bright).rectangle((680,0,1279,719),fill='#afafaf')
+        with self.assertRaisesRegex(ValueError,'visually quiet'):m.place_theme(bright,s,theme,FONTS,[])
 if __name__=='__main__':unittest.main()

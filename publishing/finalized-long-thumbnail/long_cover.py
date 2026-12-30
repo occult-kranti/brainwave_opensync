@@ -6,10 +6,10 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import hashlib, io, json, re, os, stat
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
-VERSION="long-cover-final-a-v1.1"
+VERSION="long-cover-final-a-v1.2"
 FONT_HASHES={"Inter_700Bold.ttf":"fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e",
              "Inter_400Regular.ttf":"a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"}
 THEMES={"BRAIN RESET":("BRAIN","RESET"), "CHAKRA TUNING":("CHAKRA","TUNING"), "HEALING FREQUENCY":("HEALING","FREQUENCY")}
@@ -38,7 +38,13 @@ class Spec:
     layer_families:tuple[str,...]=()
     edition_id:str=""
     schedule_slot:str=""
+    # Publisher supplies this tuple only after verifying creator-side ad settings.
+    # No assertion about platform-served advertising. No evidence means no badge.
+    creator_no_ads_for:tuple[str,str,str]|None=None
     def validate(self):
+        if self.creator_no_ads_for is not None:
+            require(self.creator_no_ads_for==(self.edition_id,self.source_video_sha256,self.schedule_slot),
+                    "creator ad confirmation must match edition, master and slot")
         require(bool(self.edition_id.strip()) and bool(self.schedule_slot.strip()),"independently selected edition and release slot required")
         require(HZ.fullmatch(self.hz),"invalid explicit frequency")
         require(self.theme in THEMES,"stale or invalid hook, including STOP SCROLLING")
@@ -115,7 +121,28 @@ def render(frame, spec:Spec, font_dir):
     t("duration",spec.duration,462,72,340,gold,min_size=50)
     d.rounded_rectangle((x-260,534,x+260,586),radius=13,fill="#142E32",outline=spec.accent,width=3)
     t("sync","FREQUENCY-SYNCED "+FAMILIES[spec.family],560,33,482,spec.accent,min_size=26)
-    t("details",spec.details.upper(),625,24,535,muted,False,min_size=18)
+    badge=spec.creator_no_ads_for is not None
+    t("details",spec.details.upper(),609 if badge else 625,24,535,muted,False,min_size=18)
+    if badge:
+        # Avoid the lower-right player clock and leave the artwork untouched.
+        cx=x if spec.side=="LEFT" else x-55
+        rect=(cx-181,634,cx+181,692)
+        require(layout[-1]["bounds"][3]+6<rect[1],"details collide with badge")
+        fg,bg,rim="#FFFFFF","#071421","#FFD588"
+        require(contrast(fg,bg)>=12 and contrast(rim,bg)>=7,"badge contrast")
+        glow=Image.new("L",canvas.size)
+        ImageDraw.Draw(glow).rounded_rectangle(rect,14,outline=176,width=6)
+        canvas.paste(rim,(0,0,*canvas.size),glow.filter(ImageFilter.GaussianBlur(6)))
+        d.rounded_rectangle(rect,14,fill=bg,outline=rim,width=3)
+        label="NO ADS ADDED"
+        font=ImageFont.truetype(str(B),40)
+        pos=(cx,662)
+        box=d.textbbox(pos,label,font=font,anchor="mm")
+        require(rect[0]+10<=box[0] and box[2]<=rect[2]-10 and
+                rect[1]+6<=box[1] and box[3]<=rect[3]-6,"badge text overflow")
+        d.text(pos,label,font=font,anchor="mm",fill=fg)
+        layout.append(dict(role="creator_ads",text=label,font_px=40,bounds=list(box),
+                           border=list(rect),glow_radius=6,contrast=round(contrast(fg,bg),2)))
     for a,b in zip(layout,layout[1:]):
         require(a["bounds"][3]<b["bounds"][1],"text regions overlap")
     large=jpeg(canvas);preview=jpeg(canvas.resize((320,180),Image.Resampling.LANCZOS))

@@ -1,5 +1,12 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 14:48 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 15:50 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 15:50 ET — Divine-number timing and archive trim gate
+
+- New render duration rotations: Shorts 0:11, 0:22, 0:33, 0:44, 0:55, 1:11, 2:22; long sessions 11:11, 22:22, 33:33, 44:44, 55:55 and 1:11:11 through 5:55:55. Validate actual displayed platform duration rather than trusting nominal file length. The first four already-published V4 Shorts displayed one second above their intended duration; never reupload them just for this issue.
+- Existing archive masters can still publish at truthful conventional lengths. Owner asked about converting them without rerendering. For coherent sessions, candidate trims are 20 min to 11:11, 30 min to 22:22, and 35 min to 33:33; preserve complete multi-phase progression where trimming would remove relevant content. Original files and provenance remain intact. Approve only after packet-level verification, clean endpoint, native platform display, and matching metadata/cover. Alternate materially distinct versions may be released; avoid exact duplicate uploads or spam.
+- TikTok cross-post batches resumed alongside YouTube; original short media and captions only, reconcile uncertain submissions before retrying. Continue Spotify private drafts only.
+
 
 ## 2026-12-30 14:48 ET — V4 wider-aperture cymatics approved
 

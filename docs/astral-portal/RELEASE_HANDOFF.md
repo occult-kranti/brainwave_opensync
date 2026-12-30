@@ -1,5 +1,10 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 17:36 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 18:23 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 18:23 ET — Verified additional releases and recovery option
+
+- Today: 66 meditation long-form and 20 Shorts public verified. Three wave14 original premieres are Public/Premiered: [Kepler sequence](https://youtu.be/uGU_4Y7mo2g), [Pyramid-inspired tones](https://youtu.be/knn_aAjn76Q), [Fibonacci ascent](https://youtu.be/uFWrt0M41Cg). Three further exact archived originals passed complete decode, frequency checks, native-frame/thumbnail gate, Studio processing and custom artwork: [Ancient Stone](https://youtu.be/b_LK7MIydsE) 18:25, [Golden Ratio](https://youtu.be/gfc-a5XjVDc) 18:28, [Fibonacci Descent](https://youtu.be/IOMYClUxpzI) 18:30 ET, all scheduled Premieres but not counted public until verified.
+- V4 2:22:22 target long transfer unchanged at 72%. No cancellation or duplicate. Exact original physically recovered and independently rehashed again; separate compact 1,646,209,257-byte delivery copy retains all 204,984 video frame slots in 8541s, original 400,361 AAC packets identical, all compact video packets equal repeated 60s coded cycle. 1080p24, no animation rerender; luma SSIM mean .974012/min .957363 across all 1,440 frames; visual comparison and new source-derived mobile cover passed. 51.8% size reduction. Preserve both exact original and delivery option, no publication claimed. If interrupted, normal same-file resume first; explicit discard only after owner approval.
 
 ## 2026-12-30 17:36 ET — Native release reconciliation
 

@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 18:23 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 18:38 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 18:38 ET — Wave15 public; wave16 scheduled
+
+- Studio verified **69 meditation long-form and 20 Shorts public today**. Earlier wave15 [Ancient Stone](https://youtu.be/b_LK7MIydsE), [Golden Ratio](https://youtu.be/gfc-a5XjVDc), [Fibonacci Descent](https://youtu.be/IOMYClUxpzI) all Public/Premiered.
+- Wave16 exact archived source #67 (2 Hz shared pulse, 180 Hz carrier, 5:01; SHA256 `e4d98d7c3f5eb1d750cd9617cb2115ce0adf35bc6432a7198cf08c250a1d2b11`) and #92 (Stonehenge-inspired 183,205.9,228.8,274.5,305 Hz carrier steps, later 7.83 Hz difference, 3:46; SHA256 `9ea446059d54426c796d2bdf3e332509b1814cd3daf5ff5f4309ab7450242e01`) verified complete AV decode and audio spectra, 2 Hz envelope, canonical source-frame covers and mobile review. Both original full files transferred, native thumbnail persisted, duration/HD/initial checks confirmed clear, adult designation. Native Premiere receipts: [Two-Pulse Texture](https://youtu.be/C0VjiYG3hYg) 18:42 ET and [Stonehenge study](https://youtu.be/BblF0Z1FQw4) 18:45 ET. Pending actual public verification; never duplicate.
+- L02 still 72% pending on fresh list: no cancellation/restart without explicit owner approval or actual failure. Both original and compact copies protected. No deletion; local 14 GiB free and ChatGPT 12.48 GB free. Report estimates as estimates and keep exact release receipts.
+
 
 ## 2026-12-30 18:23 ET — Verified additional releases and recovery option
 

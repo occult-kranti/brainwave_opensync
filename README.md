@@ -9,6 +9,12 @@ their sources. Presets carry A–D evidence grades. Audio is generated locally; 
 
 **Live site (GitHub Pages):** https://occult-kranti.github.io/brainwave_opensync/ — installable as a PWA.
 
+## 2026-12-30 01:49 ET — Production pause and existing release queue
+
+- New long-form rendering and delegated production jobs are paused until the owner explicitly resumes them. Existing render lanes are idle. Only the central operator may generate new Shorts, using approved native original presets, distinct visual/caption/palette rotation, complete QA and measured memory/disk safeguards. Do not restart existing long projects or generate extra delivery copies.
+- Existing eligible long-form masters may be uploaded as private drafts only; publish eligible verified Shorts after live deduplication and ordinary platform checks. TikTok remains paused and Spotify new episodes remain private drafts only. Six previously approved existing episode visual replacements were verified in Creator Studio; the seventh remains unconfirmed. Preserve all active masters, audio sources and proof files.
+- Last verified meditation channel count remains **264/1,200** public; seven distinct new-caption Shorts are privately QA-ready, not transferred. The central computer could not start on the 01:44 ET retry, so custom-thumbnail access and the current live queue remain unverified. No new publication, cover change or upload is inferred. Continue supported access recovery and ordinary cooldown checks without duplicate transfers or bypassing quotas.
+
 ## 2026-12-29 23:47 ET — Canonical future badge and verified cache cleanup
 
 - New meditation long-form thumbnails use the shared v1.2 canonical renderer: bold 40 px Inter text, dark navy badge, gold outline and a restrained glow around **NO ADS ADDED**. The source is pinned to `29c1abda41b285074ecffad3c88458f090e41924`; all three render lanes acknowledged this standard, and the native worker verified the renderer/font fingerprints and five eligibility checks. The badge is permitted only when creator-side ad settings are independently verified and bound to the exact edition, source master and release assignment; it does not promise that a platform will never serve ads. Preserve the prior approved typography, actual-image frame, frequency/duration accuracy, and left/right alternation. No retroactive edits or new cover publication.

@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 18:38 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 18:55 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 18:55 ET — Wave16 public; wave17 scheduled
+
+- Today **71 meditation long-form and 20 Shorts public verified**. [Two-Pulse Texture](https://youtu.be/C0VjiYG3hYg) and [Stonehenge study](https://youtu.be/BblF0Z1FQw4) both Studio Public/Premiered.
+- Wave17 #70 exact source SHA256 `01c9d6ba75161589a8f763786fa18a68fb53ef5d31c03925d8d3918c90ae8e6d` (400 Hz carrier, 40 Hz shared AM, 5:01) and #89 `e487e27ce9b95271183468de7de40a371ce3c044747a61dccee83a6eefb7b900` (106.8,137.2,148.8,163.9,178.6 Hz successive tones and later 7.83 Hz difference, 3:46). Exact AV decode, audio spectrum/envelope, native frame and full-plate mobile cover checks passed; native transfers 100%, persisted thumbnails, actual player duration, HD/checks clear and adult designation. Premiere receipts [40 Hz AM](https://youtu.be/Vc61Cpz-Y4c) 19:01 ET, [Smithy](https://youtu.be/ecFrQ62B4vI) 19:04 ET; not yet counted Public.
+- Fixed cutoff on original circular modeled cymatics thumbnails: preserved complete plate with approved sand-style square crop and perimeter blend; label MODELED CYMATICS, not unsupported frequency-sync claim. Tested renderer `publishing/finalized-long-thumbnail/long_cover.py` commit `d66e6fdf7e856bc2b4f543489700242b3be41427`, SHA256 `9a9f7c484a929db75ae9f0d54894444cc08a1cc545c7d00f65a941e0bf1738fd`, exact GitHub readback. No edits to already-published thumbnails.
+- L02 native 72% at 18:52, no explicit failure. Cloud scratch reset at 18:45; original and compact transient local versions no longer present, exact source Drive kit preserved. No manual deletion or restart; await explicit authorization or actual failure. Restore exact original then compact only when needed; never duplicate.
+
 
 ## 2026-12-30 18:38 ET — Wave15 public; wave16 scheduled
 

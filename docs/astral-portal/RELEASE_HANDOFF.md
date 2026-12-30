@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 14:48 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 15:50 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 15:50 ET — Verified publication and duration canary
+
+- Today's verified actual public release count: 51 meditation longs and 16 Shorts; four new V4 Shorts confirmed public, and all five previous pending Premieres confirmed Public/Premiered. Sixty-four original conventional-length archive candidates remain to review; not all are distinct or eligible. The first 71-minute V4 native long master successfully reconstructed and independently SHA-verified, but not uploaded; it remains recoverable from its exact private source kit. Next V4 worker is correcting container/end timestamps and preparing further distinct outputs.
+- Native 1080p24, five-minute original 40 Hz pulse test: source container duration 300.083333 s. With H.264/AAC stream copy and a guarded cut, output container 283.958333 s; all 6,815 retained video packets and 13,307 retained audio packets SHA-identical to the input prefix. A second version with video stream-copy plus audio-only 0.58 s ending fade retained all 6,815 video packets exactly, audio stream ended at 283.85 s, and final audio 10 ms peak was below 2e-7 full scale. No visual re-render. Platform 4:44 display not yet verified; the cut is a local proof, not a release receipt. Preserve all originals; update durations and covers only to verified outputs, never truncate a multi-phase session blindly.
+- Two TikTok V4 Shorts uploaded and submitted; actual public IDs not yet verified. No duplicate retries; cross-post batching continues via supported native forms after reconciliation.
+
 
 ## 2026-12-30 14:48 ET — Archive wave 7 and V4 release readiness
 

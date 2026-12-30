@@ -1,5 +1,10 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 16:22 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 16:55 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 16:55 ET — Verified current release status
+
+- Today: 59 meditation long-form and 20 Shorts actual public release receipts verified. The preceding six archive Premieres are now confirmed Public/Premiered. Four newly completed V4 wider-feeder Shorts (Ruby 15 Hz stereo, Amber sequential equal-channel tones, Indigo 160 Hz, Gold 140 Hz) were uploaded once and confirmed published after processing and checks. Their platform badges are 1:10, 2:21, 0:10, and 0:21 respectively; titles do not claim exact divine durations. Existing source artwork and audio preserved.
+- Archive wave12 media QA passed all six original/cut files; native compressed packets unchanged, audio carrier/phase FFT and clean fades verified. The 432 Hz Glass Torus complete 20:01 and 11:11 edition and the Bluejay Band complete 8:01 synthetic study have native recorded Premiere schedules at 4:56, 4:58, and 5:00 PM ET respectively; verify public status after playback. The shorter Bluejay cut is a verified private draft with finished checks and matching nominal thumbnail, but actual player 5:54; do not claim it is public or exactly 5:55. The 8.6 Hz Ascend pair remains held due to prior matching frequency/title results. No duplicate transfer, no visual rerender. Further 57 archive sources remain unreviewed after three screened. TikTok previous submissions unconfirmed: reconcile before any duplicate attempt. V4 second long master recovery proof exists privately and is not a YouTube upload.
 
 ## 2026-12-30 16:22 ET — Platform duration calibration and first paired cohort
 

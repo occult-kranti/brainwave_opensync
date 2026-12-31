@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 22:24 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-31 02:15 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-31 02:15 ET — exact restoration proof and deduplicated delivery hold
+
+- K01 was physically restored from its existing verified recovery kit at original quality: 3,506,366,316 bytes, 1920 × 1080 at 24 fps, 102,480 frames, 4,270 seconds (actual 1:11:10), native 48 kHz stereo AAC. Exact SHA-256 matched the virtual master; whole-file AV decode passed. The transient workspace was subsequently reset, so the original recovery kit remains the authoritative recoverable source; a complete MP4 is not yet delivered or published.
+- Restore each distinct edition only once with a verified writable destination, enough storage, and exact output checksum. Maintain one full-quality MP4 per edition across approved storage accounts; no duplicate backups, no lower-quality transport substitute, no extra rendering workers. The full-file transfer is held pending sufficient authorized storage and access. All ten recovery kits remain protected.
+- Recent cleanup moved 39 verified already-published final video files (2.04 GB) to recoverable storage Trash; no platform videos were removed. Preserve unpublished masters, shared manifests, and active cross-platform source dependencies. No duplicate release attempts. Normal YouTube upload cooldown still holds; TikTok three submitted/unconfirmed, Spotify private drafts only.
+
 
 
 ## 2026-12-30 22:24 ET — TikTok receipt hold

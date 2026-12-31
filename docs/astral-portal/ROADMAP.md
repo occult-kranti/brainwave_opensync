@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 21:44 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 22:24 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+
+## 2026-12-30 22:24 ET — TikTok receipt hold
+
+- A distinct 33-second 196 Hz modeled Gold Ring & Axis sand cymatics Short was verified from its original master (1080 × 1920, 24 fps, stereo), uploaded in HD, passed both native checks, and submitted once. No publication ID or new listing appeared after refreshing. Three submissions remain unconfirmed. Do not repeat them or dispatch additional transfers until native reconciliation establishes a receipt or definite failure. Preserve their exact originals; no assumed rejection reason or bypass.
+- Normal YouTube cooldown remains in force; ten original-quality Mandelbrot kits are retained, physical restoration pending. Spotify remains draft-only for new episodes.
 
 ## 2026-12-30 21:44 ET — Ten Mandelbrot editions verified; transport quality hold
 

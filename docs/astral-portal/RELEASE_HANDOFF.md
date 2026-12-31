@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 18:55 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 19:07 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 19:07 ET — Optimized hour-long transfer started
+
+- L01 approved Six Crescents Newgrange exact source restored 4,460,042,804 bytes SHA256 `4f1574256d613865bd4afb917e5a760135148cc4e47e32ca08669baf69f32438` with physical readback. Source 60s visual cycle SHA `693dbc5b213a7b03b4400cfd8cadb5474666fe9101b1afaf3024bf79f41ab699`, native 4270s M4A SHA `7bfd8a749b8ab19fbb6bebc4d34fd9e3ac326c8d29aea2e2b670b36b1a2a6b53`. Recovery components retained. New compact delivery 1,388,712,726B SHA256 `570f512d7a4aa7a2cf5f6900faa7924e68c45132f7626cbdc1f89a6289512e90` (68.86% smaller). 1080p24 4270s, original AAC 200,158 packets and all timestamps exact. H264 encoded only existing 60s source at 2500k target/3200k max/5000k buffer, medium, closed 48-frame GOP, no B-frames; 102,480 compact packet hashes/timestamps correspond exactly to 71 full cycles + 240 frames. 1440-frame luma SSIM mean .9806647/min .972429, all-channel mean .985683. Original quality preserved separately; this is lossy video transport, not new animation. Source exact native frame 288 cover regenerated from transport output, full gate passed SHA `b2f50733b408663e983ea3e9fb0e63a7460bb6902745b657406b01f543a83856`, actual cover mobile reviewed. 7.83 Hz difference final minute only.
+- Native title filter Newgrange returned no matches. Actual upload [bC5bs5McW1g](https://youtu.be/bC5bs5McW1g) at 22% with verified metadata, Uploaded thumbnail and adult classification. Preserve active transfer; no duplicate; verify exact player duration and native HD/checks/cover before Premiere. If player differs from nominal 1:11:11, title and cover only should match native duration, no rerender. Both L01 copies protected. L02 72% pending unaffected, no cancellation or retry without exact owner approval/confirmed interruption.
+- Last verified 71 meditation long-form and 20 Shorts today; two later wave17 Premieres pending fresh Public status. No other new posting or deletion.
+
 
 ## 2026-12-30 18:55 ET — Wave16 public; wave17 scheduled
 

@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 19:49 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 20:47 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 20:47 ET — Newgrange publicly premiered; next ten Mandelbrot editions
+
+- Native Studio verified [Newgrange Six Crescents](https://youtu.be/bC5bs5McW1g) **Public / Premiered** at 20:45 ET, duration 1:11:11 and no notices. Dec 30 verified output is 74 long-form meditation videos and 20 Shorts (not whole-channel count). Gold Ring & Axis remains Pending at 72%; no repeat or cancellation.
+- YouTube rejected a new upload at 19:23 ET with a stated 24-hour wait. No new uploads, including draft transfers, until the normal reset no earlier than Dec 31 19:23 ET. Owner confirmed 20:06 ET public releases of eligible long-form videos and Shorts after reset; custom thumbnails for long-form, no editing Shorts covers. Schedule eligible long-form Premieres only after native processing, duration, cover and checks pass.
+- Owner requested ten distinct long Mandelbrot editions next. Dedicated existing renderer started, not a completion receipt. Each uses the approved deep inward zoom and Kundalini/dice x4 style, with all seven studio palettes cycling within *every* edition. Ease transitions after alternating two and three complete inward zoom loops; vary starting palette, order and seeded trajectories; verify color and motion boundaries with rendered frames. No outward zoom/abrupt cuts, unsupported claims, or repetitive length-only variants. Rotate 1:11:11–5:55:55 durations twice, distinct original OpenSync audio, finalized truthful covers alternating sides; optimize by certified cycles/tours and compact recoverable delivery kits. First pilot and all final manifests still pending.
+- TikTok: separate owner-authorized publishing lane. Both Fifth Return Prism Rush (#149) and Jade Twin Forks (S04, 320 Hz, 55s) passed native music/content checks and were submitted once, at 19:39 and 20:15 ET respectively. Fresh Studio showed 60 posts, zero drafts; exact searches and profile latest list still absent 20:47. No IDs, no new public count, no evidence of a specific posting restriction. Preserve source and wait for confirmed receipts, no duplicates or additional submissions on ambiguous results.
+- Spotify Creator Studio now identifies six recently owner-published Audio episodes, latest Newgrange 3:45. Earlier 400 Hz preview still Processing, Save disabled; preserve original and do not repeat transfer. New episodes draft-only; verify exact source for existing episode replacement. No new Spotify uploads or publications.
 
 ## 2026-12-30 19:49 ET — Confirmed premiere, YouTube upload cooldown, TikTok resumed
 

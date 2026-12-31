@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 19:11 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 19:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2026-12-30 19:49 ET — Confirmed premiere, YouTube upload cooldown, TikTok resumed
+
+- Newgrange Six Crescents V4 `bC5bs5McW1g` finished HD processing and both checks cleared. Actual Studio player 1:11:11, approved custom thumbnail persisted and audience not made for kids. Native schedule receipt: Dec 30 at 7:28 PM ET; fresh Studio row at 19:30 shows Premiering. [Premiere](https://youtu.be/bC5bs5McW1g). Do not count as finished public until after playback.
+- Next original short #149 Fifth Return, 372 Hz Prism Rush, reached native YouTube daily-upload-limit rejection at 19:23 ET. No new YouTube ID. Respect stated 24-hour cooldown through Dec 31 19:23 ET, no route/account/API bypass. Last verified public total today: 73 long-form and 20 Shorts, plus ongoing premiere.
+- Gold Ring & Axis L02 `o7KJfxm1Wow` still pending at 72% on fresh Studio list, separate existing draft. Do not cancel/repeat without confirmed resolution or owner-specific authorization. Preserve the exact recovery kit and source media.
+- Owner resumed TikTok at 19:34 ET. Studio showed 60 posts, zero drafts; nine of the 57-second cohort visible Everyone, including [Angkor Wat](https://www.tiktok.com/@binural_astral_yt/video/7724819538553949454). #149 exact 18,153,210-byte original, SHA256 `2179aea6cf52519cc35752308e4d192e2efd0df9ae65e4485e7b98e3a4fe4745`, full decode and both 372-Hz channels verified, 10 seconds actual. TikTok uploaded once, both music/content checks cleared, Post clicked once 19:39. Missing new ID in fresh exact search 19:47; submitted-unverified, no repost, retain exact source. Not part of the 57-second cohort.
+- Spotify remains draft-only for any new episode. Creator Studio 19:27 had 28 existing published episodes and five newly owner-published audio editions. Prior 400-Hz replacement remained Audio with pending preview; do not duplicate. Continue precise source/receipt reconciliation only.
 
 ## 2026-12-30 19:11 ET — Newgrange full-hour transport optimization
 

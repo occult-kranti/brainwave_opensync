@@ -1,5 +1,12 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-30 20:47 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-30 21:44 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-30 21:44 ET — Ten Mandelbrot editions verified; transport quality hold
+
+- All ten K01–K10 distinct original Kundalini Mandelbrot virtual editions are verified and archived in compact private recovery kits; combined encoded runtime 35h35m20s, kits 547.46 MB reconstruct 105.41 GB of MP4 data. All 45 private archive files passed readback. Ten independent paths and native original audio programs; every edition includes all seven palettes with alternating two/three inward-loop dwell and a combined 35-loop timing supercycle. All 1,680 motion checks and 350 joins passed.
+- Physical full masters have not yet been restored, nor uploaded/scheduled/published. Publisher must restore one exact original at a time with disk guard, packet/timestamp and full repeated playback verification, exact cover and native Studio duration/processing checks. The K01 restore guard requires 15.116 GB free after staging. First ten eligible long uploads after the normal reset no earlier than Dec 31 19:23 ET.
+- A transport-only 3.91 Mbps H.264 test of K01 reduced virtual output from 3.51 GB to 2.10 GB (40.04%) while preserving original AAC byte-for-byte and verifying 302,638 packet clocks, 35 joins, and 168 motion checks. All 5,040 cycle frames compared; mean luma SSIM .9194 and visible fine-detail softening. **Reject** compact result; all ten original kits unchanged. No lower-quality re-encoding, no new animation or paid compute. Retain original quality and sequential recovery.
+- Native Newgrange 1:11:11 remains verified Public; Dec 30 tally 74 long-form and 20 Shorts. L02 pending 72%, no duplicate/cancel. TikTok two submissions remain absent without IDs; no repeats while uncertain. Spotify 400 Hz existing episode still audio, preview processing; no new release.
 
 ## 2026-12-30 20:47 ET — Newgrange publicly premiered; next ten Mandelbrot editions
 

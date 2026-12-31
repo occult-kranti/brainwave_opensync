@@ -1,11 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2026-12-30 19:07 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2026-12-30 19:11 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
 
-## 2026-12-30 19:07 ET — Newgrange full-hour transport optimization
+## 2026-12-30 19:11 ET — Newgrange full-hour transport optimization
 
 - Restored the separately authorized V4 Six Crescents 1:11:11 original byte-for-byte (4.46 GB) from durable exact packet kit. Created an optimized 1.39 GB delivery copy using a single encoded 60-second cycle, not an animation rerender; 1080p24 with original AAC untouched. All 102,480 video slots and 200,158 audio packet hashes/clocks certified. Luma SSIM mean .98066/min .97243 (all 1440 frames). Original and delivery preserved. Native full-plate cover regenerated and verified.
-- Distinct Newgrange title returned no matching videos in Studio. New [private draft](https://youtu.be/bC5bs5McW1g) actual 22% transfer; do not close/refresh/repeat. After actual upload, HD and checks clear, verify player duration and persisted cover, then schedule a Premiere. L02 existing 72% upload unchanged and not cancelled.
-- Wave17 two scheduled originals remain pending public verification. Last count 71 long-form and 20 Shorts today. No new duplicate or deletion.
+- Distinct Newgrange title returned no matching videos in Studio. New [private draft](https://youtu.be/bC5bs5McW1g) actual 100% transfer, saved as private; HD processing underway. Never repeat. After actual upload, HD and checks clear, verify player duration and persisted cover, then schedule a Premiere. L02 existing 72% upload unchanged and not cancelled.
+- Wave17 both verified Public/Premiered. Total 73 long-form and 20 Shorts public today. No new duplicate or deletion.
 
 
 ## 2026-12-30 18:55 ET — Full-plate thumbnails and additional Premieres

@@ -1,8 +1,8 @@
 {
   "version": "2026-12-31.sand-search-rotation.v1",
-  "scope": "New-format sand cymatics videos only; future long-cover preset labels plus title-only correction of already-uploaded exact matching editions. Do not edit any existing thumbnail, video, duration, description, category, privacy, or publishing settings.",
+  "scope": "New-format sand cymatics LONG-FORM videos only. Replace geometry nicknames in existing long titles; future long covers use matching search-preset rotation. Do not modify existing thumbnails, descriptions, video media, Shorts titles or thumbnail settings, duration, category, visibility, or publishing settings.",
   "title_template": "{existing verified audio label} | {eligible rotation phrase} · {existing sand cymatics descriptor} · {existing verified displayed duration}",
-  "selection": "Rotate through eligible distinct phrases in release order; do not repeat consecutive phrase across eligible sand editions. Use printed chakra name transliterated in Roman Hindi/Sanskrit + English label when the source preset actually identifies that chakra; do not infer physical chakra or medical effects from a carrier alone. Retain established title structure and truthful frequency/duration. Remove sand geometry nickname from title only; it remains in internal manifest/source and existing descriptions. Maximum 100 title characters. Use shortened cover_preset in canonical renderer Spec.preset; preserve source-frame composition, colors, safe zones, existing theme, exact frequency, duration, sync badge and side alternation. Existing covers unchanged.",
+  "selection": "Rotate through eligible distinct phrases in release order; do not repeat consecutive phrase across eligible long-form sand editions. Use printed chakra name transliterated in Roman Hindi/Sanskrit + English label when the source preset actually identifies that chakra; do not infer physical chakra or medical effects from a carrier alone. Retain established title structure and truthful frequency/duration. Remove sand geometry nickname from title only; it remains in internal manifest/source and existing descriptions. Maximum 100 title characters. Use shortened cover_preset in canonical renderer Spec.preset; preserve source-frame composition, colors, safe zones, existing theme, exact frequency, duration, sync badge and side alternation. Existing covers unchanged.",
   "chakras": [
     {
       "phrase": "Muladhara Root Chakra",
@@ -110,13 +110,18 @@
   "existing_examples": [
     {
       "old": "440 Hz Pure Tone | Gold Ring & Axis · Sand Cymatics Meditation · 2:22:22",
-      "proposed": "440 Hz Pure Tone | Study Focus Meditation · Sand Cymatics · 2:22:22",
-      "notes": "Title only, exact owned edition; verify source intent or use Pure Tone Meditation instead if unclear."
+      "confirmed": "440 Hz Pure Tone | Study Focus Meditation · Sand Cymatics · 2:22:22",
+      "notes": "Native Studio title-only save verified; existing thumbnail unchanged."
     },
     {
       "old": "Maeshowe | A Rotating Hexagon in Sand · 149.2 Hz Opening · 1:11:11",
-      "proposed": "Maeshowe | Spiritual Frequency Meditation · 149.2 Hz Opening · 1:11:11",
-      "notes": "Title-only after premiere completes. Keep original source/theme and exact duration."
+      "confirmed": "Maeshowe | Spiritual Frequency Meditation · 149.2 Hz Opening · 1:11:11",
+      "notes": "Native Studio title-only save verified; Premiere and existing thumbnail unchanged."
+    },
+    {
+      "old": "106.8 Hz Newgrange | Six Crescents Sand Meditation · 7.83 Hz Binaural Ending | 1:11:11",
+      "confirmed": "106.8 Hz Newgrange | Relax Mind & Body Sand Meditation · 7.83 Hz Binaural Ending | 1:11:11",
+      "notes": "Native Studio title-only save verified; existing thumbnail unchanged."
     }
   ],
   "guardrails": [
@@ -124,6 +129,7 @@
     "No 'guided' without spoken guidance; no music label for unaccompanied tones.",
     "Never promise medical, cognitive, sleep, healing, or supernatural outcomes.",
     "Only use existing no-ads badge when creator-side ad settings are independently verified; do not guarantee platform ads.",
-    "Keep all old custom thumbnails unchanged. Use existing canonical cover release gate and mobile preview; no rerender of video."
+    "Keep all old custom thumbnails unchanged. Use existing canonical cover release gate and mobile preview; no rerender of video.",
+    "Existing Shorts must remain unchanged; retain existing Short-specific title workflow."
   ]
 }

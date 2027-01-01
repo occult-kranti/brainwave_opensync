@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 17:23 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 17:59 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 17:59 ET — Angkor Wat Star Door pair verified; eight-video buffer ready
+
+Approximately 466 accepted releases of 1,400 (including accepted Premieres, not a fresh public-only count); 934 remaining. No new release accepted since the native daily-limit response. Eight verified unpublished videos are ready, in order: Pantheon long/11-second Short, Wavelength Descent long/22-second Short, Tempered Steps long/33-second Short, Angkor Wat Star Door long/44-second Short.
+
+- **Angkor Wat Star Door (11:11):** Exact 671.000 seconds, 16,104 decoded 1080p24 frames and 32,208,000 stereo pairs. Original OpenSync #189 uses five equal-channel tone stages (161.6, 152.4, 158, 162.8 and 169.2 Hz) then an original 60-second binaural ending at 161.6 Hz left and 169.43 Hz right (7.83 Hz difference). Stationary source passages extended only after proof. Seven rotating chakra palettes plus Iris, gate expands to 80% of view, 52 seamless cycle joins and zero wrong-direction measurements. Physical master restored independently byte-for-byte; actual master frame 288 at 12 seconds, canonical LEFT cover and mobile preview independently approved.
+- **Angkor Wat Star Door (44-second Short):** Exact 44.000 seconds, 1,056 frames and 2,112,000 stereo pairs. Portrait 1080×1920, SAR 1:1/DAR 9:16, center gate retained. Original 169.2 Hz equal-channel tone transitions at 22 seconds to the 161.6/169.43 Hz binaural pair. Exact source video/audio correspondence, four stereo FFT windows, 11 neighboring-frame comparisons including cycle joins, full decode, mobile preview, and text fade by six seconds passed. No claim of 7.83 Hz carrier or verified physical cymatics.
+- Original-quality exact recovery kit passed independent restoration and private storage readback. The 22:22 projection exceeded quality-preserving capacity; 11:11 retained original quality. Full verification took 115.51 seconds (139.42 fps); geometry rendering remained the bottleneck, approximately 256 seconds per cycle. No publication or platform badge observed.
+- Eight-video buffer complete. Render lane held until publishing drains the verified queue; preserve all originals and private recovery copies. Native retry remains no earlier than January 2, 2027 at 4:35 PM ET. Reconcile exact drafts and attempt only the Pantheon long as the initial canary, hold other transfers if rate-limited. No alternate account/API quota bypass and no duplicate upload.
 
 ## 2027-01-01 17:23 ET — Wavelength Descent and Tempered Steps pairs verified; cooldown remains
 

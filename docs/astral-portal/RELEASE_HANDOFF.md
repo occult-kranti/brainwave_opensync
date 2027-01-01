@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 16:00 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 16:28 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 16:28 ET — Matched Steps Star Door pair accepted
+
+Approximately 466 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only census); 934 remain.
+
+- [Is the Door Opening or Closing? — Star Door 22:22](https://youtu.be/5NFjVPPzpFI): exact 1,342.000-second master, 32,208 decoded 1080p24 frames and 64,416,000 stereo pairs; native player displays 22:23. Original OpenSync Matched Steps is equal-channel pure tone, with 248, 310, 372 and 496 Hz stages and two 62 Hz rises followed by 124 Hz. Listening exercise compares changing aperture at the pitch rises; smooth 16.5-second visual cycle and seven chakra colors plus Vesper. Independent actual-frame LEFT canonical cover gate passed. Finished processing, adult audience and initial Copyright and Community Guidelines No issues verified. Native instant Premiere publication receipt Jan 1 at 4:26 PM Eastern, exact Videos row Premiere/Scheduled.
+- [Matched Steps Star Door — 55-second Short](https://youtube.com/shorts/zmIcbDZCdOk): exact 55.000 seconds, 1,320 frames, 2,640,000 stereo pairs, 1080×1920 SAR 1:1/DAR 9:16. Original excerpt transitions from 310 to 372 Hz at 22 seconds; eight stereo frequency checks and seven source-frame comparisons across seams passed, text gone by six seconds, full aperture preserved. Native badge 0:56. Explicit publication receipt and exact Public Shorts classification confirmed.
+- Next Pantheon Kundalini Mandelbrot 11:11 master physically verified at origin and independently restored byte-for-byte, but its actual release-side cover and portrait Short still require root QA. No native upload yet. Restoration remains exact, storage-guarded, and duplicate-checked; no quality reduction or duplicate transfers.
 
 ## 2027-01-01 16:00 ET — Mirror the Rhythm sand cymatics pair accepted
 

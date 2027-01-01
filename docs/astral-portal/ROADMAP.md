@@ -1,5 +1,16 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 11:04 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 11:21 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 11:21 ET — Pomodoro Focus release pair accepted
+
+Approximately 446 accepted releases toward 1,400, including accepted Premieres; running estimate, not a fresh Public-only count.
+
+| Edition | Physical duration / native display | Cover | Verified receipt |
+|---|---|---|---|
+| A007 Pomodoro Focus · One Task for 25 Minutes + Review · Ascend Portal | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/jAxjCk3dNbw), scheduled 11:20 ET |
+| A007 Pomodoro Focus · One Next Step · Ascend Portal | 22 s / 0:23 | n/a | [Public Short](https://youtube.com/shorts/CkJBM_OM93A) |
+
+Original OpenSync Pomodoro Focus maintains 200 Hz left and 215 Hz right (15 Hz stereo difference), with a distinct timed work-and-review exercise and 48-second new portal cycle. All 513 audio joins passed, the optimized painter matched reference pixels (1.36× improvement), and full 1080p24 audio/video decoding passed in 316.17 seconds. Independent recovery proved exact bytes; root restored the master and confirmed frame 288, canonical LEFT custom cover, native 33:33 player, adult audience, HD, and both initial checks. The 22-second Short directly uses the certified cycle and original AAC presentation samples rather than reconstructing a long master solely for the excerpt: six phase/FFT and seven neighboring-frame checks passed, full decode and exact private backup verified. Both native publication receipts were confirmed once, without duplicates. Next worker is preparing an inward-only Kundalini edition with RIGHT cover, and the next Short duration is 33 seconds.
 
 ## 2027-01-01 11:04 ET — Root and Heart and Wavelength Ascent pairs accepted
 

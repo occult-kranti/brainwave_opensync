@@ -17,8 +17,9 @@ Run `python3 -B -m unittest -v` in this directory. The standard library tests in
 
 The first seven-second-chart qualification used 5,880 decoded comparisons per material cycle. All had positive inward preference. The native 64-pixel center had minimum luma standard deviation above 25. One full delivery check also compared all 16,080 decoded frames against the cycle and partial tail. These measurements apply only to that tested path. Other charts, palettes and audio need fresh proofs.
 
-## Next qualification
+## Further qualification
 
-1. Compare native-resolution motion on the lowest-margin adjacent pairs against a longer baseline at the same phase.
+1. A second test covered 195 low-margin pairs and all 35 chart joins at native resolution. Both the one-frame and four-frame baselines favored inward motion for all 230 positions. Repeat that check for each new source path.
 2. Keep a full-stream demux pass with exact PTS, packet offsets, IDR, priming and final AAC sample counts. Verify output bytes and actual frame cover independently.
-3. Confirm the destination's displayed runtime for each delivery. Keep platform timing observations separate from the encoded clock. A private file receipt alone proves no publication status.
+3. Check the smallest limit along the transfer path. Keep reversible recovery data small enough for private transfer. Compare the reconstructed MP4 against the original byte count and SHA-256 before delivery.
+4. Confirm the destination's displayed runtime for each delivery. Keep platform timing observations separate from the encoded clock. A private file receipt alone proves no publication status.

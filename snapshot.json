@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "retrievedAt": "2027-01-01T07:10:03.806Z",
+  "retrievedAt": "2027-01-01T19:58:47.038Z",
   "observed": {
     "rows": [
       {
@@ -292,9 +292,29 @@
         "t": 1798772400000,
         "kp": 2.67,
         "kind": "observed"
+      },
+      {
+        "t": 1798783200000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798794000000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798804800000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798815600000,
+        "kp": 3.33,
+        "kind": "observed"
       }
     ],
-    "retrievedAt": "2027-01-01T07:10:03.783Z",
+    "retrievedAt": "2027-01-01T19:58:47.033Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
   },
   "forecast": {
@@ -591,32 +611,32 @@
       },
       {
         "t": 1798783200000,
-        "kp": 4.33,
-        "kind": "estimated"
+        "kp": 2.67,
+        "kind": "observed"
       },
       {
         "t": 1798794000000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798804800000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798815600000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798826400000,
         "kp": 3.67,
         "kind": "estimated"
       },
       {
-        "t": 1798804800000,
-        "kp": 2.33,
-        "kind": "estimated"
-      },
-      {
-        "t": 1798815600000,
-        "kp": 2.33,
-        "kind": "estimated"
-      },
-      {
-        "t": 1798826400000,
-        "kp": 2,
-        "kind": "estimated"
-      },
-      {
         "t": 1798837200000,
-        "kp": 2.33,
+        "kp": 4.67,
         "kind": "estimated"
       },
       {
@@ -631,7 +651,7 @@
       },
       {
         "t": 1798869600000,
-        "kp": 2.33,
+        "kp": 2.67,
         "kind": "predicted"
       },
       {
@@ -646,12 +666,12 @@
       },
       {
         "t": 1798902000000,
-        "kp": 2.33,
+        "kp": 1.67,
         "kind": "predicted"
       },
       {
         "t": 1798912800000,
-        "kp": 2,
+        "kp": 1.67,
         "kind": "predicted"
       },
       {
@@ -666,12 +686,12 @@
       },
       {
         "t": 1798945200000,
-        "kp": 2,
+        "kp": 2.67,
         "kind": "predicted"
       },
       {
         "t": 1798956000000,
-        "kp": 2,
+        "kp": 2.67,
         "kind": "predicted"
       },
       {
@@ -686,17 +706,17 @@
       },
       {
         "t": 1798988400000,
-        "kp": 2,
+        "kp": 1.67,
         "kind": "predicted"
       },
       {
         "t": 1798999200000,
-        "kp": 2,
+        "kp": 1.67,
         "kind": "predicted"
       },
       {
         "t": 1799010000000,
-        "kp": 3.33,
+        "kp": 2.33,
         "kind": "predicted"
       },
       {
@@ -705,7 +725,7 @@
         "kind": "predicted"
       }
     ],
-    "retrievedAt": "2027-01-01T07:10:03.785Z",
+    "retrievedAt": "2027-01-01T19:58:47.035Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
   },
   "outlook": {
@@ -876,7 +896,7 @@
         }
       ]
     },
-    "retrievedAt": "2027-01-01T07:10:03.804Z",
+    "retrievedAt": "2027-01-01T19:58:47.035Z",
     "url": "https://services.swpc.noaa.gov/text/27-day-outlook.txt"
   }
 }

@@ -1,5 +1,22 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 05:01 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 05:47 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 05:47 ET — six more accepted releases and direct-cycle synchronization
+
+Native Studio accepted six additional editions since 05:01. The working estimate is approximately 413 accepted releases toward 1,400, including accepted Premieres; it is not a fresh exact count of publicly available videos.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| S199 Root and Heart · Sand Cymatics | 1341 s / 22:22 | Right | [Accepted Premiere](https://youtu.be/IGFZAGaJzvo) |
+| A205 Upper Three · Ascend Portal | 670 s / 11:11 | Left | [Accepted Premiere](https://youtu.be/hnepalgh8ro) |
+| K18 Four Steps to an Octave · Inward Mandelbrot | 1341 s / 22:22 | Right | [Accepted Premiere](https://youtu.be/Dokoge9ogNY) |
+| A205 later 963/968 Hz stage | 55 s / 0:56 | n/a | [Public Short](https://youtube.com/shorts/qhWB80J0hlM) |
+| S201 Solar Plexus and Third Eye · Sand Cymatics | 670 s / 11:11 | Left | [Accepted Premiere](https://youtu.be/g7mo8AStLYw) |
+| K18 later 310 Hz equal-channel stage | 71 s / 1:12 | n/a | [Public Short](https://youtube.com/shorts/rVppGrjUNvU) |
+
+All six received HD processing and clean initial copyright/community checks; adult-audience settings verified. Long-form masters were restored byte-for-byte from exact original recovery packages, with full source decode proof and independently checked physical hashes. Covers alternate right/left and are certified from actual artwork. S199 and A205 exact masters retain their original quality. K18 has 32,184 frames and 64,368,000 presented stereo pairs, 6,720 inward steps, 70 joins. S201 has 16,080 frames and 32,160,000 stereo pairs; 555 verified joins, five-Hz stereo difference. No duplicate editions posted.
+
+**Direct-cycle Short optimization now proven:** K18 reused the original 280-second visual cycle at phase 70 seconds and the certified source audio at 350 seconds. It has 1,704 frames and 3,408,000 presented stereo sample pairs; 896 AAC decoder-padding pairs are not presented. Audio correlation at 10, 30 and 50 seconds was above 0.99999 against the exact source phase, and the centered visual frame error was below 2.20 versus greater than 283 for neighboring frames. Full decoding, preview and six-second text fade passed. This avoids restoring the 1.03 GB long-form master merely to make a Short. Large Short backup can be losslessly split into exact ordered parts when a connector file-size limit requires it; verify reassembled SHA-256, never lower quality just to transfer. The exact K18 Short and its transient chunk copies were removed locally only after verified remote archive and native publication. S201 source and recovery assets remain preserved; its local redundant master was reclaimed. One existing production worker continues a distinct next long-form render while native checks and direct-cycle Short preparation overlap. Next long cover RIGHT; next 2:22 Short under production, not yet verified or uploaded. Keep resource guards and native deduplication, not brute-force parallelism.
 
 ## 2027-01-01 05:01 ET — accepted releases, resource gating and direct-cycle Shorts
 

@@ -1,5 +1,26 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 05:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 06:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 06:47 ET — seven additional accepted releases and measured visual acceleration
+
+Native Studio accepted seven additional distinct editions since the 05:47 checkpoint. Working estimate: approximately 420 accepted releases toward 1,400, including accepted Premieres, **not** a fresh exact count of public videos.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| P029 Schumann Mode 2 · Star Door | 670 s / 11:11 | Right | [Accepted Premiere](https://youtu.be/BTd2CRuVIxY) |
+| S201 Solar Plexus and Third Eye · later stage | 142 s / 2:23 | n/a | [Public Short](https://youtube.com/shorts/BGhrMKDSI6Y) |
+| P029 Schumann Mode 2 · later passage | 11 s / 0:12 | n/a | [Public Short](https://youtube.com/shorts/k5xv3c3Xg6M) |
+| K19 Heart and Crown · Kundalini Mandelbrot | 1341 s / 22:22 | Left | [Accepted Premiere](https://youtu.be/5ehU5BSFFJY) |
+| K19 Heart and Crown · later stage | 22 s / 0:23 | n/a | [Public Short](https://youtube.com/shorts/1D-9E17zAgQ) |
+| A200 Rose to Teal · Ascend Portal | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/1ir4IrutehU) |
+| A200 Rose to Teal · later stage | 33 s / 0:34 | n/a | [Public Short](https://youtube.com/shorts/qs8_q6hpMyM) |
+
+All seven had finished processing and clean initial copyright and community checks; the Shorts were verified Public and the long editions had accepted Premiere receipts with persisted canonical native-frame covers. Preserve these distinct IDs and do not resubmit. A one-second platform badge rounding difference does not justify re-encoding or padding exact masters.
+
+- P029 uses original 200/214.1 Hz stereo (14.1 Hz difference). K19 uses original 639/644 and 963/968 Hz stages (5 Hz difference) and seven palettes; physical master full decode and 6,720 inward-motion comparisons passed, with 120/120 native-resolution checks.
+- A200 uses original 417/422 and 741/746 Hz stages (5 Hz difference), 1,897 audio joins, 48,288 video frames and 96,576,000 presented stereo sample pairs. Its 56-second visual cycle uses 672 native poses interpolated to 1,344 distinct frames with no stalls. Measured rendering acceleration 2.03× with 25 reference frames byte-identical; complete physical decode 227.3 seconds (212.4 fps), peak 877 MB. The actual physical master was reconstructed and independently SHA-verified before native upload. Do not describe this as a universal speedup; it is the measured A200 renderer case.
+- Shorts use post-loop visual trimming and independently sample-exact audio excerpts. The input-seek plus stream-loop alternative produced a phase mismatch and was rejected; post-loop trimming passed visual exact-phase versus adjacent-frame comparisons and stereo phase/FFT checks. A200 Short uses visual phase 16–49 s and audio 520–553 s, preserving the pitch change at 12 s; minimum channel correlation 0.999973. Audience setting is not made for kids; no custom Short thumbnails.
+- Preserve protected exact original recovery kits and receipts. Only redundant local masters confirmed against retained private exact backups are eligible for cleanup; transient scratch resets are not deliberate deletions. Continue the single existing render worker and root uploader in parallel; next distinct long cover LEFT, next Short 44 seconds, verify true uniqueness and every publication gate. Existing worker has not yet returned the next terminal result. No speculative release, duplicate, paid tool, or platform-limit workaround.
 
 ## 2027-01-01 05:47 ET — six more accepted releases and direct-cycle synchronization
 

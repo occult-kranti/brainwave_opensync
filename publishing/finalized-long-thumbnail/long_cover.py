@@ -9,7 +9,7 @@ import hashlib, io, json, re, os, stat
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
-VERSION="long-cover-final-a-v1.2"
+VERSION="long-cover-final-a-v1.3-mandelbrot-fullbleed"
 FONT_HASHES={"Inter_700Bold.ttf":"fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e",
              "Inter_400Regular.ttf":"a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"}
 THEMES={"BRAIN RESET":("BRAIN","RESET"), "CHAKRA TUNING":("CHAKRA","TUNING"), "HEALING FREQUENCY":("HEALING","FREQUENCY")}
@@ -81,7 +81,12 @@ def render(frame, spec:Spec, font_dir):
     # at focal region. Input must be a clean frame from the exact selected master.
     canvas=Image.new("RGB",(1280,720),spec.background)
     xx=np.arange(1000,dtype=np.float32)
-    if spec.family in ("SAND","MODELED CYMATICS"):
+    if spec.family=="MANDELBROT":
+        # Owner-approved 2026-12-31: full native 16:9 fractal, no crop, fade,
+        # dark side panel or opaque badge. Only glyphs overlay the image.
+        canvas=raw.copy()
+        x=312 if spec.side=="LEFT" else 953
+    elif spec.family in ("SAND","MODELED CYMATICS"):
         # Centered native circular plate must not be cut by the portal fade.
         # Preserve the whole circular plate using a square, aspect-preserving
         # crop, then blend only the surrounding 20px perimeter, outside the plate.
@@ -108,22 +113,35 @@ def render(frame, spec:Spec, font_dir):
         while d.textlength(txt,font=f)>max_width and n>min_size:
             n-=1;f=ImageFont.truetype(str(B if bold else R),n)
         require(d.textlength(txt,font=f)<=max_width,role+" cannot fit")
+        if spec.family=="MANDELBROT":
+            stroke=max(stroke, 4 if n>=55 else 3)
         box=d.textbbox((x,y),txt,font=f,anchor="mm",stroke_width=stroke)
         require((24<=box[0]<box[2]<=590 if spec.side=="LEFT" else 680<=box[0]<box[2]<=1254) and 24<=box[1]<box[3]<=655,role+" outside safe zone")
         d.text((x,y),txt,font=f,anchor="mm",fill=col,stroke_width=stroke,stroke_fill=spec.background)
         layout.append({"role":role,"text":txt,"font_px":n,"bounds":list(box)})
-    t("frequency",spec.hz,108,126,540,spec.accent,stroke=2,min_size=64)
-    t("preset",spec.preset.upper(),191,39,535,ivory,min_size=26)
-    hook=THEMES[spec.theme]
-    t("hook1",hook[0],270,94,535,ivory,min_size=63)
-    t("hook2",hook[1],348,88,535,spec.secondary,min_size=63)
-    d.rounded_rectangle((x-178,420,x+178,504),radius=15,fill="#182B3A",outline=spec.accent,width=2)
-    t("duration",spec.duration,462,72,340,gold,min_size=50)
-    d.rounded_rectangle((x-260,534,x+260,586),radius=13,fill="#142E32",outline=spec.accent,width=3)
-    t("sync","MODELED CYMATICS" if spec.family=="MODELED CYMATICS" else "FREQUENCY-SYNCED "+FAMILIES[spec.family],560,33,482,spec.accent,min_size=26)
     badge=spec.creator_no_ads_for is not None
-    t("details",spec.details.upper(),609 if badge else 625,24,535,muted,False,min_size=18)
-    if badge:
+    if spec.family=="MANDELBROT":
+        t("frequency",spec.hz,137,105,535,spec.accent,stroke=4,min_size=58)
+        t("preset",spec.preset.upper(),211,35,535,ivory,min_size=24)
+        t("hook",spec.theme,292,70,535,ivory,min_size=46)
+        t("duration",spec.duration,385,74,535,gold,min_size=50)
+        t("sync","FREQUENCY-SYNCED FRACTAL",466,31,535,spec.accent,min_size=23)
+        t("details",spec.details.upper(),519,25,535,muted,False,min_size=18)
+    else:
+        t("frequency",spec.hz,108,126,540,spec.accent,stroke=2,min_size=64)
+        t("preset",spec.preset.upper(),191,39,535,ivory,min_size=26)
+        hook=THEMES[spec.theme]
+        t("hook1",hook[0],270,94,535,ivory,min_size=63)
+        t("hook2",hook[1],348,88,535,spec.secondary,min_size=63)
+        d.rounded_rectangle((x-178,420,x+178,504),radius=15,fill="#182B3A",outline=spec.accent,width=2)
+        t("duration",spec.duration,462,72,340,gold,min_size=50)
+        d.rounded_rectangle((x-260,534,x+260,586),radius=13,fill="#142E32",outline=spec.accent,width=3)
+        t("sync","MODELED CYMATICS" if spec.family=="MODELED CYMATICS" else "FREQUENCY-SYNCED "+FAMILIES[spec.family],560,33,482,spec.accent,min_size=26)
+        badge=spec.creator_no_ads_for is not None
+        t("details",spec.details.upper(),609 if badge else 625,24,535,muted,False,min_size=18)
+    if badge and spec.family=="MANDELBROT":
+        t("creator_ads","NO ADS ADDED",580,38,535,gold,min_size=28)
+    elif badge:
         # Avoid the lower-right player clock and leave the artwork untouched.
         cx=x if spec.side=="LEFT" else x-55
         rect=(cx-181,634,cx+181,692)

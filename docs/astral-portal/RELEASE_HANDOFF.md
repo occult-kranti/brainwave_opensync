@@ -1,5 +1,14 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 16:28 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 16:35 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 16:35 ET — Pantheon pair verified; native upload cooldown
+
+Accepted release count remains approximately 466 of 1,400, including accepted Premieres; 934 remain. No new accepted release at this checkpoint.
+
+- Pantheon 11:11 Kundalini Mandelbrot: exact 671.000 seconds, 16,104 decoded 1080p24 frames and 32,208,000 stereo sample pairs. Original OpenSync #184 progresses through 128, 126.4, 190.4 and 147.2 Hz, with a final binaural 128/135.83 Hz pair. All 4,200 inward motion checks and 35 joins passed. A separate exact physical reconstruction matched the verified original byte-for-byte. RIGHT full-bleed cover, rooted in actual master frame 288 at 12 seconds, independently passed the canonical cover gate and mobile preview.
+- Pantheon 11-second Short: exact 11.000 seconds, 264 frames, 528,000 presented stereo pairs, 1080×1920 SAR 1:1/DAR 9:16. Equal-channel tone drops from 128 to 126.4 Hz after five seconds. Full decode, original source correspondence, four stereo FFT windows, and eight neighboring-frame comparisons passed. Opening text fades by six seconds. Private original-quality recovery copies verified for both editions.
+- Native YouTube reported its daily upload limit on the single attempted long-form transfer, with no video ID or accepted upload receipt. Neither edition is published or scheduled. Do not attempt new uploads before the stated 24-hour cooldown, and reconcile any draft before resuming. No duplicate transfer or alternate-account workaround.
+- Continue preparing distinct original editions in the single render lane only within measured resource and queue limits; preserve exact masters.
 
 ## 2027-01-01 16:28 ET — Matched Steps Star Door pair accepted
 

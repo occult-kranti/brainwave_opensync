@@ -1,6 +1,6 @@
 {
   "version": "2026-12-31.sand-search-rotation.v1",
-  "scope": "New-format sand cymatics LONG-FORM videos only. Replace geometry nicknames in existing long titles; future long covers use matching search-preset rotation. Do not modify existing thumbnails, descriptions, video media, Shorts titles or thumbnail settings, duration, category, visibility, or publishing settings.",
+  "scope": "Existing new-format sand cymatics LONG-FORM titles with named geometric shapes/patterns only (such as Hexagon, Six Crescents, Gold Ring & Axis); do not change generic Sand Cymatics, Dense Sand, rotating/stationary, Phase Reference, Alias Proxy or source/theme labels. For future long-form covers use the eligible search-preset rotation. Do not edit existing thumbnails, descriptions, video media, Shorts titles or thumbnail settings, durations, category, visibility, or publishing settings.",
   "title_template": "{existing verified audio label} | {eligible rotation phrase} · {existing sand cymatics descriptor} · {existing verified displayed duration}",
   "selection": "Rotate through eligible distinct phrases in release order; do not repeat consecutive phrase across eligible long-form sand editions. Use printed chakra name transliterated in Roman Hindi/Sanskrit + English label when the source preset actually identifies that chakra; do not infer physical chakra or medical effects from a carrier alone. Retain established title structure and truthful frequency/duration. Remove sand geometry nickname from title only; it remains in internal manifest/source and existing descriptions. Maximum 100 title characters. Use shortened cover_preset in canonical renderer Spec.preset; preserve source-frame composition, colors, safe zones, existing theme, exact frequency, duration, sync badge and side alternation. Existing covers unchanged.",
   "chakras": [
@@ -130,6 +130,7 @@
     "Never promise medical, cognitive, sleep, healing, or supernatural outcomes.",
     "Only use existing no-ads badge when creator-side ad settings are independently verified; do not guarantee platform ads.",
     "Keep all old custom thumbnails unchanged. Use existing canonical cover release gate and mobile preview; no rerender of video.",
-    "Existing Shorts must remain unchanged; retain existing Short-specific title workflow."
+    "Existing Shorts must remain unchanged; retain existing Short-specific title workflow.",
+    "Owner 22:02 clarified existing title corrections apply only to geometric-pattern nicknames; audit generic titles but do not edit them."
   ]
 }

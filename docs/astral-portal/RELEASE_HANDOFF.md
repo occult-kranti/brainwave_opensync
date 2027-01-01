@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-31 02:15 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2026-12-31 20:44 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2026-12-31 20:44 ET — long-form releases and Mandelbrot full-frame design
+
+- Normal daily upload reset was verified and five distinct long-form releases were accepted. Studio confirmed [Back to the Room](https://youtu.be/zQdlsM_EaBk), [Gold Ring & Axis](https://youtu.be/cThx0wYoYB0) and [Crimson Hollow Coil](https://youtu.be/8zU-RlmVE1U) Public/Premiered; [Breath Pacer](https://youtu.be/TMYa-R2uqZM) and [Sapphire Star Door](https://youtu.be/aWiqHgNKpyA) were Premiering at the latest check. Do not repeat these releases.
+- Three Shorts were independently verified public: [Prism Rush](https://youtu.be/QseaiUMXWf8), [Gold Ring & Axis](https://youtu.be/w-9EXoKrTdA), and [Liquid Kundalini](https://youtu.be/iOtXVRjbN8k). No custom Shorts covers or duplicate uploads. Exact source backups are retained for cross-platform reconciliation.
+- **Mandelbrot thumbnail design:** use the entire native 16:9 Mandelbrot as the full-bleed background, with compact outlined text over it only. No faded/cropped side, opaque panel, or fractal obstruction. Alternate text placement; preserve other visual families' approved designs. Renderer v1.3, commit `0b94757c214a486ae5eb25079e7ca366648161db`; six full-bleed layouts passed and ten other-family comparison JPGs were byte-identical. Background outside text masks retains original detail. No retrospective thumbnail edits unless requested.
+- K02 Tuning Control 440 Hz original physical restore matched the verified 7.02 GB master and actual 1080p24/8,541-second stream. Workspace restart required exact recovery again; whole-file AV decode remains pending, no upload or release yet. Canonical actual-frame cover and six existing 440 Hz long-form title matches were checked; the inward Kundalini version is distinct from the sand and portal editions. Maintain original-quality recovery kits, measured storage guards, full decode, accurate duration, persisted cover, adult audience, and native HD/copyright checks before publication.
+- The owner reauthorized exactly one existing dedicated rendering chat for faster long-form production, separate from the sole publisher. Prioritize materially distinct original long-form videos, certified seamless cycles and accurate audio, compact exact recovery kits and first manageable release; no low-quality transport substitute. Continue an independent Shorts lane only when safe. No duplicate editions or evasion of platform limits. Spotify draft-only; TikTok submitted items still require receipt reconciliation.
 
 ## 2026-12-31 02:15 ET — exact restoration proof and deduplicated delivery hold
 

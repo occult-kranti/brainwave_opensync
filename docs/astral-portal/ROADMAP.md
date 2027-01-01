@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 14:42 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 15:13 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 15:13 ET — Great Pyramid Star Door pair accepted
+
+Approximately 462 accepted releases toward 1,400 (including accepted Premieres, not a new public-only census); 938 left.
+
+- [Can You Hear Both Steps? — Great Pyramid Star Door Premiere](https://youtu.be/65gS6ttfZvc): original OpenSync 300 → 176.4 → 185.6 → 196 → 220 Hz followed by a 300/307.83 Hz stereo finale. Physical 2,012-second H.264 master, 48,288 decoded frames and 96,576,000 presented stereo pairs; all exact recovery and quality checks passed. Independent actual-frame LEFT cover gate, native 33:33 player, completed HD, adult audience, copyright/community checks clear. Instant Premiere accepted Jan 1, 3:11 PM Eastern.
+- [220 Hz to 7.83 Hz Binaural Finale — 33-second Short](https://youtube.com/shorts/dF8sNFRxbRg): exact physical 33.000 seconds, 792 frames, 1,584,000 presented stereo sample pairs, 1080×1920, SAR 1:1 and DAR 9:16. Exact source transition and full decode verified; source-matched portrait frames and stereo spectral checks passed. Native Studio badge 0:34 recorded separately; native Public Shorts classification and explicit receipt verified. Do not shorten or re-upload merely to match a displayed badge.
+
+Next: verified original 11:11 Mirror the Rhythm sand cymatics edition and actual 44-second Short. Preserve private recovery archives, native source and publishing gates. No duplicate transfers.
 
 ## 2027-01-01 14:42 ET — Ħal Saflieni Kundalini pair accepted
 

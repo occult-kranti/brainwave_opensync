@@ -1,5 +1,25 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 03:48 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 05:01 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 05:01 ET — accepted releases, resource gating and direct-cycle Shorts
+
+Native Studio accepted seven further releases since the 03:48 checkpoint, bringing the working accepted-upload estimate to approximately 407 toward 1,400. This estimate includes accepted Premieres; it is not a fresh exact public-video count.
+
+| Edition | Physical content / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| K07 Kundalini Frequency Reference | 8541 s / 2:22:22 | Right | [Premiere](https://youtu.be/Y8iMFjmpIb8) |
+| S14 Camster Round | 670 s / 11:11 | Left | [Premiere](https://youtu.be/dyEfQ2LKJbo) |
+| K17 Chavín de Huántar | 1341 s / 22:22 | Right | [Premiere](https://youtu.be/Ubv-P5ZhIjw) |
+| K17 205.8 Hz later passage | 22 s / 0:23 | n/a | [Public Short](https://youtube.com/shorts/rG-hCtGUUKA) |
+| P194 Callanish Stones | 670 s / 11:11 | Left | [Premiere](https://youtu.be/mY6mPfV9mlE) |
+| P194 180.6 Hz later passage | 33 s / 0:34 | n/a | [Public Short](https://youtube.com/shorts/D5oVkraDGiA) |
+| S199 Root and Heart | 44 s / 0:45 | n/a | [Public Short](https://youtube.com/shorts/ZxaKvM1_h7Y) |
+
+All accepted releases had initial checks complete, no reported issues, HD processing completed and correct adult-audience settings. Original K07 retained its exact 7,078,162,437-byte master provenance and archive; the canceled incomplete upload was not duplicated. No quality downgrade.
+
+**Current queue (not yet accepted):** S199 Root and Heart 22:22, exact 1,035,061,911-byte 1080p24 physical master and 64,368,000 stereo sample pairs. Exact recovery package is 48,183,567 bytes (95.34% smaller). RAM guard stopped an initial restoration during physical readback; only the failed transient output was removed. Following worker completion and recovered measured RAM, exact restoration passed. RIGHT cover actual-frame verification passed and the native upload is advancing. A205 Upper Three 11:11 is next, with exact 450,403,319-byte master, 27,260,264-byte recovery package (93.95% smaller) and full physical source decode proof. It requires its own root restoration and release gate; next cover LEFT.
+
+**Optimization:** generate each distinct Short from the previously verified cycle and stage audio at the correct native phase, without physically reconstructing the entire long master. S199 44-second portrait Full HD excerpt independently decoded 1,056 frames and 2,112,000 stereo sample pairs; measured tones 639/644 Hz, 5 Hz difference. Plate remains fully visible, text fades by six seconds. Preserve exact source archive and cross-post backup; delete only checksum-matched redundant local masters after native acceptance. Do not defeat live disk or RAM guards. Separate worker production from memory-intensive root restoration, and overlap production with native remote checking when measured admission permits. No duplicate dispatch or reupload. Next Short length 55 seconds.
 
 ## 2027-01-01 03:48 ET — three new accepted releases; exact original retry
 

@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 13:52 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 14:42 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 14:42 ET — Ħal Saflieni Kundalini pair accepted
+
+Approximately 460 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only count); 940 remaining.
+
+- [When Does the Tone Pass 140 Hz? — 33:33 Kundalini Mandelbrot Premiere](https://youtu.be/ALGIoGl3iYQ): Original OpenSync six-stage pitch exercise, 140 → 114 → 148.8 → 164 → 184.4 Hz, then 140/147.83 Hz stereo finale. Exact physical 2,012-second master, 48,288 frames, full decode, 5,040 inward motion steps and 70 seam checks passed. Full fractal background with right-side text; uploaded custom thumbnail persisted; adult audience and HD processed, both initial checks clear. Native instant Premiere accepted for Jan 1 at 2:42 PM Eastern.
+- [184.4 Hz to 7.83 Hz Binaural Finale — Short](https://youtube.com/shorts/8qplVFFAx-c): physical 22.000 seconds, 528 frames, 1,056,000 presented stereo sample pairs, 1080×1920, SAR 1:1/DAR 9:16, verified original source transition, audio and visual correspondence and full decode. Native Studio displayed 0:23; this is recorded separately from exact physical runtime. Native public Shorts receipt and listing verified; do not alter or re-upload merely to match a rounded badge.
+
+The sole render worker continues with a distinct visual family in parallel. Next Short targets true 33.000 seconds, not the platform's rounded display. Preserve original audio, exact recovery and publication gates. No duplicate transfers.
 
 ## 2027-01-01 13:52 ET — Fifth Return Ascend pair accepted
 

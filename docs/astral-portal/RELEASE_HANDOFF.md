@@ -1,5 +1,27 @@
 # Astral Portal release handoff
-Last recorded: 2026-12-31 22:51 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 01:40 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 01:40 ET — exact batch transfers, new title rotation and storage optimization
+
+**Latest verified publication receipts.** Approximately 391 releases accepted toward the 1,400 target (estimate from the prior inventory and subsequent receipts, not a new exact public-count audit; accepted Premieres may still be playing). Native Studio confirmed completed HD, clean checks, correct duration and adult audience for the following long-form instant Premieres, in recorded cover-side order:
+
+| Edition | Displayed duration | Cover text side | Native publication receipt |
+|---|---:|---|---|
+| Epidaurus Star Door | 2:22:22 | Right | [Watch](https://youtu.be/dpkE8gj7Mn4) |
+| Parthenon, inward fractal | 22:22 | Left | [Watch](https://youtu.be/r2z2WO3KkTo) |
+| Ħal Saflieni, six-crescents modeled sand | 33:33 | Right | [Watch](https://youtu.be/_1K9qq5_4nQ) |
+| Pantheon Star Door | 44:44 | Left | [Watch](https://youtu.be/VH0Eyjh6eCg) |
+| Karnak, inward fractal | 1:11:11 | Right | [Watch](https://youtu.be/oiSms47cOpw) |
+| Ġgantija modeled sand | 11:11 | Left | [Watch](https://youtu.be/ENftcXcaP2Q) |
+| Brihadeeswarar Ascend Portal | 22:22 | Right | [Watch](https://youtu.be/XwMpCLqkMZk) |
+
+Additional Shorts independently verified Public: [340 Hz Kundalini fractal, physical 55 s](https://youtube.com/shorts/hStMUtECbnY), [140 Hz six-crescents sand, physical 33 s](https://youtube.com/shorts/DVOcvmQSi6M), and [128 Hz Star Door, physical 44 s](https://youtube.com/shorts/dAVMXLNuTZk). Studio displayed one second more on these particular Shorts; the encoded clocks were verified exactly. No custom Shorts thumbnail.
+
+**Title rotation, owner-approved 01:32 ET.** Nine existing long-form titles containing Mandelbrot were individually updated and native save receipts verified, including Karnak, Parthenon, Tuning Control, Nellaiappar, Göbekli Tepe, Back to the Room, Wavelength Descent, Focus Pomodoro and Bashar-inspired. Replace visual-descriptor phrases (e.g. Seven-Color Inward Mandelbrot Meditation) with the existing search-intent rotation: Study Focus Meditation, Study Music for Concentration, Meditation Music to Relax Mind & Body, Spiritual Frequency Meditation, Chakra Meditation Frequencies, Pure Tone Meditation Frequency, and Mind Relaxation Meditation. Retain accurate frequency, source, original title components and duration; use relevant descriptors rather than unsupported medical or advertising promises. No old thumbnail, description, visibility or Short edits. On new covers use actual master artwork, rotating suitable wording and text placement; full-bleed fractal artwork must remain visible. Preserve the original audio classification; unvoiced recordings are not guided narration.
+
+**Current production state.** K15 Angkor Wat (161.6 Hz opening, 33:33 display target, 2,012 encoded seconds) passed physically verified whole-file A/V QA: 48,288 1080p24 frames, 96,576,000 stereo sample pairs, 4,200/4,200 inward-motion steps and 70/70 native join checks. The full-quality 1.553 GB master was independently recovered byte-for-byte from its ~42.34 MB exact kit; the actual-frame LEFT cover gate passed. Native transfer began under the new search-intent title, but it was only 20% transferred at the recorded checkpoint; not public and no duplicate upload. Await 100%, HD, actual displayed duration, persisted approved cover, clean copyright/community checks and publication receipt. K07 Frequency Reference remains virtually verified only; a transient workspace reset interrupted its original physical decode. Worker storage was 16.88 GB against the original 18.69 GB admission guard before staging (approximately 1.81 GB short). Keep protected original kits intact and never reduce the disk guard or compromise visual quality. Six reduced-rate K15 tests were rejected; the reference-quality version was used instead.
+
+**Optimization that worked.** A single persistent render worker performs expensive physical QA and produces exact portable recovery kits; the publisher restores admitted masters sequentially, cross-checks identical SHA and native probe, validates actual-frame cover, and batches verified mutually distinct transfers while native checks run. This avoids repeating expensive whole-file AV decoding after exact byte identity and prior complete evidence are matched, not skipping physical verification on new originals. Select files once, record native draft IDs, and never repeat in-flight uploads. Native processing overwrote some early selected covers; apply the approved custom cover after HD processing and wait for the saved state, then verify persisted artwork before release. Publisher removed only redundant local MP4s with confirmed upload receipts and exact recoverable archives; worker likewise reclaimed verified posted local copies. Preserve source, QA and private archives, no remote deletions for this checkpoint. Continue long form first, overlapping lightweight genuinely distinct Shorts and the sole worker when admitted. Source rendering quality and platform limits remain unchanged. Spotify remains draft-only and unresolved TikTok submissions require native reconciliation. No hosting or domain changes.
 
 ## 2026-12-31 22:51 ET — original-quality recovery and three additional Premieres
 

@@ -1,5 +1,19 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 10:25 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 10:47 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 10:47 ET — Root and Heart long Premiere accepted; next modeled sand verified
+
+Approximately 441 accepted releases including accepted Premieres, toward 1,400. This is a running estimate, not a fresh Public-only count.
+
+| Edition | Physical duration / native player | Cover | Verified receipt |
+|---|---|---|---|
+| K23 Root and Heart · Scarlet to Emerald · Kundalini Mandelbrot | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/PqLxx0J2PYA), scheduled 10:42 ET |
+| K23 Root and Heart Short | 142 s planned | n/a | Pending recovery and QA |
+| S145 Wavelength Ascent · Sand Cymatics | 2012 s / native pending | Right | Verified master, not uploaded |
+
+The K23 long retains the original seven stages moving between 396/401 and 639/644 Hz stereo with a constant 5 Hz difference. The inward-only Mandelbrot cycle is 210 seconds with seven palettes; 5,040 inward checks and 70 full-resolution join checks passed. Exact archived restoration and physical A/V proof passed (181.9 to 232.8 fps verification benchmark). The native player, saved custom cover, HD processing and both initial checks were verified before instant Premiere acceptance. The first Short render completed but its transient workspace reset before the final proof and archive; the exact protected cycle and audio recovered without restoring the entire long master. No duplicate upload.
+
+S145 has original equal-channel 225/450/675/900 Hz tones, a new modeled sand geometry and interval listening exercise, 50,712 modeled grains and 54 emissions per second, a 60-second cycle, full 48,288-frame physical verification in 191.7 seconds, and exact verified recovery. Native title search showed older black-screen and Hollow Coil editions, not this modeled sand edition. Publication remains subject to all source, native cover, duration and platform checks. Continue the existing parallel render/publisher lanes without lowering quality, duplicating releases or circumventing limits.
 
 ## 2027-01-01 10:25 ET — Simple Ratio Steps Ascend pair accepted
 

@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 08:39 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 08:58 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 08:58 ET — Fifth Return accepted
+
+The estimated accepted release total is now approximately 432 toward 1,400, including accepted Premieres (not a fresh public-only count).
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| S149 Fifth Return · modeled sand cymatics | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/R-Du81pn2oY) |
+| S149 Fifth Return · later octave drop | 22 s / 0:23 | n/a | [Public Short](https://youtube.com/shorts/vh90Y54EQQE) |
+
+Native processing, both initial checks, the long-format canonical thumbnail and publication receipts passed. The Short preserves the original equal-channel 496→248 Hz octave change at 11 seconds, with six exact audio-phase/FFT checks (minimum correlation .999969) and seven visual source comparisons, including all three frames at the loop boundary. The whole rim is visible and the caption fades by six seconds. The independently restored long master matches the original bytes. Verification throughput was 17.4% higher in the measured parallel comparison, not a whole-pipeline speed claim. Next: a distinct portal edition; no duplicate uploads or unverified release count.
 
 ## 2027-01-01 08:39 ET — five additional verified releases
 

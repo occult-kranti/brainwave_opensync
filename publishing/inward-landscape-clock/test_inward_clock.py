@@ -26,6 +26,20 @@ class ClockChecks(unittest.TestCase):
                                                   cycles=2, tail=4320, last_gop_frames=24))
         self.assertEqual(Journey(8, 1.5, self.c.order, Fraction(149)).timeline(1341, 48)["last_gop_frames"], 24)
 
+    def test_six_second_chart_and_partial_seventh_cycle(self):
+        c = Journey(6, 1.8362810118614212, (1, 4, 0, 3, 6, 2, 5), Fraction(158))
+        self.assertEqual(c.period, 5040)
+        self.assertEqual(c.timeline(1341), dict(frames=32184, sample_pairs=64368000,
+                                                cycles=6, tail=1944, last_gop_frames=24))
+        for frame in (17 * 144, c.period, 6 * c.period, 32183):
+            before, now = c.sample(frame - 1), c.sample(frame)
+            self.assertGreater(now["depth"], before["depth"])
+            self.assertEqual(now["sample_pair"] - before["sample_pair"], 2000)
+            for field in ("previous", "current", "dwell", "weight", "local"):
+                self.assertEqual(now[field], c.sample(frame % c.period)[field])
+        self.assertEqual([c.sample(i * 144)["dwell"] for i in (15, 17, 32, 35)], [2, 3, 3, 2])
+        self.assertEqual(c.sample(32183)["sample_pair"] + 2000, 64368000)
+
     def test_refusals(self):
         for order, hz in [((0,) * 7, Fraction(149)), (self.c.order, Fraction(3, 4))]:
             with self.assertRaises(ValueError):

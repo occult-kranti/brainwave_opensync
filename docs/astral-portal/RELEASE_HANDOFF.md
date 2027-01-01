@@ -1,5 +1,14 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 12:18 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 12:41 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 12:41 ET — Nellaiappar Star Door pair accepted
+
+Approximately 452 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only count).
+
+- [One Hertz Apart — 33:33 Star Door Premiere](https://youtu.be/yVOVX1Khw8s): actual 2,012 encoded seconds and 48,288 frames. Native original five equal-channel tones followed by the 149/156.83 Hz binaural finale. Full physical decode, independent exact archive replay, mobile-reviewed right-side cover, actual native duration and both Studio checks passed.
+- [55-second Star Door Short](https://youtube.com/shorts/l5n_6iR5dJQ): exact 132 Hz to binaural-finale passage, eight audio/phase checks, eleven exact frame-neighbor checks including all wraps, full decode and portrait review passed. Real 1080 × 1920, SAR 1:1, DAR 9:16, no rotation; native Shorts draft verified before public release and exact public Shorts row after release (Studio rounds to 0:56).
+
+Next Short rotation: 1:11 mins. Continue distinct original listening exercises and visual families; preserve exact archival masters, use measured resource guards, and do not count a temporary Shorts link as native classification.
 
 ## 2027-01-01 12:18 ET — Simple Ratio Steps sand pair; Shorts classification repair
 

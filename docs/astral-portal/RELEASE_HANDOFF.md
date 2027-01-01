@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 09:26 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 09:41 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 09:41 ET — Upper Three inward Mandelbrot pair accepted
+
+Approximately 436 accepted releases toward 1,400, including accepted Premieres; this is an estimate, not a fresh public-only count.
+
+| Edition | Physical duration | Cover side | Verified receipt |
+|---|---|---|---|
+| K22 Upper Three · Cyan to Indigo Kundalini Mandelbrot | 2012 s | Right / full-bleed fractal | [Accepted Premiere, 33:33](https://youtu.be/thofIsCedAk) |
+| K22 Upper Three · Inward Mandelbrot | 44 s | n/a | [Public Short](https://youtube.com/shorts/CBnJLhKvFq0) |
+
+The original seven-stage 5 Hz stereo source is preserved; the 210-second visual cycle passes 5,040 inward-motion checks and 70 full-resolution joins. Cycle rendering took 97.93 s; full-length decode passed in 359.42 s. The Short derives from a contiguous source passage and passed seven independent audio phase/FFT and seven adjacent-frame comparisons, complete decoding and private byte-exact archive verification. Native copyright and Community Guidelines checks cleared for both; one submission each. Next independent long-form worker remains in progress; next Short length is 55 seconds. Retain original source and verified recovery kits. No repeated visual/length edition, speculative upload, or bypass of platform limits.
 
 ## 2027-01-01 09:26 ET — Octave Return accepted, next inward master verified
 

@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 11:45 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 12:18 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 12:18 ET — Simple Ratio Steps sand pair; Shorts classification repair
+
+Approximately 450 accepted releases toward 1,400, including accepted Premieres; running estimate rather than a new public-only count.
+
+- [Sand Cymatics 33:33 Premiere](https://youtu.be/gcILB601AJw): exact original tone sequence, six-crescent modeled plate, left cover, HD and both Studio checks clear.
+- [44-second Octave Drop Short](https://youtube.com/shorts/YRHgOm2BAYo): 1080 × 1920, native Shorts list and Public receipt verified (Studio rounded to 0:45). Inherited non-square pixel metadata caused initial upload to be categorized as a regular video; owner removed it. Fixed with an H.264 metadata-only remux. Decoded picture and audio verified identical; no rerender or quality loss.
+
+**Mandatory portrait gate:** final render explicitly sets square pixels after compositing (`setsar=1`); probe coded 1080 × 1920, SAR 1:1, display aspect 9:16, no conflicting display rotation, exact intended duration. For an otherwise valid H.264 asset, losslessly correct both stream and container aspect metadata and verify decoded picture/audio equivalence. Confirm exact ID is in native Studio Shorts as a saved private draft before publishing, then confirm both public receipt and Public Shorts row. A temporary Shorts link does not prove classification. Never publish a misclassified draft or blindly retry an uncertain upload.
+
+Next Short in rotation: 55 seconds. Continue distinct long/Short editions and measured parallel rendering, retaining verified originals and release gates.
 
 ## 2027-01-01 11:45 ET — Sacral and Throat Kundalini release pair accepted
 

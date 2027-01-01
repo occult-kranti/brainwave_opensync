@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 12:41 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 13:01 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 13:01 ET — Camster Round Kundalini pair accepted
+
+Approximately 454 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only count).
+
+- [Which Rise Sounds Bigger? — 33:33 Mandelbrot Premiere](https://youtu.be/ZuE2lKSzgsg): exact original OpenSync 160 → 120 → 250 → 400 → 160/167.83 Hz stages, 2,012 encoded seconds, 48,288 frames, full decode and exact archive replay passed; left full-bleed cover, actual native duration, adult audience and both initial checks verified.
+- [1:11 Camster Round Short](https://youtube.com/shorts/SF_prO6pH1I): exact 71-second excerpt, first 400 Hz equal channels, then measured 7.83 Hz binaural finale, 1,704 frames, nine phase/FFT and ten exact frame checks passed. True 1080 × 1920 SAR 1:1/DAR 9:16, no rotation; saved native Shorts classification before publication and exact Public Shorts row afterwards (Studio rounds to 1:12).
+
+Next Short duration rotation: 2:22 mins. Continue distinctive original listening exercises and modeled visuals, using physically verified long masters and protected lossless archives.
 
 ## 2027-01-01 12:41 ET — Nellaiappar Star Door pair accepted
 

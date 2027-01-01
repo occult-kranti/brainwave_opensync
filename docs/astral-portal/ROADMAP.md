@@ -1,5 +1,25 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 06:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 07:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 07:47 ET — five further accepted releases, broader seam regression and sand verification
+
+Native Studio accepted five additional distinct releases since 06:47. Working estimate: approximately 425 accepted releases toward 1,400, including accepted Premieres; **not** a fresh exact public-only count. One additional Short has been transferred and saved as a draft but is not counted.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| K20 Octave Return · Kundalini Mandelbrot | 2683 s / 44:44 | Left | [Accepted Premiere](https://youtu.be/DXgfN9pZxSY) |
+| K20 Octave Return · later stage | 44 s / 0:45 | n/a | [Public Short](https://youtube.com/shorts/UW8CTs9j8dw) |
+| P142 Tempered Steps · Star Door | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/NmVo2DYwATM) |
+| P142 Tempered Steps · later stage | 55 s / 0:56 | n/a | [Public Short](https://youtube.com/shorts/Mk5knIyG0Ao) |
+| S146 Wavelength Descent · modeled sand cymatics | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/-NJES7nL56M) |
+
+All five passed native processing and both initial checks, with canonical verified covers on the long editions. The two Shorts are confirmed Public. S146's 71-second Short is a saved draft awaiting native checks; do not duplicate or count it as public yet. No custom Short thumbnail was applied.
+
+- K20 preserves original equal-channel 496→248→496→248 Hz stages, 64,392 video frames / 128,784,000 presented stereo pairs. All 5,880 inward comparisons and 70 seam checks passed; full physical decode averaged 201.36 fps. 
+- P142 preserves original 322.54→383.57→512→256 Hz stages, 48,288 frames and 96,576,000 presented stereo pairs. Seven palettes and all 2,927 direction checks passed. Full physical decode took 238.71 seconds; the measured parallel verification throughput improved 10.7% in this case. The 55-second Short preserves the 512→256 Hz drop at 12 seconds. Eight audio-phase/FFT checks and eight exact-frame comparisons passed, including all three wrap boundaries (six edge frames, correct-source MSE 1.14–1.58 versus neighboring frames above 33).
+- S146 preserves the original equal-channel 900→675→450→225 Hz sequence at 0:00, 7:00, 15:00 and 24:00. The modeled plate contains 50,712 grains, emits 54 particles per second, reverses the feeder every six seconds, turns once per minute and traverses seven smoothly blended palettes. Full physical decode of 48,288 frames passed in 206 seconds (234 fps aggregate), with 96,576,000 presented stereo pairs. Measured serial versus parallel IDR-aligned verification throughput was 206.9 versus 246.2 fps in the calibration, about 19% improvement, not an end-to-end render-speed claim. The 71-second Short includes the final octave change at 30 seconds and preserves the full circular plate; nine phase comparisons (including wrap edges), eight audio-phase/FFT checks and full AV decode passed. Minimum source audio correlation .999978; exact wrap-frame MSE 2.24–5.14 versus neighboring frames above 155.
+- Root independently restored and byte-verified each exact master with the guard checks intact; all protected originals and private recovery evidence remain preserved. Only the redundant verified worker copies of earlier accepted editions were reclaimed, after independent reconstruction and acceptance verification. No lower-quality encoding, forced shortening, duplicate, or platform-limit workaround.
+- Continue the single existing producer plus root publishing lane. Next distinct long cover RIGHT; next new Short target 2:22 mins after the pending 1:11 Short is resolved. Preserve actual native receipts, truthful equal-channel versus binaural metadata, full-bleed Mandelbrot artwork, and no unverified advertising or medical claims. Use exact source phase across loops, measure real resource headroom before each restore and do not claim universal acceleration.
 
 ## 2027-01-01 06:47 ET — seven additional accepted releases and measured visual acceleration
 

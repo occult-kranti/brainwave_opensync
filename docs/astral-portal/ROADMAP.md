@@ -1,5 +1,20 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 10:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 11:04 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 11:04 ET — Root and Heart and Wavelength Ascent pairs accepted
+
+Approximately 444 accepted releases toward 1,400, including accepted Premieres. This is a running estimate, not a fresh Public-only count.
+
+| Edition | Physical duration / native display | Cover | Verified receipt |
+|---|---|---|---|
+| K23 Root and Heart · Kundalini Mandelbrot | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/PqLxx0J2PYA), scheduled 10:42 ET |
+| K23 Root and Heart · Inward Mandelbrot | 142 s / 2:23 | n/a | [Public Short](https://youtube.com/shorts/fIROuPqHl38) |
+| S145 Wavelength Ascent · Sand Cymatics | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/eQvN-C6-QEE), scheduled 11:03 ET |
+| S145 Wavelength Ascent · 675 to 900 Hz | 11 s / 0:12 | n/a | [Public Short](https://youtube.com/shorts/wPJebu56KJQ) |
+
+The K23 Short was rebuilt directly from the verified 210-second H.264 cycle and source AAC presentation samples, avoiding a full physical long-form restoration after a workspace reset. All seven independent FFT/phase checks and eight frame-neighbor comparisons including the join passed, full decode and exact private byte backup confirmed. S145's 11-second Short retains a genuine transition from 675 to 900 Hz, four independent stereo/FFT checks, six frame-neighbor checks, full decode, original modeled plate fit, and exact private backup. Both are native Shorts with cleared initial checks, published exactly once. The native UI rounds each duration one second higher than the encoded media; no padding or reupload.
+
+S145's long-form master was independently restored exactly, canonical RIGHT cover and actual decoded frame verified, native 33:33 player and custom cover confirmed, and both platform checks passed. The next distinct Star Door/Ascend original is in production in the existing single rendering lane; next Short duration is 22 seconds. Continue source-preserving excerpts, measured resource guards, honest metadata, and exact private recovery before publication. Constraints remain no duplicate releases, no quality downgrade or native limit bypass; focus on genuine viewer value and watch retention.
 
 ## 2027-01-01 10:47 ET — Root and Heart long Premiere accepted; next modeled sand verified
 

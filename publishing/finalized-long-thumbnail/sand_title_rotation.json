@@ -1,0 +1,129 @@
+{
+  "version": "2026-12-31.sand-search-rotation.v1",
+  "scope": "New-format sand cymatics videos only; future long-cover preset labels plus title-only correction of already-uploaded exact matching editions. Do not edit any existing thumbnail, video, duration, description, category, privacy, or publishing settings.",
+  "title_template": "{existing verified audio label} | {eligible rotation phrase} · {existing sand cymatics descriptor} · {existing verified displayed duration}",
+  "selection": "Rotate through eligible distinct phrases in release order; do not repeat consecutive phrase across eligible sand editions. Use printed chakra name transliterated in Roman Hindi/Sanskrit + English label when the source preset actually identifies that chakra; do not infer physical chakra or medical effects from a carrier alone. Retain established title structure and truthful frequency/duration. Remove sand geometry nickname from title only; it remains in internal manifest/source and existing descriptions. Maximum 100 title characters. Use shortened cover_preset in canonical renderer Spec.preset; preserve source-frame composition, colors, safe zones, existing theme, exact frequency, duration, sync badge and side alternation. Existing covers unchanged.",
+  "chakras": [
+    {
+      "phrase": "Muladhara Root Chakra",
+      "cover_preset": "MULADHARA · ROOT",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Svadhisthana Sacral Chakra",
+      "cover_preset": "SVADHISTHANA · SACRAL",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Manipura Solar Plexus Chakra",
+      "cover_preset": "MANIPURA · SOLAR PLEXUS",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Anahata Heart Chakra",
+      "cover_preset": "ANAHATA · HEART",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Vishuddha Throat Chakra",
+      "cover_preset": "VISHUDDHA · THROAT",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Ajna Third Eye Chakra",
+      "cover_preset": "AJNA · THIRD EYE",
+      "requires": "matching source chakra designation"
+    },
+    {
+      "phrase": "Sahasrara Crown Chakra",
+      "cover_preset": "SAHASRARA · CROWN",
+      "requires": "matching source chakra designation"
+    }
+  ],
+  "phrases": [
+    {
+      "search_phrase": "Study Focus Meditation",
+      "cover_preset": "STUDY FOCUS MEDITATION",
+      "requires": "focus/study intent"
+    },
+    {
+      "search_phrase": "study music for concentration",
+      "cover_preset": "STUDY · CONCENTRATION",
+      "requires": "actual music composed for study; for pure tone use Study Focus Meditation"
+    },
+    {
+      "search_phrase": "meditation music relax mind body",
+      "cover_preset": "RELAX MIND & BODY",
+      "requires": "actual meditation music; for pure tone use Relax Mind & Body Meditation"
+    },
+    {
+      "search_phrase": "healing frequency music",
+      "cover_preset": "HEALING FREQUENCY",
+      "requires": "actual music with meditation theme, no health promise; for pure tone use Healing Frequency Meditation only as artistic theme"
+    },
+    {
+      "search_phrase": "binaural beats for mind relaxation",
+      "cover_preset": "BINAURAL · MIND RELAXATION",
+      "requires": "verified stereo difference during relevant listening phase"
+    },
+    {
+      "search_phrase": "guided meditation binaural beats",
+      "cover_preset": "GUIDED BINAURAL MEDITATION",
+      "requires": "genuine audible spoken guidance plus verified stereo difference"
+    },
+    {
+      "search_phrase": "pure tone meditation frequency",
+      "cover_preset": "PURE TONE MEDITATION",
+      "requires": "verified pure tone"
+    },
+    {
+      "search_phrase": "528 hz healing frequency",
+      "cover_preset": "528 HZ · MEDITATION",
+      "requires": "verified 528 Hz carrier, title may say 528 Hz Healing Frequency Meditation only as artistic theme, not a treatment promise"
+    },
+    {
+      "search_phrase": "chakra meditation frequencies",
+      "cover_preset": "CHAKRA MEDITATION",
+      "requires": "verified chakra-themed preset or sequence"
+    },
+    {
+      "search_phrase": "spiritual frequency meditation",
+      "cover_preset": "SPIRITUAL MEDITATION",
+      "requires": "spiritual meditation theme"
+    },
+    {
+      "search_phrase": "ultra low frequency meditation",
+      "cover_preset": "ULTRA LOW FREQUENCY",
+      "requires": "verified low-frequency modulation/beat, not an audible carrier if it is actually a beat"
+    },
+    {
+      "search_phrase": "sleep meditation music",
+      "cover_preset": "SLEEP MEDITATION",
+      "requires": "actual sleep-oriented music; for pure tone use Sleep Meditation"
+    },
+    {
+      "search_phrase": "binaural beats angel frequency",
+      "cover_preset": "ANGEL FREQUENCY MEDITATION",
+      "requires": "verified binaural beat and matching angel-frequency theme, no supernatural claim"
+    }
+  ],
+  "existing_examples": [
+    {
+      "old": "440 Hz Pure Tone | Gold Ring & Axis · Sand Cymatics Meditation · 2:22:22",
+      "proposed": "440 Hz Pure Tone | Study Focus Meditation · Sand Cymatics · 2:22:22",
+      "notes": "Title only, exact owned edition; verify source intent or use Pure Tone Meditation instead if unclear."
+    },
+    {
+      "old": "Maeshowe | A Rotating Hexagon in Sand · 149.2 Hz Opening · 1:11:11",
+      "proposed": "Maeshowe | Spiritual Frequency Meditation · 149.2 Hz Opening · 1:11:11",
+      "notes": "Title-only after premiere completes. Keep original source/theme and exact duration."
+    }
+  ],
+  "guardrails": [
+    "Never label equal-channel pure tone as binaural.",
+    "No 'guided' without spoken guidance; no music label for unaccompanied tones.",
+    "Never promise medical, cognitive, sleep, healing, or supernatural outcomes.",
+    "Only use existing no-ads badge when creator-side ad settings are independently verified; do not guarantee platform ads.",
+    "Keep all old custom thumbnails unchanged. Use existing canonical cover release gate and mobile preview; no rerender of video."
+  ]
+}

@@ -1,5 +1,21 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 02:46 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 03:48 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 03:48 ET — three new accepted releases; exact original retry
+
+Native Studio accepted two instant Premieres and one public Short, with approximately 400 accepted releases toward 1,400 (estimate, not a fresh exact public count). All three passed initial copyright and Community Guidelines checks, native processing and adult-audience settings.
+
+| Edition | Native display | Cover side | Receipt |
+|---|---:|---|---|
+| Stonehenge · Ascend Portal | 11:11 | Right | [Premiere accepted](https://youtu.be/KYytP9v60MI), 03:30 ET |
+| El Castillo · Sand Cymatics | 33:33 | Left | [Premiere accepted](https://youtu.be/DgAYrrLwi4E), 03:42 ET |
+| El Castillo · later 208.8 Hz pure tone | 0:12 (11 s physical) | No custom Short cover | [Public](https://youtube.com/shorts/oIMLAuw1iHU) |
+
+**Verification and efficiency.** Stonehenge's exact 330,684,476-byte master has 16,080 frames, 32,160,000 presented stereo pairs and a measured 670 s physical duration. El Castillo's exact 1,551,909,437-byte master has 48,288 frames, 96,576,000 presented stereo pairs and 2,012 s physical duration. Both contain a genuinely distinct OpenSync sequence, with equal-channel initial stages and a 7.83 Hz binaural final minute. Both release covers were certified against actual frame 288 at 12 s using the pinned canonical renderer; Stonehenge was resequenced RIGHT and El Castillo LEFT to keep the queue moving. The new 11-second portrait Short uses a later 208.8 Hz equal-channel excerpt (source seconds 1932–1943), 264 video frames, 528,000 stereo pairs, and measured spectral peak 208.7778 Hz in both channels. Full decode passed. Corrected crop keeps the whole sand plate; text fades by six seconds. Exact private recovery assets and cross-post master remain preserved. After the verified acceptance receipts, three exact redundant local masters were independently rehashed and reclaimed 1,888,993,280 allocated bytes; no source or recovery archive was deleted.
+
+**Protected K07 original — retry uploading, not published.** Full strict physical verification of the exact 7,078,162,437-byte original completed: all 204,984 video frames, no errors/drops, and 409,968,000 presented stereo pairs. Independent AAC packet clock showed 640 decoder tail-padding pairs, correctly excluded from presented audio; physical master unchanged. Exact original SHA-256 `32d9efac4470d74cb3d2968da41cffa829773c1a8e68065c22a3d68e7743b9b9`. Native initial transfer was interrupted at 60% by a cloud-session reset, remained stalled for over 30 minutes, and was canceled only after exact physical reconstruction and independent SHA/probe passed and the pending draft was verified. No public video or protected archive was deleted. One retry is underway with the exact same original-quality bytes, no visual rerender or re-encode. A continuous browser session is needed through the transfer; check native processing, both initial checks, displayed duration and persisted RIGHT cover before any release. Do not duplicate the transfer. Do not count K07 as accepted yet.
+
+**Next verified queue.** Camster Round S14 (11:11 intended, 670 s physical), original OpenSync #176, 517,149,835-byte master with verified 48,342,547-byte exact kit, 90.65% smaller. Full decode: 16,080 frames, 32,160,000 stereo pairs; 434 audio joins; seven palettes, 50,712 grains; certified cycle 106.7 s, full A/V test 79.6 s at 202 fps, peak memory 664 MB. Native publisher must perform duplicate inventory, actual displayed duration, proper release-side cover and both checks. Worker preparing one distinct non-sand long-form edition; no parallel duplicate worker. Root handles K07 and S14 sequentially within measured disk and RAM guards. Never bypass YouTube limits, misrepresent health/ad claims, or rerender protected exact originals. No website, DNS, or deployment change.
 
 ## 2027-01-01 02:46 ET — six more accepted releases; original long restore physically verified
 

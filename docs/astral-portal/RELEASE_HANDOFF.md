@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 11:21 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 11:45 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 11:45 ET — Sacral and Throat Kundalini release pair accepted
+
+Approximately 448 accepted releases toward 1,400, including accepted Premieres; running estimate, not a fresh Public-only count.
+
+| Edition | Physical duration / native display | Cover | Verified receipt |
+|---|---|---|---|
+| K24 Sacral and Throat · Pitch Shift Listening · Kundalini Mandelbrot | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/oGxg4skoK-w), scheduled 11:44 ET |
+| K24 Sacral and Throat · Pitch Shift · Inward Mandelbrot | 33 s / 0:34 | n/a | [Public Short](https://youtube.com/shorts/GPrZn_-q1cs) |
+
+Native OpenSync Sacral and Throat keeps a 5 Hz stereo difference while changing between 417/422 and 741/746 Hz. The new inward-only four-dice trajectory advances through seven palettes in a 210-second cycle. All 5,040 inward-motion checks and 70 native seams passed, full physical decoding took 248.81 seconds, and parallel verification improved from 178 to 210 fps. Independent exact archive replay passed. Root restored the exact master and verified the decoded reference frame, approved full-bleed RIGHT cover, native 33:33 player, HD and both initial checks. The original Short passage covers the pitch transition at 16 seconds, using direct certified cycle/AAC presentation sample excerpting; six FFT/phase and eight frame-neighbor checks, full decode and exact private byte backup passed. Both publication receipts and channel rows confirmed once, without duplicates. The next distinct modeled sand original, LEFT layout, is rendering; next Short duration 44 seconds. Continue truthful, distinct releases, preserving sources and recovery, with no platform limit bypass.
 
 ## 2027-01-01 11:21 ET — Pomodoro Focus release pair accepted
 

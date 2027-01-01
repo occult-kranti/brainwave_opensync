@@ -1,5 +1,18 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 08:58 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 09:26 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 09:26 ET — Octave Return accepted, next inward master verified
+
+Approximately 434 accepted releases toward 1,400, including accepted Premieres; this is an estimate, not a new public-only count.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| A150 Octave Return · Ascend Portal | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/dEZZ_bpsuSE) |
+| A150 Octave Return · ascending octave | 33 s / 0:34 | n/a | [Public Short](https://youtube.com/shorts/9ZUrmDfIdq8) |
+
+The long edition preserves the original equal-channel 496→248→496→248 Hz tone shifts and uses a seven-palette, 66-second Ascend cycle. The measured 1.75× renderer speed compared identical sampled pixels; physical decode took 207.8 s. The Short preserves the 248→496 Hz transition at 16 s. An initial encoding failed a strict neighbor-frame check; a higher-quality encode passed all seven exact visual source comparisons including the three wrap frames, seven stereo audio phase/FFT tests, and full decode. It was the only edition submitted. A two-part byte-exact archive preserves that larger Short without another encode.
+
+K22 Upper Three is the next verified native-source Mandelbrot. All 5,040 inward comparisons and 70 full-resolution joins passed. Full physical decode took 359.42 s; the 210-second cycle rendered in 97.93 s. The exact recovery kit is 96.91% smaller than the complete master without loss of quality. The root has restored the exact master and certified its right-sided full-bleed cover; publication is pending. Keep the distinct visual rotation and original-source gates, and do not count drafts or duplicate submissions.
 
 ## 2027-01-01 08:58 ET — Fifth Return accepted
 

@@ -1,5 +1,23 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 01:40 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 02:46 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 02:46 ET — six more accepted releases; original long restore physically verified
+
+**Verified releases since 01:40 ET.** Approximately 397 releases accepted toward 1,400 (estimate, not a new exact inventory count). Native Studio confirmed HD, adult audience, both initial checks clear, and correct persisted full-fractal / modeled-sand covers on all three long-form instant Premieres. The sequence is now K15 LEFT, S09 RIGHT, K16 LEFT:
+
+| Edition | Displayed duration | Cover text side | Native receipt |
+|---|---:|---|---|
+| Angkor Wat, inward fractal | 33:33 | Left | [Watch](https://youtu.be/VHYZSJdm1QU) |
+| Teotihuacan, modeled branching sand | 22:22 | Right | [Watch](https://youtu.be/yCuJPwNXgVY) |
+| Great Pyramid, inward fractal | 44:44 | Left | [Watch](https://youtu.be/c3xxxL2LrJM) |
+
+Three additional Shorts are confirmed Public: [Teotihuacan sand, 55 s physical](https://youtube.com/shorts/LEvM_l_TZUI), [Angkor Wat inward fractal, 71 s physical](https://youtube.com/shorts/dsMUzpp2MJ0), and [Brihadeeswarar portal, 142 s physical](https://youtube.com/shorts/E0xnTHQRwyM). Studio displayed 0:56, 1:12 and 2:23 respectively; physical durations and audio clocks were independently verified. The last uses three equal-channel tone stages followed by a genuine 7.83 Hz binaural finale, not a claim that the entire track is binaural. Captions fade by six seconds; no custom Shorts thumbnails.
+
+**Original protected K07: physical restored, not released.** The root publisher recovered the exact 7,078,162,437-byte 340 Hz equal-channel original without re-rendering or reducing quality. Independent full-file SHA-256 matches its original manifest (`32d9efac4470d74cb3d2968da41cffa829773c1a8e68065c22a3d68e7743b9b9`). Native probe: 1920×1080, 24 fps, 204,984 frames, 8,541 s stereo 48 kHz; intended Studio display 2:22:22. The exact reconstruction and source-frame RIGHT full-fractal cover gate passed and receipts are archived privately. **Full physical A/V decode is still running** at the checkpoint: 130,584/204,984 frames, no recorded errors or frame drops, ~130 fps. Full proof must reach every frame and 409,968,000 stereo sample pairs before release. No upload yet. Native title inventory had no Frequency Reference exact match; related 340 Hz videos were distinct durations and visual families. Preserve all original recovery archives. 
+
+**Next ready:** S17 El Castillo, OpenSync #181, 125.3 Hz opening, certified extended 141 Hz passage, last minute 7.83 Hz binaural difference. Modeled six-point sand, seven smoothly transitioning palettes, wide glowing feeder and 50,712 grains. Distinct 33:33 intended display, 2,012 s physical, all 48,288 frames and 96,576,000 stereo sample pairs physically verified; 1,788 audio joins passed. Exact 1.552 GB master, ~48.43 MB recovery kit. Required free storage after staging is 13.162 GB; hold while K07 proof occupies disk. Worker may produce one further distinct small edition independently if all guards pass. No duplicate upload or rerender. Next release sides K07 RIGHT then S17 LEFT unless order changes, in which case regenerate and re-verify the actual-frame cover. 
+
+**Optimization:** use a byte-identical recovery kit rather than redundant full masters, apply all long-form custom thumbnails only after HD so they persist, and overlap routine native transfer/checking with independently budgeted rendering. On the publisher, the large original's complete physical decode—not render—is the measured bottleneck; do not weaken or bypass it. The exact split-file archive for the large 71-second portrait was independently downloaded and concatenated to the original SHA before clearing redundant local copies. Current total includes accepted Premieres that may still be playing, not just public-completed entries. No private storage IDs, credentials or user data in this handoff; no website or DNS changes.
 
 ## 2027-01-01 01:40 ET — exact batch transfers, new title rotation and storage optimization
 

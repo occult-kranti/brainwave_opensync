@@ -1,5 +1,23 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 07:47 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 08:39 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 08:39 ET — five additional verified releases
+
+Working estimate: approximately 430 accepted releases toward 1,400, including accepted Premieres; this is not a fresh public-only count.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| S146 Wavelength Descent · modeled sand cymatics | 71 s / 1:12 | n/a | [Public Short](https://youtube.com/shorts/a8fRws2nsco) |
+| A147 Matched Steps · Ascend Portal | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/baFSCTFv-Yk) |
+| A147 Matched Steps · later stage | 142 s / 2:23 | n/a | [Public Short](https://youtube.com/shorts/UXBplZqiPSc) |
+| K21 Gold to Indigo · Kundalini Mandelbrot | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/vh3Ufn9aupU) |
+| K21 Gold to Indigo · later stage | 11 s / 0:12 | n/a | [Public Short](https://youtube.com/shorts/RyYr5745zv8) |
+
+All five passed native processing and both initial checks. Long covers were independently certified against the exact physical source frames; no custom Short thumbnails. S146's Short is now Public, superseding the prior pending entry.
+
+- A147: original equal-channel 248→310→372→496 Hz, 66-second cycle, seven palettes plus Vesper. Measured 1.94× visual-renderer acceleration with 25 exact reference frames; all motion checks and five seam joins passed. Full physical decode took 211 seconds. The 142-second Short preserved the 372→496 Hz transition and both visual wrap boundaries; nine stereo phase/FFT and eleven visual tests passed.
+- K21: 528/533 and 852/857 Hz stages retain a 5 Hz stereo difference. All 5,040 inward motion steps, 35 join checks and 90 exact full-resolution checks passed. Full 48,288-frame physical decode took 258.8 seconds; calibrated parallel verification throughput was 16.3% faster, not an end-to-end acceleration claim. The 11-second Short passed six audio and six exact-frame checks, and the overlay fades after six seconds.
+- S149 Fifth Return is the next distinct modeled sand candidate. Full physical decode and independent byte replay passed; its calibrated parallel verification achieved 164.5 versus 140.1 fps serial (17.4% higher throughput). The restore and canonical right cover passed; native upload/checks are not yet confirmed as accepted. Keep protected originals and verified archives, respect quota and resource guards, and do not repeat native submissions.
 
 ## 2027-01-01 07:47 ET — five further accepted releases, broader seam regression and sand verification
 

@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 10:00 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 10:25 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 10:25 ET — Simple Ratio Steps Ascend pair accepted
+
+Approximately 440 accepted releases including accepted Premieres, toward 1,400. At 10:11 the native public filters showed approximately 200 long videos and 238 Shorts before this pair; 438 was the fresh public-only estimate at that time.
+
+| Edition | Physical duration | Cover side | Verified receipt |
+|---|---|---|---|
+| A141 Simple Ratio Steps · Ascend Portal | 2012 s / 33:33 | Right | [Accepted Premiere](https://youtu.be/v1ikRA2QerI) |
+| A141 Simple Ratio Steps · rising 384 to 512 Hz | 71 s | n/a | [Public Short](https://youtube.com/shorts/yNfCQgX7ceY) |
+
+This long-form retains the original four equal-channel pure-tone stages, 320→384→512→256 Hz, as a 64-second Ascend cycle with seven chakra palettes and Vesper. Its optimized renderer matched all 25 reference pixel samples, 1.94× speed improvement; full physical A/V verification took 205.77 s. Root restored the exact master and confirmed the native 33:33 player, actual frame and approved cover. The Short retained a continuous 71-second source passage with the higher pitch arriving at 36 s, seven independent stereo phase/FFT and ten adjacent-frame checks covering both wraps, full decode and exact private byte archive. Both native initial checks passed and publication was accepted once per video. Next verified distinct K23 inward Mandelbrot requires guarded physical restoration before upload. Next Short 2:22. No quality reduction, repeat uploads or limit bypass. The user-facing monetization forecast has been corrected for the February 1 new-entry threshold; optimize for viewer retention and unique creative content rather than a raw video count alone.
 
 ## 2027-01-01 10:00 ET — Heart and Crown modeled sand pair accepted
 

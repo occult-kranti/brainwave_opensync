@@ -1,5 +1,16 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 09:41 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 10:00 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 10:00 ET — Heart and Crown modeled sand pair accepted
+
+Approximately 438 accepted releases toward 1,400, including accepted Premieres; this is an estimate, not a fresh public-only count.
+
+| Edition | Physical duration / native display | Cover side | Verified receipt |
+|---|---|---|---|
+| S202 Heart and Crown · Six Point Sand Cymatics | 2012 s / 33:33 | Left | [Accepted Premiere](https://youtu.be/FMv7eF6lGdY) |
+| S202 Heart and Crown · Modeled Sand Cymatics | 55 s / 0:56 | n/a | [Public Short](https://youtube.com/shorts/VvxMjd2U6m0) |
+
+Preserved the native seven-stage 639/644 and 963/968 Hz stereo sequence with the constant 5 Hz difference. The modeled plate and feeder rotate through seven palettes in a 60-second cycle; the full physical A/V proof covers 48,288 frames and 96,576,000 stereo pairs. Parallel verification increased measured throughput from 157.4 to 245.8 fps, with complete physical decode in 213.43 s. Exact independent recovery and actual source-frame cover proof passed. The portrait uses a full-rim crop with a color-matched background, seven stereo phase/FFT and seven neighboring frame checks including its wrap, and fades the text by 6 s. Both native checks clear for both releases; submitted once each. Next sole long-form render remains active; next Short length 1:11. Preserve original sources, verified recovery and gate records; no duplicate output or bypass of platform limits.
 
 ## 2027-01-01 09:41 ET — Upper Three inward Mandelbrot pair accepted
 

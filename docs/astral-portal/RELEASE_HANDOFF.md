@@ -1,5 +1,14 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 13:33 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 13:52 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 13:52 ET — Fifth Return Ascend pair accepted
+
+Approximately 458 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only count).
+
+- [Can You Remember 248 Hz? — 33:33 Ascend Premiere](https://youtu.be/ZLw-8NJoiNA): exact original OpenSync 372 → 248 → 496 → 248 Hz equal-channel stages; distinct pitch-memory exercise with the emerald cues. 2,012 encoded seconds, 48,288 frames, full physical decode and independently reconstructed exact recovery passed. Eight grades in the 66-second visual circuit, verified left thumbnail, adult audience, HD and both initial checks.
+- [11-second Fifth Return Short](https://youtube.com/shorts/VI5fTjZrgUE): exact 10-second excerpt, 248 → 496 Hz at four seconds, 240 frames; ten audio phase/FFT checks and twelve visual frame checks including the cycle join, full decode. 1080 × 1920, square pixels, actual native Shorts draft classification before release and exact public row afterwards (Studio 0:11).
+
+Next Short duration rotation: 22 seconds. Continue distinct original exercises and protected exact masters.
 
 ## 2027-01-01 13:33 ET — Alpha Ease twin-ring cymatics pair accepted
 

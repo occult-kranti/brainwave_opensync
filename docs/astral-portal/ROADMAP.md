@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 13:01 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 13:33 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 13:33 ET — Alpha Ease twin-ring cymatics pair accepted
+
+Approximately 456 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only count).
+
+- [10 to 9 Hz Binaural Beats for Mind Relaxation — 33:33 Premiere](https://youtu.be/TRVOwoH4dlI): original OpenSync 150/160 Hz stereo followed by 140/149 Hz at 5:00; 2,012 encoded seconds, 48,288 frames, full physical decode and exact recovery passed. Modeled 50,712-grain plate with 54 emissions per second, 6-second feeder reversals and 60-second plate turn. Right-side canonical cover, actual 33:33 native duration, adult audience, HD and both checks verified.
+- [2:22 Alpha Ease Short](https://youtube.com/shorts/27tMSLJR0RU): 141 encoded seconds, 3,384 frames, same exact original stereo excerpt spanning the transition at 1:00. Entire plate retained, nine audio phase/FFT tests and twelve visual frame comparisons passed, full decode, 1080 × 1920 square pixels (SAR 1:1/DAR 9:16), no rotation. Native Short category confirmed before release and exact Public Shorts row after; actual Studio 2:22.
+
+Next Short duration rotation: 11 seconds. Continue distinct portal, cymatics and fractal editions, original audio, exact private recovery and verified publication gates.
 
 ## 2027-01-01 13:01 ET — Camster Round Kundalini pair accepted
 

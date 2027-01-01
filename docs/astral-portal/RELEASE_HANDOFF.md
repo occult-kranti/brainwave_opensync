@@ -1,5 +1,13 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 15:13 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 16:00 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 16:00 ET — Mirror the Rhythm sand cymatics pair accepted
+
+Approximately 464 accepted releases toward 1,400 (including accepted Premieres, not a fresh public-only census); 936 remain.
+
+- [Mirror the Rhythm — 5 Hz Binaural Beats, Vishuddha Throat Chakra](https://youtu.be/n2tL4p37uUc): exact 671.000-second master, 16,104 decoded 1080p24 frames and 32,208,000 presented stereo sample pairs; native player displays 11:12. Original OpenSync Sacral and Throat uses 417/422 and 741/746 Hz stereo pairs, retaining the 8/13/21-second opening sequence and its reversal. A new modeled bracket sand plate rotates once per minute; its six-second reversing feeder remains visible. Independent actual-frame RIGHT canonical cover gate passed. Native HD and both initial checks completed, adult audience verified. Instant Premiere explicitly accepted Jan 1 at 3:57 PM Eastern; exact Videos row Premiering.
+- [5 Hz Binaural Notes in Reverse — 44-second Short](https://youtube.com/shorts/OEcQm6a5B4I): exact 44.000 seconds, 1,056 frames, 2,112,000 presented stereo pairs, 1080×1920, SAR 1:1 and DAR 9:16. Complete decode and eight stereo frequency checks passed; typography fades by six seconds, full plate preserved. Native badge 0:45 recorded separately. Explicit publication receipt and exact Public Shorts classification confirmed.
+- Previous P177 pair and S200 retained; next distinct Matched Steps Star Door master is physically verified and ready for release checks (22:22 original-quality, not yet published at this checkpoint). Respect native limits, preserve exact recovery assets and avoid duplicates. Separate worker renders and root publishing overlap only within measured resource limits.
 
 ## 2027-01-01 15:13 ET — Great Pyramid Star Door pair accepted
 

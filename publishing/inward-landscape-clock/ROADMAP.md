@@ -23,3 +23,18 @@ The first seven-second-chart qualification used 5,880 decoded comparisons per ma
 2. Keep a full-stream demux pass with exact PTS, packet offsets, IDR, priming and final AAC sample counts. Verify output bytes and actual frame cover independently.
 3. Check the smallest limit along the transfer path. Keep reversible recovery data small enough for private transfer. Compare the reconstructed MP4 against the original byte count and SHA-256 before delivery.
 4. Confirm the destination's displayed runtime for each delivery. Keep platform timing observations separate from the encoded clock. A private file receipt alone proves no publication status.
+
+## Six-second charts and bounded landscape delivery
+
+A six-second chart at 24 fps has 144 frames. With the alternating two- and three-chart dwell, the complete color and timing cycle spans 5,040 frames. The six-second path passed all 5,040 signed depth comparisons. At each of the 35 joins, both the one-frame and four-frame registrations at 1920 × 1080 favored forward movement. Center luma standard deviation stayed above 32 in the 64-pixel window. Other paths must pass the same tests independently.
+
+| Encoded seconds | Cycle frames | Complete cycles | Final prefix in frames | Total frames | Stereo sample pairs | Final AAC pairs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,341 | 5,040 | 6 | 1,944 | 32,184 | 64,368,000 | 384 |
+| 2,012 | 1,440 | 33 | 768 | 48,288 | 96,576,000 | 512 |
+
+The second case uses a sixfold modeled grain pattern and one 60-second plate turn. Register the inner ridges in the annulus between 49% and 88% of the plate radius, independently of the feeder light. Unwrap the sixfold field in half-second steps. Measure the rail separately at every frame. The tested cycle conserved 50,712 grains, with 3,240 emissions matched to 3,240 returns. The largest decoded rail error was 1.03 degrees or less.
+
+Use independent processes for packet measurement and physical delivery. A measure-only process carries a smaller hard output limit than a master writer. Recheck capacity and tree limits at each admission. If QA uses a fully allocated RAM-backed file, count it against both available memory and the backing volume. Keep the persistent restore guard for the destination. Avoid a second full-size file by streaming the recovery data to a hash sink and checking it against the physical master.
+
+A portable handoff needs the certified encoded picture cycle, continuous audio, deterministic sample tables, exact file digests, and separate physical decode proof. Track AAC priming and the logical final packet duration. Read back every member of the recovery kit and compare a private download against the local bytes before handoff.

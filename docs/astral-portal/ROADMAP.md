@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 20:09 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 20:18 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 20:18 ET — Delta Band Walk 44:44 Star Door ready
+
+Sixteen verified unpublished videos are queued (twelve long-form, four Shorts); direct Dot production only. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D023: 1–3.5 Hz Binaural Beats | Sleep Meditation Music · Delta Band Walk · Star Door · 44:44.** Distinct octagonal beveled portal, nested eightfold spiral, reflective floor, 60–80 percent gate height, seven smoothly blended palettes. Middle 2 Hz beat divided by 20 supplies 0.1 Hz visual reference only. Exact 2,684 seconds, 64,416 1080p24 frames and 128,832,000 stereo pairs. Source #023 audio unchanged; measured 120/123.5, 110/112, 100/101 Hz. Render 650.29 seconds with overlapping verification (slower on shared CPU), raw endpoint equality, seam 0.966 within adjacent maximum 1.144. Actual-frame LEFT cover passed. Independent exact restoration of 51.50 MB recovery archive matched 884.28 MB MP4; full compressed packet comparison and 358.10-second full decode passed, source PCM identical. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 20:09 ET — Alpha Flow 44:44 Ascend Portal ready
 

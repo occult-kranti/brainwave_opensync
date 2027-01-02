@@ -1,5 +1,9 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-02 12:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-02 12:55 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-02 12:55 ET — second parallel batch published
+
+**Verified publication:** [3–9 Hz Binaural Beats | Chakra Meditation Frequencies · 3–6–9 Star Door · 22:22](https://youtu.be/aojuuSIIT9c) and [450 to 225 Hz Pure Tones | Wavelength Descent · Ascend Portal · 22 sec](https://youtube.com/shorts/cPC7-Dt7Iik). Both original-quality restored files transferred in parallel, fresh duplicate checks found no identical editions, long canonical left-side thumbnail matched and Short format was native Shorts. HD finished; copyright and Community Guidelines found no issues. The long-form native Video published receipt and exact Studio Premiere/Scheduled row show Jan 2 12:55 PM; the Short shows Video published and exact Shorts Public/Published row. Queue21 remains (19 long, two Shorts), internal accepted ledger approximately473 toward1,400, not a fresh public-only count. Delta Descent long and Angkor Wat Short independently physically restored and ready for dedup. No quality reduction or bypass.
 
 ## 2027-01-02 12:49 ET — Studio reauthenticated; Pantheon pair published
 

@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 22:23 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 22:37 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 22:37 ET — 3–6–9 Star Door ready; six-edition wave completed
+
+Twenty-four verified unpublished videos queued (twenty long-form, four Shorts). Native upload cooldown remains in effect; no publication claimed. Sixth of six root-only editions, exact independent archive proof verified.
+
+- **D125: 3–9 Hz Binaural Beats | Chakra Meditation Frequencies · 3–6–9 Star Door · 22:22.** Original authorized native 27-minute 24-bit FLAC checksum verified. Retained all nine stages, original opening/closing, and phase sequence by dropping 31 stationary seconds in each of the first eight stages and 30 in the ninth. Before/after one-second waveforms match within one 24-bit LSB at every splice, no time stretch or new audio. Native-to-AAC correlation minimum 0.99781, all nine FFT windows confirmed repeated 120/123, 150/156, 180/189 Hz. Distinct superellipse jeweled gate 58–80% screen, 9/18-fold spiral rays, 30-second loop, three pulses and seven palettes. Raw endpoint equality, seam MAD 1.503 within adjacent maximum 1.701. Verified all 32,208 frames, 64,416,000 stereo pairs, exact packet and delivered audio PCM identity, full decode 197.04s, actual frame288 LEFT cover passed. Downloaded 35.18 MB private reconstruction kit restored the 560.66 MB master byte-for-byte. Native duplicate gate required. No therapeutic or historical attribution claim.
 
 ## 2027-01-01 22:23 ET — 26.4 Hz Schumann-inspired Ascend ready
 

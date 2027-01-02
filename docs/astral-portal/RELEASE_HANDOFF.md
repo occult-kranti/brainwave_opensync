@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 21:09 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 21:19 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 21:19 ET — Schumann-inspired Star Door 22:22 ready
+
+Twenty verified unpublished videos are queued (sixteen long-form, four Shorts). Second of the next bounded direct production wave. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D011: 7.83 Hz Binaural Beats | Schumann-Inspired Meditation · Star Door · 22:22.** Distinct elliptical jeweled gate with sevenfold spiral and fourteenfold secondary rays, reflective floor, 60–80% gate and seven color sequence; digital 0.1 Hz visual reference, not a physical Schumann measurement. Original #011 stereo unchanged; three 100-second FFT windows measured 136.10/143.93 Hz, exact 7.83 Hz separation. Exact 1,342s, 32,208 frames at 1080p24 and 64,416,000 stereo pairs. Render 380.13s, exact raw endpoint and seam MAD 1.128 within adjacent maximum 1.296. Actual-frame LEFT cover passed; full compressed packet comparison, 186.56-second decode and source PCM equality passed. Independently downloaded 41.97 MB recovery archive reconstructed 503.01 MB MP4 byte-for-byte. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 21:09 ET — Slow-Wave Cueing 33:33 Ascend Portal ready
 

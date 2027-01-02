@@ -1,5 +1,14 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 18:31 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 19:05 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 19:05 ET — Two further exact 33:33 masters verified
+
+Twelve verified unpublished videos are queued (eight long-form and four Shorts). Direct Dot rendering only, no Codex worker. Native YouTube limit remains in force, first retry Jan 2 at 16:35 ET at the earliest. No new transfer or publication claimed. The latest public profile count is separate from the accepted-release ledger; reconcile before upload.
+
+- **D042: 0.08–0.18 Hz Monaural Pacer | Breath Wind-Down · Ascend Portal · 33:33.** Sixfold luminous logarithmic tunnel, 20 mathematically continuous inward traversals per 50-second cycle, seven smoothly blended colors. Middle stage 0.12 Hz is a visual reference, not exact whole-stage synchronization. Original 140/130/120 Hz equal-channel audio preserved. Exact 2,013 seconds, 48,312 1080p24 frames and 96,624,000 stereo pairs. Full video decode and all compressed packet comparisons passed; decoded source audio identical. Canonical RIGHT actual-frame thumbnail passed. The 1.564 GB physical master was independently reconstructed byte-for-byte from a 51.64 MB private recovery kit; full decode took 663.47 seconds.
+- **D091: 5.5–10 Hz Binaural Beats | Morning Nap Window · Star Door · 33:33.** New beveled luminous doorway, spiral, reflective floor and nebula; height cycles 60–80%, seven palettes, 0.1 Hz visual reference from 5.5 Hz / 55. Original stereo four-stage binaural source intact. Exact 2,013 seconds, 48,312 frames and 96,624,000 stereo pairs; full decode and packet parity passed, decoded PCM exact. Canonical LEFT actual-frame thumbnail passed. The 631.31 MB physical master reconstructed byte-for-byte from an independently downloaded 31.53 MB private kit. Full video decode took 309.09 seconds.
+
+Both privately archived and fully verified, not direct playable MP4 copies on Drive. No re-render of completed master required. Next Mandelbrot renders: every post must use a distinct recorded random configuration (seed, anchor, trajectory, initial depth, contrast/filter and smooth palette sequence), while maintaining continuous inward zoom. Never recycle a configuration or substitute merely renamed identical visuals. Validate actual motion/loop joins and archive exact recovery before ending a production turn.
 
 ## 2027-01-01 18:31 ET — Direct long-form production resumed; two exact 22:22 masters saved
 

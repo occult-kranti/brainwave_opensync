@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 00:15 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 00:28 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 00:28 ET — D021 Premiere published, D032 transferring in parallel
+
+**Verified publication:** [7.83–32 Hz | Schumann-Inspired Meditation · Binaural & Speaker AM · Star Door · 22:22](https://youtu.be/YR60GzlAMnQ). Byte-exact restored master, HD processed, actual canonical right-side thumbnail matched, adult audience selected, both initial checks found no issues. Native Video published receipt scheduled Jan 2 00:24 ET and exact Studio row displayed Premiere/Scheduled. **D032** native private upload is complete and HD processed, actual canonical left-side thumbnail matches, copyright found no issues; Community Guidelines check still pending. No public release claimed for D032. Primary Drive file-transfer access restored; D030 exact recovery independently migrated and reconstructed byte-for-byte; redundant temporary recovery copies moved to recoverable Trash. 26 verified unpublished videos remain (22 long, 4 Shorts, including D032). Internal accepted ledger ~468 toward 1,400, not a new public-only count. Continue without duplicate uploads or quality reduction.
 
 ## 2027-01-02 00:15 ET — native upload resumed, D030 Premiere published
 

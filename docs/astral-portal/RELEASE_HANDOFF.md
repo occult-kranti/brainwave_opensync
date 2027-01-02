@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 13:42 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 13:57 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 13:57 ET — sixth parallel batch published
+
+**Verified publication:** [4.5–8 Hz Binaural Beats · WBTB Return Descent · Kundalini Mandelbrot · 33:33](https://youtu.be/PWPSoCsd0y8) and [180 Hz Gentle Suggestion · Modeled Sand Cymatics · 22:22](https://youtu.be/c0kzIlVP18s). Both original-quality exact masters restored and uploaded in parallel with alternate approved right/left covers. HD processing finished and native copyright and Community Guidelines checks found no issues. Exact instant Premiere receipts show 1:56 PM ET and Studio rows show Premiere/Scheduled. Queue 13 verified long-form editions remains, all four prepared Shorts published; internal accepted ledger approximately 481 toward 1,400, not a newly measured public-only count. Continue distinct verified editions.
 
 ## 2027-01-02 13:42 ET — fifth parallel batch published
 

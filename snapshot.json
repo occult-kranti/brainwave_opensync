@@ -1,364 +1,8 @@
 {
   "schema": 1,
-  "retrievedAt": "2027-01-01T19:58:47.038Z",
+  "retrievedAt": "2027-01-02T06:41:12.638Z",
   "observed": {
     "rows": [
-      {
-        "t": 1798156800000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798167600000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798178400000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798189200000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798200000000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798210800000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798221600000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798232400000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798243200000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798254000000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798264800000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798275600000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798286400000,
-        "kp": 0.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798297200000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798308000000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798318800000,
-        "kp": 1.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798329600000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798340400000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798351200000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798362000000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798372800000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798383600000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798394400000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798405200000,
-        "kp": 1.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798416000000,
-        "kp": 1,
-        "kind": "observed"
-      },
-      {
-        "t": 1798426800000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798437600000,
-        "kp": 0.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798448400000,
-        "kp": 1.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798459200000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798470000000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798480800000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798491600000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798502400000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798513200000,
-        "kp": 3.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798524000000,
-        "kp": 4,
-        "kind": "observed"
-      },
-      {
-        "t": 1798534800000,
-        "kp": 1.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798545600000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798556400000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798567200000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798578000000,
-        "kp": 4,
-        "kind": "observed"
-      },
-      {
-        "t": 1798588800000,
-        "kp": 4.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798599600000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798610400000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798621200000,
-        "kp": 4,
-        "kind": "observed"
-      },
-      {
-        "t": 1798632000000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798642800000,
-        "kp": 3.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798653600000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798664400000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798675200000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798686000000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798696800000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798707600000,
-        "kp": 3.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798718400000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798729200000,
-        "kp": 3.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798740000000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798750800000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798761600000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798772400000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798783200000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798794000000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798804800000,
-        "kp": 2,
-        "kind": "observed"
-      },
-      {
-        "t": 1798815600000,
-        "kp": 3.33,
-        "kind": "observed"
-      }
-    ],
-    "retrievedAt": "2027-01-01T19:58:47.033Z",
-    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
-  },
-  "forecast": {
-    "rows": [
-      {
-        "t": 1798156800000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798167600000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798178400000,
-        "kp": 3.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798189200000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798200000000,
-        "kp": 3,
-        "kind": "observed"
-      },
-      {
-        "t": 1798210800000,
-        "kp": 2.67,
-        "kind": "observed"
-      },
-      {
-        "t": 1798221600000,
-        "kp": 2.33,
-        "kind": "observed"
-      },
-      {
-        "t": 1798232400000,
-        "kp": 3,
-        "kind": "observed"
-      },
       {
         "t": 1798243200000,
         "kp": 1,
@@ -631,57 +275,353 @@
       },
       {
         "t": 1798826400000,
-        "kp": 3.67,
-        "kind": "estimated"
+        "kp": 4,
+        "kind": "observed"
       },
       {
         "t": 1798837200000,
-        "kp": 4.67,
-        "kind": "estimated"
+        "kp": 3.33,
+        "kind": "observed"
       },
       {
         "t": 1798848000000,
         "kp": 3.33,
-        "kind": "predicted"
+        "kind": "observed"
       },
       {
         "t": 1798858800000,
+        "kp": 2,
+        "kind": "observed"
+      }
+    ],
+    "retrievedAt": "2027-01-02T06:41:12.633Z",
+    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
+  },
+  "forecast": {
+    "rows": [
+      {
+        "t": 1798243200000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798254000000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798264800000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798275600000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798286400000,
+        "kp": 0.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798297200000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798308000000,
+        "kp": 2.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798318800000,
+        "kp": 1.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798329600000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798340400000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798351200000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798362000000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798372800000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798383600000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798394400000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798405200000,
+        "kp": 1.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798416000000,
+        "kp": 1,
+        "kind": "observed"
+      },
+      {
+        "t": 1798426800000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798437600000,
+        "kp": 0.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798448400000,
+        "kp": 1.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798459200000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798470000000,
         "kp": 2.67,
-        "kind": "predicted"
+        "kind": "observed"
+      },
+      {
+        "t": 1798480800000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798491600000,
+        "kp": 2.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798502400000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798513200000,
+        "kp": 3.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798524000000,
+        "kp": 4,
+        "kind": "observed"
+      },
+      {
+        "t": 1798534800000,
+        "kp": 1.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798545600000,
+        "kp": 2.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798556400000,
+        "kp": 3,
+        "kind": "observed"
+      },
+      {
+        "t": 1798567200000,
+        "kp": 3,
+        "kind": "observed"
+      },
+      {
+        "t": 1798578000000,
+        "kp": 4,
+        "kind": "observed"
+      },
+      {
+        "t": 1798588800000,
+        "kp": 4.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798599600000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798610400000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798621200000,
+        "kp": 4,
+        "kind": "observed"
+      },
+      {
+        "t": 1798632000000,
+        "kp": 3,
+        "kind": "observed"
+      },
+      {
+        "t": 1798642800000,
+        "kp": 3.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798653600000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798664400000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798675200000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798686000000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798696800000,
+        "kp": 2.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798707600000,
+        "kp": 3.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798718400000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798729200000,
+        "kp": 3.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798740000000,
+        "kp": 3,
+        "kind": "observed"
+      },
+      {
+        "t": 1798750800000,
+        "kp": 2.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798761600000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798772400000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798783200000,
+        "kp": 2.67,
+        "kind": "observed"
+      },
+      {
+        "t": 1798794000000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798804800000,
+        "kp": 2,
+        "kind": "observed"
+      },
+      {
+        "t": 1798815600000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798826400000,
+        "kp": 4,
+        "kind": "observed"
+      },
+      {
+        "t": 1798837200000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798848000000,
+        "kp": 3.33,
+        "kind": "observed"
+      },
+      {
+        "t": 1798858800000,
+        "kp": 2,
+        "kind": "observed"
       },
       {
         "t": 1798869600000,
         "kp": 2.67,
-        "kind": "predicted"
+        "kind": "estimated"
       },
       {
         "t": 1798880400000,
-        "kp": 1.67,
-        "kind": "predicted"
+        "kp": 3.67,
+        "kind": "estimated"
       },
       {
         "t": 1798891200000,
-        "kp": 2.33,
-        "kind": "predicted"
+        "kp": 3,
+        "kind": "estimated"
       },
       {
         "t": 1798902000000,
         "kp": 1.67,
-        "kind": "predicted"
+        "kind": "estimated"
       },
       {
         "t": 1798912800000,
         "kp": 1.67,
-        "kind": "predicted"
+        "kind": "estimated"
       },
       {
         "t": 1798923600000,
         "kp": 2,
-        "kind": "predicted"
+        "kind": "estimated"
       },
       {
         "t": 1798934400000,
-        "kp": 2,
+        "kp": 3,
         "kind": "predicted"
       },
       {
@@ -716,16 +656,56 @@
       },
       {
         "t": 1799010000000,
-        "kp": 2.33,
+        "kp": 2.67,
         "kind": "predicted"
       },
       {
         "t": 1799020800000,
         "kp": 2.33,
         "kind": "predicted"
+      },
+      {
+        "t": 1799031600000,
+        "kp": 2.67,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799042400000,
+        "kp": 2.67,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799053200000,
+        "kp": 2,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799064000000,
+        "kp": 1.67,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799074800000,
+        "kp": 1.67,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799085600000,
+        "kp": 1.67,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799096400000,
+        "kp": 2,
+        "kind": "predicted"
+      },
+      {
+        "t": 1799107200000,
+        "kp": 2,
+        "kind": "predicted"
       }
     ],
-    "retrievedAt": "2027-01-01T19:58:47.035Z",
+    "retrievedAt": "2027-01-02T06:41:12.631Z",
     "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
   },
   "outlook": {
@@ -896,7 +876,7 @@
         }
       ]
     },
-    "retrievedAt": "2027-01-01T19:58:47.035Z",
+    "retrievedAt": "2027-01-02T06:41:12.634Z",
     "url": "https://services.swpc.noaa.gov/text/27-day-outlook.txt"
   }
 }

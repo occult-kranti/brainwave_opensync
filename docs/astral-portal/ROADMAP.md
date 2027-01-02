@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 23:21 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 23:35 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 23:35 ET — five-stage Schumann-inspired Star Door 22:22 ready
+
+Twenty-seven verified unpublished videos queued (twenty-three long-form, four Shorts). Third of four distinct direct-root editions. Native upload cooldown remains; no publication claimed.
+
+- **D021: 7.83–32 Hz | Schumann-Inspired Meditation · Binaural & Speaker AM · Star Door · 22:22.** Authorized 25-minute original lossless source checksum matched; removed 158 stationary seconds across five stages, boundary windows within one 24-bit LSB, no stretch. All original stages and opening/closing retained. Five native comparisons min correlation 0.99999338; actual four binaural differences 7.83/14.1/20.3/26.4 Hz, and final 32 Hz speaker AM with equal 200 Hz channels. Distinct tall rounded beveled fivefold/tenfold portal with 30-second cycle, gate 58–80% height, three breaths, seven smoothly blended palettes and 0.1 Hz reference derived from 20.3/203. Exact raw endpoint, seam MAD1.264 within adjacent max1.585; render 301.80s. All 32,208 compressed packets identical and full decode 159.24s; delivered stereo PCM matches source, five decoded FFT windows verified. Actual-frame RIGHT mobile thumbnail passed. Independently downloaded 31.62 MB exact private recovery reproduced the 522.45 MB master byte-for-byte. Native duplicate check required; no physical measurement or medical claims.
 
 ## 2027-01-01 23:21 ET — 32 Hz speaker-pulse sand 22:22 ready
 

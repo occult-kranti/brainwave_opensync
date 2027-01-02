@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 19:25 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 19:40 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 19:40 ET — SMR Band Walk sand cymatics ready
+
+Fourteen verified unpublished videos are queued (ten long-form, four Shorts); direct Dot production only. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D026: 12.5–15 Hz Binaural Beats | Study Focus Meditation · SMR Band Walk · Modeled Sand Cymatics · 22:22.** New eight-node outer rosette and four-node inner harmonic with 50,712 modeled grains, wide reversing feeder and 60-second plate rotation, seven colors. Exact 1,342 seconds, 32,208 1080p24 frames, 64,416,000 stereo sample pairs. Actual source carrier pairs 180/192.5, 180/193.5, 180/195 Hz, original stereo audio preserved. Raw cycle endpoints equal, seam MAD 1.916 within adjacent maximum 2.566. Render 187.59 seconds; compressed packet parity and full video decode (249.13 seconds) passed; decoded PCM matches source exactly. Actual-frame LEFT thumbnail passed. Independently downloaded 70.20 MB private recovery archive reconstructed the 1.054 GB MP4 byte-for-byte. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 19:25 ET — New unique 33:33 Kundalini master ready
 

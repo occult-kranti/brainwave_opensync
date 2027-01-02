@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 13:57 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 14:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 14:12 ET — seventh parallel batch published
+
+**Verified publication:** [0.08–0.18 Hz Monaural Pacer · Breath Wind-Down · Ascend Portal · 33:33](https://youtu.be/Z3kXwsnfWf8) and [5.5–10 Hz Binaural Beats · Morning Nap Window · Star Door · 33:33](https://youtu.be/thN557XV6uo). Exact original-quality recovery and alternate approved right/left thumbnails, native processing complete, Copyright and Community Guidelines No issues. Both instant Premiere receipts show 2:11 PM ET and exact Studio rows show Premiere/Scheduled. Queue 11 verified long-form editions remain; all four prepared Shorts published. Internal accepted ledger approximately 483 toward 1,400, not a fresh public-only count. Continue distinct eligible editions, without duplicate or rerender.
 
 ## 2027-01-02 13:57 ET — sixth parallel batch published
 

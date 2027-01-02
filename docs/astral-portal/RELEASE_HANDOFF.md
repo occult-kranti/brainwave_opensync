@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 23:35 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 00:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 00:12 ET — 20.3 Hz Ascend Portal 22:22 verified, native transfer started
+
+Twenty-eight verified videos in the queue (twenty-four long-form, four Shorts), including this single private upload in flight. Fourth bounded direct-root edition. Native Studio accepted the verified file and returned a private ID; publication and processing checks are still pending. User approved compact temporary private Library backups while Drive transfer access is unavailable.
+
+- **D030: 20.3 Hz Binaural Beats | Schumann-Inspired Study Focus Meditation · Ascend Portal · 22:22.** Authorized 25-minute native lossless original checksum matched; retained the first 1,342 seconds with a gentle 15-second terminal fade, no stretch. Four native comparisons min correlation .99999667 and actual 200/220.3 Hz stereo carrier pair verified. Unique ten-node scalloped, twentyfold faceted luminous logarithmic tunnel, fifty engraved studs and eight inward passages per 40-second cycle, four gentle breaths, seven smoothly transitioning palettes and .1 Hz visual clock reference. Exact raw endpoint, seam MAD3.668 within adjacent max4.231; render304.98s. All32,208 compressed packets exact and full video playback372.76s. Delivered PCM matches source, three decoded FFT windows pass. Actual frame LEFT mobile thumbnail verified, independently materialized 44.60 MB exact temporary recovery reproduced the 777.08 MB master byte-for-byte; exact QA receipt preserved. No clinical or physical Schumann claims. Native title and source dedup returned no matching videos. Upload accepted, no publication yet.
 
 ## 2027-01-01 23:35 ET — five-stage Schumann-inspired Star Door 22:22 ready
 

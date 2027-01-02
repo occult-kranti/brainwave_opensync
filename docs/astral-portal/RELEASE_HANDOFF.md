@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 14:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 14:57 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 14:57 ET — eighth batch and ninth batch progress
+
+**Verified publication:** [396–963 Hz Pure Tones · Chakra Walk · Kundalini Mandelbrot · 33:33](https://youtu.be/kj0R1cidSn0), [12.5–15 Hz Binaural Beats · SMR Band Walk · Modeled Sand Cymatics · 22:22](https://youtu.be/HGO9RHMsaGs), and [12.5 Hz SMR Band Walk · 22-second Short](https://youtube.com/shorts/06JhWyTfACo). Both long-form editions have clean native initial checks, completed HD processing, approved right/left custom thumbnails and exact instant Premiere receipts at 2:46 and 2:45 PM ET, respectively. The new portrait Short passed source/audio and frame checks, native Shorts classification and both platform checks; its Public/Published row is verified. Another exact 33:33 Slow-Wave Cueing edition is transferring and remains private pending checks. Queue 9 verified long-form editions including the pending one; accepted ledger 486 toward 1,400, not a fresh public-only count. The existing dedicated render worker has resumed controlled optimization and new long-form generation; only quality-preserving measured improvements are eligible. Continue without duplicates or limit bypass.
 
 ## 2027-01-02 14:12 ET — seventh parallel batch published
 

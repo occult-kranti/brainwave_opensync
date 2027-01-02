@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 21:37 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 22:04 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 22:04 ET — 432 Drift 22:22 modeled sand ready
+
+Twenty-two verified unpublished videos queued (eighteen long-form, four Shorts). Fourth of six direct-root editions. Native upload cooldown remains in effect; earliest next check January 2 at 16:35 ET. No new video publication claimed. The larger mobile-first channel banner was published and verified after reload; the approved profile logo is unchanged.
+
+- **D080: 432 Hz Pure Tone | Sleep Meditation Music · 432 Drift · Modeled Sand Cymatics · 22:22.** Authorized original #080 speaker amplitude modulation with a measured 432 Hz carrier in both channels and 0.1 Hz modulation, not binaural. Distinct seven-node outer and two-node inner modeled sand, 50,712 grains, 18–24 airborne, 60-second plate cycle, six-second feeder reversals, 59.76 px feeder, seven palettes, raw seam equality (MAD 1.82, adjacent maximum 2.49). Exact 1,342s and all 32,208 frames at 1080p24, all packets identical to certified bank, full physical decode in 291.66s, PCM identity and three FFT windows passed. Actual frame 288 LEFT thumbnail and mobile review passed. Independently downloaded 57.33 MB private lossless reconstruction kit recreated the 1.044 GB master byte-for-byte. No quality downgrade or rerender of a protected original. Checkpointed the compact source and archive before lengthy decode to recover safely after cloud eviction. Native duplicate gate mandatory at release.
 
 ## 2027-01-01 21:37 ET — Delta Descent 22:22 inward Mandelbrot ready
 

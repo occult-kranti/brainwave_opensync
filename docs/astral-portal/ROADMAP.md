@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 22:37 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 22:59 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 22:59 ET — mixed-frequency Kundalini Mandelbrot 33:33 ready
+
+Twenty-five verified unpublished videos queued (twenty-one long-form, four Shorts). First of four next distinct direct-root editions. Native video-upload cooldown remains; no publication claimed. Revised channel banner with gemstone relief, love/abundance sigils behind and engraved inside the text, full mobile-safe crop and unchanged profile logo was published, verified after reload and approved by owner.
+
+- **D164: 6–66.6 Hz | Binaural & Speaker Pulse Meditation · Kundalini Mandelbrot · 33:33.** Authorized 35-minute lossless native audio checksum matched; removed 87 total stationary seconds across seven stages, splice waveform windows matched to within one 24-bit LSB, no stretching; preserved the original opening, closing and all seven stages. Native-to-AAC min correlation 0.99942, five binaural differences and two equal-channel speaker AM stages confirmed by FFT (6/10/27.4/28.6/29.2 then 40/66.6 Hz). Fresh independent seed/dice/palette sequence, eight-second monotonically inward chart and 280-second seven-color cycle; minimum depth step .00845, raw endpoint equality, seam MAD15.23 within max15.85. All 48,312 compressed packets exact; full physical decode 469.40s, delivered stereo PCM matching source, actual-frame RIGHT mobile thumbnail passed. Independently downloaded 89.79 MB exact private kit recreated the 1.681 GB master byte-for-byte. Native duplicate check required; no medical claims.
 
 ## 2027-01-01 22:37 ET — 3–6–9 Star Door ready; six-edition wave completed
 

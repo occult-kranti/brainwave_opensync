@@ -1,5 +1,9 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-02 13:27 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-02 13:42 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-02 13:42 ET — fifth parallel batch published
+
+**Verified publication:** [13 Hz Monaural SMR · Study Focus Meditation · Kundalini Mandelbrot · 22:22](https://youtu.be/EEOLAkknofU) and [7.83 Hz Binaural Beats · Schumann-Inspired Meditation · Star Door · 22:22](https://youtu.be/4hqOOoV_zCU). Both exact original-quality masters recovered, transferred, and saved with approved alternate right/left covers. Finished processing and both native initial checks No issues. Both instant Premiere receipts show 1:41 PM ET, and exact Studio rows show Premiere/Scheduled. Queue 15 verified long-form editions remains, all four previously prepared Shorts published. Internal accepted ledger approximately 479 toward 1,400, not a fresh public-only count. Continue distinct ready editions only.
 
 ## 2027-01-02 13:27 ET — fourth parallel batch published
 

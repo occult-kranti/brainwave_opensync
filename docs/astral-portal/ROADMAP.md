@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 19:40 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 20:09 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 20:09 ET — Alpha Flow 44:44 Ascend Portal ready
+
+Fifteen verified unpublished videos are queued (eleven long-form, four Shorts); direct Dot production only. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D008: 10–11 Hz Binaural Beats | Study Focus Meditation · Alpha Flow · Ascend Portal · 44:44.** Distinct eightfold luminous logarithmic tunnel and staggered fourfold ribs, 12 inward passes per 50 seconds, seven smoothly blended palettes; 0.1 Hz visual pacing derives from opening beat, not full stage sync. Exact 2,684 seconds, 64,416 1080p24 frames and 128,832,000 stereo pairs. Original source #008 audio unchanged; measured 160/170 then 160/171 Hz. Render 231.61 seconds; raw cycle endpoint equality and seam MAD 14.43 within adjacent maximum 17.28. Actual-frame RIGHT thumbnail passed. Independently downloaded 77.39 MB recovery kit reconstructed 2.114 GB physical master byte-for-byte. After workspace reset, exact master restored, all compressed packets matched, full physical video decode 749.36 seconds passed, and decoded audio PCM matched original. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 19:40 ET — SMR Band Walk sand cymatics ready
 

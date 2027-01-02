@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 20:18 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 20:36 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 20:36 ET — Chakra Walk 33:33 Kundalini Mandelbrot ready
+
+Seventeen verified unpublished videos are queued (thirteen long-form, four Shorts); direct Dot production only. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D017: 396–963 Hz Pure Tones | Chakra Meditation Frequencies · Chakra Walk · Kundalini Mandelbrot · 33:33.** Unique seed, anchor 1, five random choices and different seven-color sequence; 8-second continuously inward chart, 280-second palette supercycle. Raw endpoint equality, minimum depth step .011752 positive, seam MAD 11.60 within adjacent maximum 12.40. Original #017 equal-channel audio, all seven stages 396/417/528/639/741/852/963 Hz measured; no binaural difference. Exact 2,013 seconds, 48,312 1080p24 frames, 96,624,000 stereo pairs. Render 119.30 seconds; full packet comparison and video decode 408.79 seconds passed, decoded PCM source identical. Actual-frame RIGHT full-bleed thumbnail passed. Independent download of 67.78 MB recovery archive reconstructed the 1.667 GB master exactly. No directly playable Drive MP4 claimed.
 
 ## 2027-01-01 20:18 ET — Delta Band Walk 44:44 Star Door ready
 

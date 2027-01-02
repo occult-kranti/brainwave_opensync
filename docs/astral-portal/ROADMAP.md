@@ -1,5 +1,9 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-02 00:29 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-02 12:49 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-02 12:49 ET — Studio reauthenticated; Pantheon pair published
+
+**Verified publication:** [Pantheon 11:11 Kundalini Mandelbrot Premiere](https://youtu.be/NK8rU6DKnrQ) and [Pantheon 11-second Short](https://youtube.com/shorts/QO-wuEr8Lpw). Both byte-exact restored files transferred in parallel; native duplicate checks confirmed distinct editions, long canonical full-bleed right-side thumbnail matched, native Short classification and adult audience confirmed. HD processing complete and initial Copyright plus Community Guidelines found no issues for both. Long native Video published receipt and exact Studio Premiere/Scheduled row 12:48 ET, Short Video published receipt and exact Shorts Public/Published row. Queue now 23 (20 long-form, three Shorts); internal accepted ledger approximately 471 toward 1,400, not a fresh public-only count. D125 3–6–9 Star Door physical master restored exactly; not yet uploaded. Continue native dedup and verification, no duplicate or quality reduction.
 
 ## 2027-01-02 00:29 ET — third verified Premiere published
 

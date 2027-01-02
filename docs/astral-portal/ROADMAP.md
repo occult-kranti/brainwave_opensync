@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 22:59 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 23:21 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 23:21 ET — 32 Hz speaker-pulse sand 22:22 ready
+
+Twenty-six verified unpublished videos queued (twenty-two long-form, four Shorts). Second of four distinct direct-root editions. Daily native upload cooldown remains; no publication claimed.
+
+- **D032: 32 Hz Speaker AM | Relaxing Meditation Music · Modeled Sand Cymatics · 22:22.** Authorized 25-minute original lossless source checksum matched. Removed 158 stationary seconds, zero native sample delta at splice, preserved opening and closing with no stretch. Five native comparisons, including splice, each confirmed 240 Hz equal-channel carrier, 32 Hz monaural amplitude modulation and min native correlation .9999941. New nine-node outer/four-node inner modeled rosette, 50,712 grains, 18–24 airborne, 3,240 births/returns per cycle, 60-second plate, 6-second reversing wide feeder and seven palette sequence. Exact raw cycle endpoint, seam MAD 1.941 within adjacent max 2.660; render 184.35s. All 32,208 compressed packets exact, full physical decode 250.14s, delivered stereo PCM identical to source, actual-frame LEFT mobile thumbnail passed. Independently downloaded 58.00 MB exact private recovery recreated the 1.045 GB master byte-for-byte. No claim of physical measurement, binaural stereo, or medical effects. Native duplicate check required before release.
 
 ## 2027-01-01 22:59 ET — mixed-frequency Kundalini Mandelbrot 33:33 ready
 

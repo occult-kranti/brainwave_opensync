@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 22:04 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 22:23 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 22:23 ET — 26.4 Hz Schumann-inspired Ascend ready
+
+Twenty-three verified unpublished videos queued (nineteen long-form, four Shorts); fifth of six direct-root editions. Native upload cooldown remains in effect. No new publication claimed.
+
+- **D031: 26.4 Hz Binaural Beats | Study Focus Meditation · Schumann-Inspired Ascend Portal · 22:22.** Original authorized native 25-minute 24-bit FLAC matched the catalog checksum; first 1,342 seconds trimmed with a gentle final fifteen-second fade, no stretching, stereo AAC 192 kbps. Three comparison windows matched native audio at 200/226.4 Hz with minimum correlation 0.99942 (26.4 Hz difference, not a physical Schumann measurement). Distinct sevenfold luminous tunnel/fourteenfold filigree, eight inward passes per 40-second cycle, new seven-palette order, 0.1 Hz visual pacing, raw loop equality; seam MAD 11.92 below adjacent max 13.94. All 32,208 compressed packets matched certified bank, full decode 286.18s, exact delivered audio PCM identity; actual-frame RIGHT cover and mobile QA passed. Exact private 57.07 MB reconstruction kit independently recreated the 1.062 GB master byte-for-byte. Previous 30-minute archive is not the same cut/visual; check native duplicate gate before publishing. Source unchanged.
 
 ## 2027-01-01 22:04 ET — 432 Drift 22:22 modeled sand ready
 

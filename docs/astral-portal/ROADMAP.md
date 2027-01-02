@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 21:19 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 21:37 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 21:37 ET — Delta Descent 22:22 inward Mandelbrot ready
+
+Twenty-one verified unpublished videos are queued (seventeen long-form, four Shorts). Third of the next bounded root-only production wave. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new video publication claimed. Owner-approved gemstone channel logo and full-bleed banner were published via native YouTube Studio and persisted after reload; no change to channel name or handle.
+
+- **D001: 1–4 Hz Binaural Beats | Sleep Meditation Music · Delta Descent · Kundalini Mandelbrot · 22:22.** Distinct anchor 0, independent seed and five random choices, new seven-palette order, 9-second continuously inward chart and 315-second supercycle. Min positive depth step .006106, raw endpoint equality; seam MAD 8.98 within max 9.95. Original #001 audio unchanged; 120/124, 100/102, 90/91 Hz measured. Exact 1,342s, 32,208 1080p24 frames and 64,416,000 stereo pairs. Render 183.53s; all compressed packets and 361.99-second physical decode passed, source PCM identical. Actual-frame RIGHT cover passed. Independently downloaded 83.49 MB private recovery archive reconstructed the 1.114 GB master byte-for-byte. No directly playable Drive MP4 claimed.
 
 ## 2027-01-01 21:19 ET — Schumann-inspired Star Door 22:22 ready
 

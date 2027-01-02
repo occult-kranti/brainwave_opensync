@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 00:28 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 00:29 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 00:29 ET — third verified Premiere published
+
+**Verified publication:** [32 Hz Speaker AM | Relaxing Meditation Music · Modeled Sand Cymatics · 22:22](https://youtu.be/YLi72VWrbr0). HD processed, exact restored master and actual canonical left-side thumbnail verified, adult audience selected, copyright and Community Guidelines checks both found no issues. The native Video published receipt scheduled Jan 2 00:28 ET, and the Studio exact ID row displayed Premiere/Scheduled. Two parallel uploads finished successfully. Remaining verified queue: 25 videos (21 long-form, four Shorts); accepted ledger approximately 469 toward 1,400, not a new public-only count. Preserve original-quality recovery, continue native dedup and gates. No upload cooldown asserted unless Studio actually rejects.
 
 ## 2027-01-02 00:28 ET — D021 Premiere published, D032 transferring in parallel
 

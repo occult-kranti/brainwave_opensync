@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 12:55 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 13:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 13:12 ET — third parallel batch published
+
+**Verified publication:** [Delta Descent · Kundalini Mandelbrot · 22:22](https://youtu.be/qYZOureg0So) and [Angkor Wat · 7.83 Hz Binaural Ending · 44 sec](https://youtube.com/shorts/7cInax0cpQA). Both native drafts recovered after browser restart without reuploading; original-quality source and thumbnail had been verified, processing finished, copyright and Community Guidelines found no issues. Long-form Premiere scheduled 1:11 PM ET with exact Studio row; Short confirmed Public/Published in the Shorts list. Queue 19 remains (18 long-form, one Short), internal accepted ledger approximately 475 toward 1,400, not a new public-only count. Fourth parallel pair, 432 Drift modeled sand and Tempered Steps Short, is transferring or processing and not yet published. No rerender, duplication or limit bypass.
 
 ## 2027-01-02 12:55 ET — second parallel batch published
 

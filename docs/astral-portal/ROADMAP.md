@@ -1,5 +1,13 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 19:05 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 19:25 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 19:25 ET — New unique 33:33 Kundalini master ready
+
+Thirteen verified unpublished videos are queued (nine long-form, four Shorts); direct Dot production only. The native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D106: 4.5–8 Hz Binaural Beats | WBTB Return Descent · Kundalini Mandelbrot · 33:33.** New unique configuration with anchor 3, five random choices and independently shuffled seven-color order; 7-second continuously inward chart, 245-second palette supercycle. Endpoint raw equality passed and minimum positive depth step was 0.017936. The original #106 stereo audio is unchanged; observed 160/168, 140/146 and 120/124.5 Hz carrier pairs. Exact 2,013 seconds, 48,312 1080p24 frames and 96,624,000 stereo sample pairs. Render 136.41 seconds. All compressed packets compared exactly; full decode passed in 394.94 seconds; decoded source audio identical. Actual-frame RIGHT full-bleed thumbnail passed. Independently downloaded 85.46 MB exact private recovery archive reconstructed the 1.676 GB master byte-for-byte. No direct playable MP4 copy on Drive is claimed.
+
+Continue distinct titles and design configurations; no outward zoom, no color-order reuse where feasible, no rerendering completed editions. Next original audio candidate #26; verify distinct visual and exact source. Keep private data outside public project notes.
 
 ## 2027-01-01 19:05 ET — Two further exact 33:33 masters verified
 

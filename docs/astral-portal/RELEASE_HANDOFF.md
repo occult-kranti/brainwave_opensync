@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 13:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 13:27 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 13:27 ET — fourth parallel batch published
+
+**Verified publication:** [432 Hz Pure Tone · 432 Drift · Modeled Sand Cymatics · 22:22](https://youtu.be/MMmg1x_8k_g) and [Tempered Steps · 33 sec Short](https://youtube.com/shorts/pCf0KOzDFwM). Both uploads finished processing, copyright and Community Guidelines checks reported no issues, the approved left-side sand thumbnail was saved, and native Shorts classification was verified before release. The instant Premiere receipt and exact Studio row show 1:26 PM ET; the Short is Public/Published. Queue 17 ready long-form editions remain; all four prepared Shorts are now published. Internal accepted ledger approximately 477 toward 1,400 (not a new public-only count). Continue two distinct long-form lanes with exact original-quality archive recovery and fresh duplicate checks.
 
 ## 2027-01-02 13:12 ET — third parallel batch published
 

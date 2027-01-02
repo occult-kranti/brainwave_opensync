@@ -1,5 +1,11 @@
 # Astral Portal publishing roadmap
-Updated 2027-01-01 20:46 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+Updated 2027-01-01 21:09 ET. Latest dated checkpoint supersedes earlier tentative release sequences; verified release status is in RELEASE_HANDOFF.md.
+
+## 2027-01-01 21:09 ET — Slow-Wave Cueing 33:33 Ascend Portal ready
+
+Nineteen verified unpublished videos are queued (fifteen long-form, four Shorts). First of the next bounded direct production wave. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed.
+
+- **D002: 1–3 Hz Binaural Beats | Sleep Meditation Music · Slow-Wave Cueing · Ascend Portal · 33:33.** Distinct fivefold luminous tunnel and tenfold filigree, nine inward passes per 50 seconds, seven colors, 0.1 Hz visual reference from middle-stage 1 Hz beat. No closed-loop measurement or clinical claim. Original #002 stereo audio unchanged; measured 110/113 then 100/101 Hz. Exact 2,013 seconds, 48,312 frames at 1080p24 and 96,624,000 stereo pairs. Render 242.65 seconds; raw cycle endpoint equality, seam MAD 11.66 within adjacent max 12.63. Actual-frame RIGHT cover passed. Independently downloaded 70.43 MB private exact recovery archive reconstructed the 1.584 GB MP4 byte-for-byte, full compressed packet comparison and 437.10-second video decode passed, source PCM identical. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 20:46 ET — Ten direct long-form masters verified
 

@@ -1,5 +1,11 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-01 20:36 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-01 20:46 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-01 20:46 ET — Ten direct long-form masters verified
+
+Eighteen verified unpublished videos are queued (fourteen long-form, four Shorts). The latest ten direct long-form masters total 19,459 seconds (5h24m19s), 13.316 GB physically reconstructed and 619.60 MB of exact private recovery archives, a 95.35% reduction in archive footprint without reducing original media quality. Native upload cooldown remains in effect, first retry Jan 2 at 16:35 ET earliest. No new publication claimed. Continue bounded direct rendering only while source uniqueness and measured capacity permit; no overlapping heavy CPU rendering and decode because measured contention slowed both. No Codex.
+
+- **D037: 1.5–3 Hz Isochronic Pulses | Sleep Meditation Music · Isochronic Delta Sleep · Modeled Sand Cymatics · 33:33.** New five-node outer and three-node inner sand rosette, 50,712 modeled grains, 18–24 airborne, 3,240 births and retirements per visual cycle, 59.76 px feeder, 60-second plate rotation and six-second reversal, seven palettes. Exact raw cycle endpoint and seam MAD 1.773 within adjacent maximum 2.465. Original source #037 equal channels; observed carrier/modulation pairs 110/3, 100/2, 90/1.5 Hz, no binaural difference. Exact 2,013 seconds, 48,312 1080p24 frames and 96,624,000 stereo sample pairs. Render 161.80 seconds; full packet comparison and 346.97-second full decode passed, audio PCM exact. Actual-frame LEFT thumbnail passed; independent 52.57 MB private recovery archive reconstructed 1.559 GB MP4 byte-for-byte. No direct playable Drive MP4 claimed.
 
 ## 2027-01-01 20:36 ET — Chakra Walk 33:33 Kundalini Mandelbrot ready
 

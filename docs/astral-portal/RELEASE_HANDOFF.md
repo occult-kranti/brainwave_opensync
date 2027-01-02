@@ -1,5 +1,9 @@
 # Astral Portal release handoff
-Last recorded: 2027-01-02 00:12 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+Last recorded: 2027-01-02 00:15 ET. Latest dated checkpoint is authoritative; earlier entries are historical. Public-safe project information only.
+
+## 2027-01-02 00:15 ET — native upload resumed, D030 Premiere published
+
+**Verified publication:** [20.3 Hz Binaural Beats | Schumann-Inspired Study Focus Meditation · Ascend Portal · 22:22](https://youtu.be/5tdPhuNV-LE). Studio accepted file transfer; HD finished, copyright and Community Guidelines initial checks found no issues, adult audience selected and actual canonical mobile thumbnail matched the saved native preview. Native Video published receipt scheduled the Premiere for Jan2 12:14 AM, and the exact single Studio row displayed Premiering/Scheduled. The former daily upload cooldown is no longer blocking this successful release. Twenty-seven previously verified unpublished videos remain (twenty-three long-form, four Shorts). Internal accepted ledger ~467 toward 1,400, not a fresh public-only count. Continue exact dedup and verification; the owner-approved compact private temporary recovery is retained until independent Drive restoration is available.
 
 ## 2027-01-02 00:12 ET — 20.3 Hz Ascend Portal 22:22 verified, native transfer started
 
